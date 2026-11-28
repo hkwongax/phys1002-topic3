@@ -1,0 +1,23 @@
+{
+  "method": "24 MIRI channels centered in 6-12 um; white likelihood; const + log-wavelength slope free; CH4/C2H4/C2H6 nonnegative",
+  "reductions": {
+    "Eureka": {
+      "n_bins": 24,
+      "T_abio_to_DMS": 0.0,
+      "T_abio_to_DMDS": 0.0,
+      "chi2_abio": 13.186913034591221
+    },
+    "exoTEDRF": {
+      "n_bins": 24,
+      "T_abio_to_DMS": 0.0,
+      "T_abio_to_DMDS": 0.0,
+      "chi2_abio": 20.336823249919092
+    },
+    "SPARTA": {
+      "n_bins": 24,
+      "T_abio_to_DMS": 0.19492559387905217,
+      "T_abio_to_DMDS": 0.0,
+      "chi2_abio": 24.13862291262955
+    }
+  }
+}

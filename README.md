@@ -15,12 +15,15 @@
 - `code/`
   - `run_all_monomer.py` (monomer Fisher analysis, 48-cell Monte Carlo, forecast, stress tests, off-grid boundary validation, and empirical GO 2722 fits)
   - `generate_all_monomer_figs.py` (renders the seven figures)
+  - `fit_luque_reductions.py` (refits the three Luque MIRI reductions; NumPy only)
 - `data/`
   - `monomer_results.json` (complete numerical outputs)
   - `per_cell_calibration.csv` (48 cells: `q_cal`, `q_eff`, held-out FAR, rejection counts, `A90`)
   - `five_reduction_check.csv` (JExoRES, JexoPipe, Eureka!, exoTEDRF, SPARTA)
   - `bin_integration_check.json` (point-sampled vs bin-integrated template check)
   - `band_parameters.csv` (all 30 adopted bands with center source and effective width/weight note)
+  - `luque_miri/` (the three public Luque MIRI/LRS CSVs)
+  - `luque_reduction_fits.json` (archived refit of all three Luque reductions)
   - `go2722_extracted.json` (29-bin JExoRES and JexoPipe spectra)
 
 ## Key Revision 9 Results
@@ -30,7 +33,7 @@
 - 48-cell calibrated FAR: **1.00–4.30%** with `q_eff = max(q_cal, 2.7055)`. This guarantee is finite-bank.
 - Worst off-grid Joint γ=0.5 boundary face: **5.50%** at `q_nom = 2.7055`; boundary-safe **q = 3.0** gives **4.83%** and **4.85%** on two fresh 30,000-draw validations (95% CIs include 5%).
 - Bin-integrated templates (16-point Gauss–Legendre over each 0.2 µm bin): σ_abio changes by +0.38%, σ_vs DMDS by +0.50%, and 13-transit power from 92.5% to 92.3%.
-- Empirical GO 2722: T_abio→DMS = 0.35/0.46; T_abio→DMDS = 0.00/0.02. The three Luque reductions give T_abio→DMS = 0.017/0.000/0.191. All are <0.5.
+- Empirical GO 2722: T_abio→DMS = 0.35/0.46; T_abio→DMDS = 0.00/0.02. The three Luque reductions give T_abio→DMS = 0.000/0.000/0.195 and T_abio→DMDS = 0.000 in each. All are <0.5; these three fits are reproduced by `code/fit_luque_reductions.py` from `data/luque_miri/`.
 
 ## Quick Reproduction
 
