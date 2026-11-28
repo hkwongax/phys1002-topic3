@@ -22,7 +22,7 @@ This file maps every material request in the independent counter-review to the R
 | Describe Joint results as forecasts, not observations | §2.1 states that all Joint NIR+MIR results are forward-model forecasts; only MIRI/LRS is fit to measured GO 2722 depths. | Paper p. 2, §2.1; p. 8, §5.6 |
 | Remove “mandatory,” “lower bounds,” and the overstrong binning diagnosis | “Mandatory” is removed; “lower bounds” is replaced by “conditional forecasts/benchmark estimates”; a >1σ binning flip is now a warning sign requiring repeat-visit/detector tests, not an automatic red-noise diagnosis. | Paper pp. 9–10, §6.2–7; Table 7 |
 | Lead with the result that survives independent checks | The abstract now opens with the empirical null; conclusion 1 is the empirical null, followed by calibration, Joint coverage, and transit forecasts. | Paper p. 1; p. 10 |
-| Shorten the abstract to ≤250 tokens | 224 whitespace-delimited PDF tokens. | Paper p. 1; note Table 1 |
+| Shorten the abstract to ≤250 tokens | 230 whitespace-delimited PDF tokens. | Paper p. 1; note Table 1 |
 | Use “candidate biosignature gas” in the title | Title changed to “Calibrated Candidate Biosignature Detection.” | Paper title; note title |
 | Supply a working archive link | The paper and note cite https://github.com/hkwongax/phys1002-topic3 (release v2.0). The repository now contains the Revision 9 code, data, per-cell tables, five-reduction table, and compiled PDFs. | Paper p. 11; note §§C, App. 2; archive README |
 | Check the Research Note against the course requirements | The note now includes the prompt log, decision trail, journal survey, proposed/final length counts, Revision 8/9 audit trail, and archive index. | Research Note |
