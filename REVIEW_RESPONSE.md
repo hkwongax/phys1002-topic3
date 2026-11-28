@@ -33,4 +33,4 @@ The 48-cell false-alarm guarantee is finite-bank, not a claim that one threshold
 
 ## Repository status
 
-The repository has been updated to Revision 9 (commit d6e1b5e, tag and release v2.0). The release asset is `PHYS1002_Topic3_Rev9_Archive.zip`.
+The repository has been updated to Revision 9 and tagged/released v2.0. The release asset is `PHYS1002_Topic3_Rev9_Archive.zip`.
