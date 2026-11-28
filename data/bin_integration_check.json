@@ -1,0 +1,22 @@
+{
+  "method": "16-point Gauss-Legendre average of each Gaussian template over each 0.2 um MIRI bin, normalized at the continuous MIRI peak",
+  "point_sampled": {
+    "sigma_abio_ppm": 97.7089,
+    "sigma_vs_dmds_ppm": 120.1573,
+    "cos_dms_c2h4": 0.67048,
+    "cos_dms_dmds": 0.85222
+  },
+  "bin_integrated": {
+    "sigma_abio_ppm": 98.0786,
+    "sigma_vs_dmds_ppm": 120.7559,
+    "cos_dms_c2h4": 0.67044,
+    "cos_dms_dmds": 0.85230
+  },
+  "change": {
+    "sigma_abio_pct": 0.378,
+    "sigma_vs_dmds_pct": 0.498,
+    "power_13_transit_point_pct": 92.5,
+    "power_13_transit_integrated_pct": 92.3
+  },
+  "note": "The 13-transit threshold is unchanged; all conclusions are unchanged."
+}

@@ -1,0 +1,6 @@
+reduction,T_abio_to_DMS,T_abio_to_DMDS,source
+JExoRES,0.352,0.000,"Table 6, this work"
+JexoPipe,0.462,0.015,"Table 6, this work"
+Eureka!,0.017,<0.5,"independent check, Section 5.6"
+exoTEDRF,0.000,<0.5,"independent check, Section 5.6"
+SPARTA,0.191,<0.5,"independent check, Section 5.6"
