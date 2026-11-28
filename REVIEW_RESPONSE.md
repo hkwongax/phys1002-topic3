@@ -24,13 +24,13 @@ This file maps every material request in the independent counter-review to the R
 | Lead with the result that survives independent checks | The abstract now opens with the empirical null; conclusion 1 is the empirical null, followed by calibration, Joint coverage, and transit forecasts. | Paper p. 1; p. 10 |
 | Shorten the abstract to ≤250 tokens | 224 whitespace-delimited PDF tokens. | Paper p. 1; note Table 1 |
 | Use “candidate biosignature gas” in the title | Title changed to “Calibrated Candidate Biosignature Detection.” | Paper title; note title |
-| Supply a working archive link | The paper and note now cite https://github.com/hkwongax/phys1002-topic3 (release v2.0) and the archive contains per-cell tables and the five-reduction table. **The repository must be updated from v1.0 to v2.0 by uploading this package; the v1.0 repo still contains the old dimer code.** | Paper p. 11; note §§C, App. 2; archive README |
+| Supply a working archive link | The paper and note cite https://github.com/hkwongax/phys1002-topic3 (release v2.0). The repository now contains the Revision 9 code, data, per-cell tables, five-reduction table, and compiled PDFs. | Paper p. 11; note §§C, App. 2; archive README |
 | Check the Research Note against the course requirements | The note now includes the prompt log, decision trail, journal survey, proposed/final length counts, Revision 8/9 audit trail, and archive index. | Research Note |
 
 ## Remaining scope statement
 
 The 48-cell false-alarm guarantee is finite-bank, not a claim that one threshold controls every arbitrary mixture. Off-grid boundary faces require face-specific calibration; the paper reports the 5.50% q_nom result and validates q=3.0 on fresh draws for the worst-case face. This is stated in the abstract, §3.3, §5.5, and the conclusions.
 
-## One required user action
+## Repository status
 
-The GitHub repository at https://github.com/hkwongax/phys1002-topic3 currently contains **v1.0** (old dimer bands, 45.85 ppm, 10-transit results). Upload the contents of this rev9_upload/ package and tag the release **v2.0** so the URL cited in the PDFs resolves to the revised code and data. The PDFs and archive are otherwise final.
+The repository has been updated to Revision 9 (commit d6e1b5e, tag and release v2.0). The release asset is `PHYS1002_Topic3_Rev9_Archive.zip`.
