@@ -20,6 +20,7 @@
   - `per_cell_calibration.csv` (48 cells: `q_cal`, `q_eff`, held-out FAR, rejection counts, `A90`)
   - `five_reduction_check.csv` (JExoRES, JexoPipe, Eureka!, exoTEDRF, SPARTA)
   - `bin_integration_check.json` (point-sampled vs bin-integrated template check)
+  - `band_parameters.csv` (all 30 adopted bands with center source and effective width/weight note)
   - `go2722_extracted.json` (29-bin JExoRES and JexoPipe spectra)
 
 ## Key Revision 9 Results
