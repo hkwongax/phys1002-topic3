@@ -1,23 +1,43 @@
 {
-  "method": "24 MIRI channels centered in 6-12 um; white likelihood; const + log-wavelength slope free; CH4/C2H4/C2H6 nonnegative",
+  "method": "24 MIRI channels centered in 6-12 um; const + log-wavelength slope free; CH4/C2H4/C2H6 nonnegative; bands loaded from data/band_parameters.csv",
   "reductions": {
     "Eureka": {
       "n_bins": 24,
-      "T_abio_to_DMS": 0.0,
+      "T_abio_to_DMS": 0.010685416162797168,
       "T_abio_to_DMDS": 0.0,
-      "chi2_abio": 13.186913034591221
+      "chi2_abio": 13.186913034591225
     },
     "exoTEDRF": {
       "n_bins": 24,
       "T_abio_to_DMS": 0.0,
       "T_abio_to_DMDS": 0.0,
-      "chi2_abio": 20.336823249919092
+      "chi2_abio": 20.336823249919036
     },
     "SPARTA": {
       "n_bins": 24,
-      "T_abio_to_DMS": 0.19492559387905217,
+      "T_abio_to_DMS": 0.20863019335109456,
       "T_abio_to_DMDS": 0.0,
-      "chi2_abio": 24.13862291262955
+      "chi2_abio": 24.138622912629483
+    }
+  },
+  "reductions_g05": {
+    "Eureka": {
+      "n_bins": 24,
+      "T_abio_to_DMS": 0.0,
+      "T_abio_to_DMDS": 0.0,
+      "chi2_abio": 22.879255336969507
+    },
+    "exoTEDRF": {
+      "n_bins": 24,
+      "T_abio_to_DMS": 0.0,
+      "T_abio_to_DMDS": 0.0,
+      "chi2_abio": 34.06830659756165
+    },
+    "SPARTA": {
+      "n_bins": 24,
+      "T_abio_to_DMS": 0.15813600024900865,
+      "T_abio_to_DMDS": 0.0,
+      "chi2_abio": 47.89549247600195
     }
   }
 }

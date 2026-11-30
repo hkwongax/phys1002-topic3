@@ -1,22 +1,25 @@
 {
-  "method": "16-point Gauss-Legendre average of each Gaussian template over each 0.2 um MIRI bin, normalized at the continuous MIRI peak",
+  "method": "16-point Gauss-Legendre average of each Gaussian template over [lambda - 0.10, lambda + 0.10] um (full width 0.20 um), normalized at continuous MIRI peak",
+  "full_width_um": 0.2,
+  "half_width_um": 0.1,
   "point_sampled": {
-    "sigma_abio_ppm": 97.7089,
-    "sigma_vs_dmds_ppm": 120.1573,
-    "cos_dms_c2h4": 0.67048,
-    "cos_dms_dmds": 0.85222
+    "sigma_abio_ppm": 100.0711,
+    "sigma_vs_dmds_ppm": 119.3924,
+    "cos_dms_c2h4": 0.64108,
+    "cos_dms_dmds": 0.8476
   },
   "bin_integrated": {
-    "sigma_abio_ppm": 98.0786,
-    "sigma_vs_dmds_ppm": 120.7559,
-    "cos_dms_c2h4": 0.67044,
-    "cos_dms_dmds": 0.85230
+    "sigma_abio_ppm": 101.6817,
+    "sigma_vs_dmds_ppm": 121.538,
+    "cos_dms_c2h4": 0.64083,
+    "cos_dms_dmds": 0.84757
   },
   "change": {
-    "sigma_abio_pct": 0.378,
-    "sigma_vs_dmds_pct": 0.498,
-    "power_13_transit_point_pct": 92.5,
-    "power_13_transit_integrated_pct": 92.3
-  },
-  "note": "The 13-transit threshold is unchanged; all conclusions are unchanged."
+    "sigma_abio_pct": 1.609,
+    "sigma_vs_dmds_pct": 1.797,
+    "power_12_transit_integrated_pct": 86.35,
+    "power_13_transit_point_pct": 91.0,
+    "power_13_transit_integrated_pct": 89.65,
+    "power_14_transit_integrated_pct": 92.15
+  }
 }
