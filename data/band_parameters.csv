@@ -1,31 +1,31 @@
-species,wavenumber_cm1,center_um,sigma_um,relative_weight,center_source,width_weight_note
-CH4,,1.150000,0.060,0.350,"HITRAN2020 (Gordon et al. 2022) effective band center",effective Gaussian width/weight for the band envelope; not a measured cross section
-CH4,,1.400000,0.080,0.500,"HITRAN2020 (Gordon et al. 2022) effective band center",effective Gaussian width/weight for the band envelope; not a measured cross section
-CH4,,1.680000,0.090,0.650,"HITRAN2020 (Gordon et al. 2022) effective band center",effective Gaussian width/weight for the band envelope; not a measured cross section
-CH4,,2.300000,0.120,0.850,"HITRAN2020 (Gordon et al. 2022) effective band center",effective Gaussian width/weight for the band envelope; not a measured cross section
-CH4,,3.320000,0.160,1.000,"HITRAN2020 (Gordon et al. 2022) effective band center",effective Gaussian width/weight for the band envelope; not a measured cross section
-CH4,1305.5,7.660000,0.380,0.800,"HITRAN2020 (Gordon et al. 2022) nu4 band",effective Gaussian width/weight for the band envelope; not a measured cross section
-CO2,,2.000000,0.060,0.350,"HITRAN2020 (Gordon et al. 2022) effective band center",effective Gaussian width/weight for the band envelope; not a measured cross section
-CO2,,2.750000,0.080,0.600,"HITRAN2020 (Gordon et al. 2022) effective band center",effective Gaussian width/weight for the band envelope; not a measured cross section
-CO2,2325.6,4.300000,0.140,1.000,"HITRAN2020 (Gordon et al. 2022) nu3 band",effective Gaussian width/weight for the band envelope; not a measured cross section
-C2H4,3105.6,3.220000,0.120,0.450,"HITRAN2020 (Gordon et al. 2022) C-H stretch",effective Gaussian width/weight for the band envelope; not a measured cross section
-C2H4,1445.1,6.920000,0.260,0.650,"HITRAN2020 (Gordon et al. 2022) nu12 bend",effective Gaussian width/weight for the band envelope; not a measured cross section
-C2H4,949.3,10.530000,0.420,1.000,"HITRAN2020 / NIST nu7 bend (949.3 cm^-1)",effective Gaussian width/weight for the band envelope; not a measured cross section
-C2H6,2985.1,3.350000,0.130,0.700,"HITRAN2020 (Gordon et al. 2022) C-H stretch",effective Gaussian width/weight for the band envelope; not a measured cross section
-C2H6,1466.3,6.820000,0.250,0.850,"HITRAN2020 (Gordon et al. 2022) CH3 bend",effective Gaussian width/weight for the band envelope; not a measured cross section
-C2H6,821.6,12.170000,0.480,1.000,"HITRAN2020 / NIST nu9 rock (821.6 cm^-1)",effective Gaussian width/weight for the band envelope; not a measured cross section
-DMS,2935.0,3.407155,0.150,0.750,"Kuipers et al. 2026, SI Table S2 (DMS monomer, 2935 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-DMS,1424.0,7.022472,0.260,1.000,"Kuipers et al. 2026, SI Table S2 (DMS monomer, 1424 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-DMS,1306.0,7.656968,0.240,0.550,"Kuipers et al. 2026, SI Table S2 (DMS monomer, 1306 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-DMS,1024.0,9.765625,0.280,0.820,"Kuipers et al. 2026, SI Table S2 (DMS monomer, 1024 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-DMS,970.0,10.309278,0.300,0.780,"Kuipers et al. 2026, SI Table S2 (DMS monomer, 970 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-DMDS,2920.0,3.424658,0.150,0.700,"Kuipers et al. 2026, SI Table S2 (DMDS monomer, 2920 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-DMDS,1422.0,7.032349,0.260,1.000,"Kuipers et al. 2026, SI Table S2 (DMDS monomer, 1422 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-DMDS,1293.0,7.733952,0.240,0.500,"Kuipers et al. 2026, SI Table S2 (DMDS monomer, 1293 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-DMDS,955.0,10.471204,0.340,0.850,"Kuipers et al. 2026, SI Table S2 (DMDS monomer, 955 cm^-1)",effective Gaussian width/weight for the FELIX band envelope; not a measured cross section
-C3H4,,3.010000,0.110,0.650,"Tsai et al. 2026 / HITRAN2020 effective band center",effective Gaussian width/weight for the band envelope; exploratory confounder
-C3H4,,6.900000,0.280,0.700,"Tsai et al. 2026 / HITRAN2020 effective band center",effective Gaussian width/weight for the band envelope; exploratory confounder
-C3H4,,10.700000,0.400,1.000,"Tsai et al. 2026 / HITRAN2020 effective band center",effective Gaussian width/weight for the band envelope; exploratory confounder
-CH3SH,,3.400000,0.140,0.750,"Tsai et al. 2026 / HITRAN2020 effective band center",effective Gaussian width/weight for the band envelope; exploratory confounder
-CH3SH,,7.500000,0.280,0.850,"Tsai et al. 2026 / HITRAN2020 effective band center",effective Gaussian width/weight for the band envelope; exploratory confounder
-CH3SH,,9.350000,0.320,1.000,"Tsai et al. 2026 / HITRAN2020 effective band center",effective Gaussian width/weight for the band envelope; exploratory confounder
+species,center_um,sigma_um,relative_weight,center_source,width_weight_note,monomer_wavenumber_cm1,rev9_center_um
+CH4,1.150000,0.060,0.350,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+CH4,1.400000,0.080,0.500,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+CH4,1.680000,0.090,0.650,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+CH4,2.300000,0.120,0.850,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+CH4,3.320000,0.160,1.000,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+CH4,7.660000,0.380,0.800,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+CO2,2.000000,0.060,0.350,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+CO2,2.750000,0.080,0.600,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+CO2,4.300000,0.140,1.000,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+C2H4,3.220000,0.120,0.450,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+C2H4,6.920000,0.260,0.650,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+C2H4,10.530000,0.420,1.000,"NIST Chemistry WebBook ethylene ν7 (949.3 cm^-1), effective center",effective Gaussian width/weight for the band envelope; not a measured cross section,,
+C2H6,3.350000,0.130,0.700,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+C2H6,6.820000,0.250,0.850,HITRAN2020 / Gordon et al. 2022,effective Gaussian width/weight for the band envelope; not a measured cross section,,
+C2H6,12.170000,0.480,1.000,"NIST Chemistry WebBook ethane ν12 (821.6 cm^-1), effective center",effective Gaussian width/weight for the band envelope; not a measured cross section,,
+DMS,3.407155,0.150,0.750,"Kuipers et al. (2026), Table S2, DMS monomer column",assumed effective Gaussian width and relative weight,2935,3.420000
+DMS,7.022472,0.260,1.000,"Kuipers et al. (2026), Table S2, DMS monomer column",assumed effective Gaussian width and relative weight,1424,6.990000
+DMS,7.656968,0.240,0.550,"Kuipers et al. (2026), Table S2, DMS monomer column",assumed effective Gaussian width and relative weight,1306,7.580000
+DMS,9.765625,0.280,0.820,"Kuipers et al. (2026), Table S2, DMS monomer column",assumed effective Gaussian width and relative weight,1024,
+DMS,10.309278,0.300,0.780,"Kuipers et al. (2026), Table S2, DMS monomer column",assumed effective Gaussian width and relative weight,970,
+DMDS,3.424658,0.150,0.700,"Kuipers et al. (2026), Table S2, DMDS monomer column",assumed effective Gaussian width and relative weight,2920,3.440000
+DMDS,7.032349,0.260,1.000,"Kuipers et al. (2026), Table S2, DMDS monomer column",assumed effective Gaussian width and relative weight,1422,7.010000
+DMDS,7.733952,0.240,0.500,"Kuipers et al. (2026), Table S2, DMDS monomer column",assumed effective Gaussian width and relative weight,1293,7.680000
+DMDS,10.471204,0.340,0.850,"Kuipers et al. (2026), Table S2, DMDS monomer column",assumed effective Gaussian width and relative weight,955,
+C3H4,3.010000,0.110,0.650,Tsai et al. 2026 / HITRAN2020,effective Gaussian width/weight for the band envelope; exploratory confounder,,
+C3H4,6.900000,0.280,0.700,Tsai et al. 2026 / HITRAN2020,effective Gaussian width/weight for the band envelope; exploratory confounder,,
+C3H4,10.700000,0.400,1.000,Tsai et al. 2026 / HITRAN2020,effective Gaussian width/weight for the band envelope; exploratory confounder,,
+CH3SH,3.400000,0.140,0.750,Tsai et al. 2026 / HITRAN2020,effective Gaussian width/weight for the band envelope; exploratory confounder,,
+CH3SH,7.500000,0.280,0.850,Tsai et al. 2026 / HITRAN2020,effective Gaussian width/weight for the band envelope; exploratory confounder,,
+CH3SH,9.350000,0.320,1.000,Tsai et al. 2026 / HITRAN2020,effective Gaussian width/weight for the band envelope; exploratory confounder,,

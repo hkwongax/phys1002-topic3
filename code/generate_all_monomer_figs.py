@@ -1,470 +1,500 @@
 #!/usr/bin/env python3
-"""
-Revision 10 — Portable native vector PDF figure generator for PHYS1002 Topic 3.
+"""Build the seven vector figures from the Revision 10 analysis outputs.
 
-Reads ONLY saved outputs in data/ (never re-runs simulations) and writes
-manuscript/figures/fig1_templates_fisher.pdf ... fig7_empirical_k218b.pdf.
-
-Run from the repository root:
-    python3 code/generate_all_monomer_figs.py
+Run after code/run_all_monomer.py. This script never simulates or fits data.
 """
 
 import json
-import os
 from pathlib import Path
 
-import numpy as np
-from scipy import linalg
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 
-from run_all_monomer import (
-    load_bands_csv, eval_species, build_grid, build_whitening,
-    build_templates, SemiNNLSModel
-)
+from run_all_monomer import remaining_component
+from spectral_model import build_grid, build_templates, build_whitening, eval_species, load_bands_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 FIG_DIR = ROOT / "manuscript" / "figures"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
-
-PREVIEW_DIR = Path(os.environ.get("REV10_PREVIEW_DIR", "")) if os.environ.get("REV10_PREVIEW_DIR") else None
-if PREVIEW_DIR:
-    PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
-
-BANDS = load_bands_csv(DATA_DIR / "band_parameters.csv")
-RES = json.loads((DATA_DIR / "monomer_results.json").read_text(encoding="utf-8"))
-GO = json.loads((DATA_DIR / "go2722_extracted.json").read_text(encoding="utf-8"))
 
 plt.rcParams.update({
-    "font.family": "serif",
-    "font.size": 9.2,
-    "axes.labelsize": 9.8,
+    "font.family": "DejaVu Serif",
+    "mathtext.fontset": "dejavuserif",
+    "font.size": 9.5,
+    "axes.labelsize": 10.0,
     "axes.titlesize": 10.0,
-    "legend.fontsize": 8.0,
-    "xtick.labelsize": 8.6,
-    "ytick.labelsize": 8.6,
+    "legend.fontsize": 8.6,
+    "xtick.labelsize": 9.0,
+    "ytick.labelsize": 9.0,
     "xtick.direction": "in",
     "ytick.direction": "in",
     "xtick.top": True,
     "ytick.right": True,
     "axes.linewidth": 0.9,
+    "axes.axisbelow": True,
     "lines.linewidth": 1.6,
+    "pdf.fonttype": 42,
     "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.04,
+    "savefig.pad_inches": 0.07,
 })
 
 C_BLUE = "#0072B2"
 C_ORANGE = "#D55E00"
 C_GREEN = "#009E73"
-C_PURPLE = "#CC79A7"
-C_YELLOW = "#E69F00"
-C_SKY = "#56B4E9"
+C_PURPLE = "#825798"
+C_YELLOW = "#B47A05"
+C_SKY = "#4086A7"
 C_DARK = "#222222"
 C_GRAY = "#666666"
-C_RED = "#B2182B"
+C_WINDOW = "#F6ECD0"
+WAVELENGTH_LABEL = r"Wavelength ($\mu$m)"
+FISHER_WINDOW = (9.35, 10.65)
 
 
-def save_fig(fig, stem):
-    fig.savefig(FIG_DIR / f"{stem}.pdf")
-    if PREVIEW_DIR:
-        fig.savefig(PREVIEW_DIR / f"{stem}.png", dpi=150)
+def save(fig, name):
+    fig.savefig(FIG_DIR / f"{name}.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
-
-def make_fig1():
-    lam_bin, sig1, blks = build_grid("MIRI", n_tr=1.0)
+# ===========================================================================
+# FIGURE 1: Monomer Templates & Wavelength-Resolved Fisher Information
+# ===========================================================================
+def make_fig1(bands):
+    lam_bin, errors, blocks = build_grid("MIRI")
     lam_fine = np.linspace(6.0, 12.0, 600)
-    W1, _ = build_whitening(sig1, blks, 0.0)
-    T = build_templates(lam_bin, blks, "MIRI", BANDS)
+    whitening, _ = build_whitening(errors, blocks, 0.0)
+    templates = build_templates(lam_bin, blocks, "MIRI", bands=bands)
+    def fisher_share(columns):
+        residual = remaining_component(whitening, templates, columns)
+        information = residual ** 2
+        return 100 * information / information.sum()
 
-    def project_perp(vec, cols):
-        M = np.column_stack([W1 @ T[k] for k in cols])
-        Q, _ = linalg.qr(M, mode="economic")
-        return vec - Q @ (Q.T @ vec)
-
-    g_dms = W1 @ T["DMS"]
-    g_abio = project_perp(g_dms, ["const", "haze", "CH4", "C2H4", "C2H6"])
-    g_dmds = project_perp(g_dms, ["const", "haze", "CH4", "C2H4", "C2H6", "DMDS"])
-    f_abio_pct = 100.0 * (g_abio ** 2) / np.sum(g_abio ** 2)
-    f_dmds_pct = 100.0 * (g_dmds ** 2) / np.sum(g_dmds ** 2)
-
-    fig, (ax1, ax2) = plt.subplots(
-        2, 1, figsize=(6.8, 5.2), sharex=True,
-        gridspec_kw={"height_ratios": [1.38, 1.0], "hspace": 0.08}
+    fig, (top, bottom) = plt.subplots(
+        2, 1, figsize=(4.6, 4.1), sharex=True,
+        gridspec_kw={"height_ratios": [1.3, 1.0], "hspace": 0.28},
     )
+    fig.subplots_adjust(left=0.16, right=0.85, top=0.88, bottom=0.12)
+    for ax in (top, bottom):
+        ax.axvspan(*FISHER_WINDOW, color=C_WINDOW, zorder=0)
+        ax.set_xlim(6, 12)
+    for species, label, color, style in [
+        ("DMS", "DMS", C_BLUE, "-"),
+        ("DMDS", "DMDS", C_ORANGE, "--"),
+        ("C2H4", r"C$_2$H$_4$", C_GREEN, "-."),
+        ("C2H6", r"C$_2$H$_6$", C_PURPLE, ":"),
+        ("CH4", r"CH$_4$", C_GRAY, (0, (5, 1, 1, 1))),
+    ]:
+        top.plot(lam_fine, eval_species(lam_fine, species, bands=bands),
+                 color=color, ls=style, label=label)
+    top.set_ylabel("(a) Normalized template")
+    top.set_ylim(0, 1.05)
+    top.set_yticks([0, 0.5, 1])
+    handles, labels = top.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=5, frameon=False,
+               bbox_to_anchor=(0.5, 0.99), handletextpad=0.45, columnspacing=0.85)
 
-    ax1.plot(lam_fine, eval_species(lam_fine, "DMS", BANDS), color=C_BLUE, lw=2.0,
-             label=r"DMS (7.02, 7.66, 9.77, 10.31 $\mu$m)")
-    ax1.plot(lam_fine, eval_species(lam_fine, "DMDS", BANDS), color=C_ORANGE, ls="--", lw=1.8,
-             label=r"DMDS (7.03, 7.73, 10.47 $\mu$m)")
-    ax1.plot(lam_fine, eval_species(lam_fine, "C2H4", BANDS), color=C_GREEN, ls="-.", lw=1.6,
-             label=r"C$_2$H$_4$ (6.92, 10.53 $\mu$m)")
-    ax1.plot(lam_fine, eval_species(lam_fine, "C2H6", BANDS), color=C_PURPLE, ls=":", lw=1.7,
-             label=r"C$_2$H$_6$ (6.82, 12.17 $\mu$m)")
-    ax1.plot(lam_fine, eval_species(lam_fine, "CH4", BANDS), color="#777777", ls="-", lw=1.1,
-             alpha=0.8, label=r"CH$_4$ (7.66 $\mu$m)")
+    right = top.twinx()
+    right.plot(lam_bin, errors, color=C_DARK, lw=1.05, ls=(0, (2, 3)))
+    right.set_ylabel(r"Eq. (2) $\sigma$ (ppm)")
+    right.set_ylim(50, 310)
+    right.set_yticks([75, 150, 225, 300])
 
-    ax1.axvspan(9.35, 10.65, color=C_YELLOW, alpha=0.14, zorder=0)
-    ax1.text(
-        8.66, 0.62, "Key discriminant\n(9.77 vs. 10.47 $\\mu$m)",
-        ha="center", va="center", fontsize=7.6, color="#7A4F00", fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFF9E6", edgecolor="#E6C266", lw=0.7, alpha=0.95)
-    )
-    ax1.annotate("", xy=(9.58, 0.72), xytext=(9.06, 0.65),
-                 arrowprops=dict(arrowstyle="->", color="#8A5A00", lw=0.9))
-    ax1.set_ylabel("Normalized template")
-    ax1.set_ylim(-0.04, 1.38)
-    ax1.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94,
-               edgecolor="#CCCCCC", fontsize=7.5)
+    columns = ["const", "haze", "CH4", "C2H4", "C2H6"]
+    bar_width = 0.086
+    bottom.bar(lam_bin - bar_width / 2, fisher_share(columns), width=bar_width,
+               color=C_BLUE, label="Composite abiotic")
+    bottom.bar(lam_bin + bar_width / 2, fisher_share(columns + ["DMDS"]), width=bar_width,
+               color=C_ORANGE, label="DMDS also allowed")
+    bottom.set_xlabel(WAVELENGTH_LABEL)
+    bottom.set_ylabel("(b) Fisher share (%)")
+    bottom.set_ylim(0, 33)
+    bottom.set_yticks([0, 10, 20, 30])
+    bottom.legend(loc="upper left", frameon=False, title="Nuisance model",
+                  title_fontsize=8.7, borderaxespad=0.4)
+    save(fig, "fig1_templates_fisher")
 
-    ax1r = ax1.twinx()
-    ax1r.plot(lam_bin, sig1, color=C_DARK, lw=1.1, ls=(0, (3, 2)), alpha=0.65)
-    ax1r.set_ylabel(r"1-transit $\sigma_{\rm MIRI}$ (ppm)", color="#444444")
-    ax1r.tick_params(axis="y", colors="#444444")
-    ax1r.set_ylim(50, 340)
-
-    w = 0.085
-    ax2.bar(lam_bin - w / 2, f_abio_pct, width=w, color=C_BLUE, alpha=0.85,
-            label="DMS vs. composite abiotic")
-    ax2.bar(lam_bin + w / 2, f_dmds_pct, width=w, color=C_ORANGE, alpha=0.85,
-            label="DMS vs. abiotic + DMDS")
-    ax2.axvspan(9.35, 10.65, color=C_YELLOW, alpha=0.14, zorder=0)
-
-    mask_win = (lam_bin >= 9.35) & (lam_bin <= 10.65)
-    frac_dmds_win = np.sum(f_dmds_pct[mask_win])
-    frac_abio_win = np.sum(f_abio_pct[mask_win])
-    ax2.text(
-        6.15, 22.0,
-        f"9.35–10.65 $\\mu$m share:\n  DMS vs. abiotic: {frac_abio_win:.1f}%\n  DMS vs. DMDS: {frac_dmds_win:.1f}%",
-        fontsize=8.0, bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#CCCCCC", alpha=0.95)
-    )
-    ax2.set_xlabel(r"Wavelength $\lambda$ ($\mu$m)")
-    ax2.set_ylabel("Fisher info share (%)")
-    ax2.set_xlim(6.0, 12.0)
-    ax2.set_ylim(0, 34)
-    ax2.legend(loc="upper right", frameon=True, framealpha=0.92, edgecolor="#CCCCCC")
-    save_fig(fig, "fig1_templates_fisher")
-
-
-def make_fig2():
+# ===========================================================================
+# FIGURE 2: Held-Out False-Alarm Inflation Paradox (Two-Column)
+# ===========================================================================
+def make_fig2(results):
     ntrs = [1, 3, 6, 12]
-    cells = RES["cells"]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True,
+    cells = results["cells"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 3.3), sharey=True,
                                    gridspec_kw={"wspace": 0.08})
-    for ax, a_abio, title in [(ax1, 60, r"Moderate abiotic ($A_{\rm C_2H_4}=60$ ppm)"),
-                              (ax2, 120, r"Strong abiotic ($A_{\rm C_2H_4}=120$ ppm)")]:
+    for ax, a_abio, title in [(ax1, 60, r"(a) Moderate background (60 ppm C$_2$H$_4$)"),
+                              (ax2, 120, r"(b) Strong background (120 ppm C$_2$H$_4$)")]:
         f_flat5 = [cells[f"MIRI_0.0_{n}_{a_abio}"]["far_flat5"] for n in ntrs]
         f_ch4_5 = [cells[f"MIRI_0.0_{n}_{a_abio}"]["far_ch4_5"] for n in ntrs]
         f_ch4_3 = [cells[f"MIRI_0.0_{n}_{a_abio}"]["far_ch4_3"] for n in ntrs]
         f_uncal = [cells[f"MIRI_0.5_{n}_{a_abio}"]["far_uncal"] for n in ntrs]
-        f_cal = [cells[f"MIRI_0.5_{n}_{a_abio}"]["far_cal"] for n in ntrs]
-        ax.plot(ntrs, f_flat5, "o-", color=C_ORANGE, lw=1.8, ms=5, label=r"Flat-line null (5%, $\gamma=0$)")
-        ax.plot(ntrs, f_ch4_5, "s-", color=C_YELLOW, lw=1.8, ms=5, label=r"CH$_4$-only null (5%, $\gamma=0$)")
-        ax.plot(ntrs, f_ch4_3, "^--", color=C_PURPLE, lw=1.5, ms=5, label=r"CH$_4$-only null (3$\sigma$, $\gamma=0$)")
-        ax.plot(ntrs, f_uncal, "D:", color=C_SKY, lw=1.6, ms=4.5, label=r"Abiotic uncal. ($\gamma=0.5$)")
-        ax.plot(ntrs, f_cal, "v-", color=C_BLUE, lw=2.0, ms=5, label=r"Abiotic cal. ($\gamma=0.5$)")
-        ax.axhline(5.0, color=C_DARK, ls="--", lw=0.9, alpha=0.8)
+        f_cal   = [cells[f"MIRI_0.5_{n}_{a_abio}"]["far_cal"]   for n in ntrs]
+
+        ax.plot(ntrs, f_flat5, "o-", color=C_ORANGE, lw=1.8, ms=5, label="Flat line (nominal 5%)")
+        ax.plot(ntrs, f_ch4_5, "s-", color=C_YELLOW, lw=1.8, ms=5, label=r"CH$_4$ only (nominal 5%)")
+        ax.plot(ntrs, f_ch4_3, "^--", color=C_PURPLE, lw=1.5, ms=5, label=r"CH$_4$ only (nominal $3\sigma$)")
+        ax.plot(ntrs, f_uncal, "D:", color=C_SKY, lw=1.6, ms=4.5, label="Composite, white fit (nominal 5%)")
+        ax.plot(ntrs, f_cal, "v-", color=C_BLUE, lw=2.0, ms=5, label="Composite, matched fit (calibrated)")
+        ax.axhline(5.0, color=C_DARK, ls="--", lw=0.9, alpha=0.8, label="5% reference")
         ax.set_title(title, fontsize=9.6)
         ax.set_xlabel(r"Number of MIRI transits ($N_{\rm tr}$)")
         ax.set_xticks(ntrs)
         ax.set_ylim(-2, 106)
         ax.grid(alpha=0.22, lw=0.6)
-    ax1.set_ylabel("False DMS attribution (%) [zero DMS]")
+    ax1.set_ylabel("False DMS attribution (%)")
+    fig.subplots_adjust(bottom=0.27, top=0.91)
     handles, labels = ax1.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 1.11),
-               ncol=3, fontsize=7.6, frameon=True, framealpha=0.96, edgecolor="#CCCCCC")
-    save_fig(fig, "fig2_far_inflation")
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.51, -0.005),
+               ncol=3, frameon=False, columnspacing=0.9, handletextpad=0.4)
+    save(fig, "fig2_far_inflation")
 
-
-def make_fig3():
-    cells = RES["cells"]
-    ntrs = [1, 3, 6, 12]
-    abios = [0, 60, 120]
-    fig, axes = plt.subplots(2, 2, figsize=(6.2, 5.0), sharex=True, sharey=True,
-                             gridspec_kw={"wspace": 0.12, "hspace": 0.24})
+# ===========================================================================
+# FIGURE 3: 48-Cell Calibrated Sensitivity Heatmap (A90)
+# ===========================================================================
+def make_fig3(results):
+    cells = results["cells"]
+    visits = [1, 3, 6, 12]
+    ethylene = [0, 60, 120]
+    fig = plt.figure(figsize=(4.6, 4.05), layout="constrained")
+    layout = fig.add_gridspec(2, 3, width_ratios=[1, 1, 0.08])
     configs = [
-        (axes[0, 0], "MIRI", 0.0, r"(a) MIRI-only, $\gamma=0$"),
-        (axes[0, 1], "JOINT", 0.0, r"(b) Joint NIR+MIR, $\gamma=0$"),
-        (axes[1, 0], "MIRI", 0.5, r"(c) MIRI-only, $\gamma=0.5$"),
-        (axes[1, 1], "JOINT", 0.5, r"(d) Joint NIR+MIR, $\gamma=0.5$"),
+        ("MIRI", 0.0, "(a) MIRI only"),
+        ("JOINT", 0.0, "(b) Synthetic NIR + MIRI"),
+        ("MIRI", 0.5, "(c) MIRI only"),
+        ("JOINT", 0.5, "(d) Synthetic NIR + MIRI"),
     ]
     norm = LogNorm(vmin=60, vmax=500)
-    im = None
-    for ax, cov, gam, title in configs:
-        mat = np.zeros((4, 3))
-        for i, n in enumerate(ntrs):
-            for j, a in enumerate(abios):
-                mat[3 - i, j] = cells[f"{cov}_{gam}_{n}_{a}"]["A90"]
-        im = ax.imshow(mat, cmap="cividis", norm=norm, aspect="auto")
-        ax.set_title(title, fontsize=9.0)
-        ax.set_xticks([0, 1, 2])
-        ax.set_xticklabels(["0", "60", "120"])
-        ax.set_yticks([0, 1, 2, 3])
-        ax.set_yticklabels(["12", "6", "3", "1"])
-        for r in range(4):
-            for c in range(3):
-                val = int(mat[r, c])
-                txt = f"{val}" if val < 500 else r"$\geq$500"
-                col = "black" if val >= 220 else "white"
-                ax.text(c, r, txt, ha="center", va="center", color=col, fontsize=8.2, fontweight="bold")
-    axes[1, 0].set_xlabel(r"Abiotic confounder $A_{\rm C_2H_4}$ (ppm)")
-    axes[1, 1].set_xlabel(r"Abiotic confounder $A_{\rm C_2H_4}$ (ppm)")
-    axes[0, 0].set_ylabel(r"MIRI transits ($N_{\rm tr}$)")
-    axes[1, 0].set_ylabel(r"MIRI transits ($N_{\rm tr}$)")
-    cbar = fig.colorbar(im, ax=axes.ravel().tolist(), fraction=0.032, pad=0.03)
-    cbar.set_label(r"Calibrated 90% detection threshold $A_{90}$ (ppm)", fontsize=8.8)
-    cbar.set_ticks([60, 100, 150, 200, 300, 400, 500])
-    cbar.set_ticklabels(["60", "100", "150", "200", "300", "400", "500"])
-    save_fig(fig, "fig3_sensitivity_heatmap")
+    for index, (coverage, gamma, title) in enumerate(configs):
+        panel_row, panel_col = divmod(index, 2)
+        ax = fig.add_subplot(layout[panel_row, panel_col])
+        records = [[cells[f"{coverage}_{gamma}_{n}_{a}"] for a in ethylene] for n in visits]
+        values = np.array([[record["A90"] if record["A90_reached"] else 500
+                            for record in row] for row in records])
+        amplitude_edges = np.arange(len(ethylene) + 1) - 0.5
+        visit_edges = np.arange(len(visits) + 1) - 0.5
+        image = ax.pcolormesh(amplitude_edges, visit_edges, values, cmap="cividis", norm=norm)
+        ax.set_title(title, fontsize=9.2)
+        ax.set_xticks(range(3), ethylene)
+        ax.set_yticks(range(4), visits)
+        ax.tick_params(length=0, labelbottom=panel_row == 1, labelleft=panel_col == 0)
+        if panel_col == 0:
+            ax.set_ylabel(rf"MIRI transits ($\gamma={gamma:g}$)")
+        for row, col in np.ndindex(values.shape):
+            value = values[row, col]
+            rgb = image.cmap(norm(value))[:3]
+            light = np.dot(rgb, [0.2126, 0.7152, 0.0722])
+            label = f"{value:g}" if records[row][col]["A90_reached"] else r"$>500$"
+            ax.text(col, row, label, ha="center", va="center", fontweight="semibold",
+                    color=C_DARK if light > 0.54 else "white", fontsize=10.6)
+    fig.supxlabel(r"Injected C$_2$H$_4$ amplitude (ppm)", fontsize=10.0)
+    cbar = fig.colorbar(image, cax=fig.add_subplot(layout[:, 2]))
+    cbar.solids.set_rasterized(False)
+    cbar.set_label(r"Calibrated $A_{90}$ (ppm)")
+    cbar.set_ticks([60, 100, 150, 250, 500], labels=["60", "100", "150", "250", "500"])
+    cbar.minorticks_off()
+    save(fig, "fig3_sensitivity_heatmap")
 
 
-def make_fig4():
-    fc = RES["forecast"]
-    nat = RES["native_error_forecasts"]
-    ntrs = np.array(fc["MIRI_g0.0"]["n_tr"])
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 3.6), sharey=True,
-                                   gridspec_kw={"wspace": 0.08})
+def make_fig4(results):
+    forecast = results["forecast"]
+    native = results["native_error_forecasts"]
+    fig, axes = plt.subplots(2, 2, figsize=(7.45, 5.35), sharey=True)
+    fig.subplots_adjust(left=0.105, right=0.98, top=0.94, bottom=0.235,
+                        hspace=0.66, wspace=0.16)
+    for ax in axes.flat:
+        ax.axvspan(2, 4, color=C_WINDOW, zorder=0)
+        ax.axhline(90, color=C_GRAY, lw=0.9, ls="--", zorder=1)
+        ax.set_ylim(0, 104)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.grid(axis="y", color="#DEDFE3", lw=0.55)
+    fig.supylabel("Power at fixed nominal cutoff (%)", x=0.014, fontsize=10.0)
+    fig.supxlabel("Total MIRI transits (5.85 h science exposure per transit)",
+                  y=0.135, fontsize=10.0)
 
-    for ax, cov, title in [(ax1, "MIRI", r"(a) MIRI-only (6–12 $\mu$m)"),
-                           (ax2, "JOINT", r"(b) Joint NIR+MIR forecast (0.8–12 $\mu$m)")]:
-        r0 = fc[f"{cov}_g0.0"]
-        r5 = fc[f"{cov}_g0.5"]
-        ax.axvspan(2, 4, color="#FFE8A3", alpha=0.55, zorder=0,
-                   label="Madhusudhan+25 (1–3 add'l; 2–4 total)")
-        ax.plot(ntrs[:25], r0["flat_3s"][:25], "o:", color=C_GRAY, ms=3.2, lw=1.3,
-                label=r"Naive flat-line (nom. 3$\sigma$, $\gamma=0$)")
-        ax.plot(ntrs[:25], r0["abio_5pct"][:25], "s-", color=C_SKY, ms=3.2, lw=1.5,
-                label=r"Abiotic (nom. 5%, $\gamma=0$)")
-        ax.plot(ntrs[:25], r0["abio_3s"][:25], "o-", color=C_BLUE, ms=3.8, lw=2.0,
-                label=r"Abiotic Eq.(2) (nom. 3$\sigma$, $\gamma=0$)")
-        ax.plot(ntrs[:25], r5["abio_3s"][:25], "D-", color=C_ORANGE, ms=3.2, lw=1.7,
-                label=r"Abiotic Eq.(2) (nom. 3$\sigma$, $\gamma=0.5$)")
-        ax.plot(ntrs[:25], r0["dmds_5pct"][:25], "^--", color=C_GREEN, ms=3.2, lw=1.4,
-                label=r"DMS w/ DMDS allowed (nom. 5%, $\gamma=0$)")
-        if cov == "MIRI":
-            fl = fc["MIRI_g0.0_floor15"]
-            fn = np.array(fl["n_tr"])
-            fp = np.array(fl["abio_3s"])
-            yerr = [fp - np.array(fl["ci_lo"]), np.array(fl["ci_hi"]) - fp]
-            ax.errorbar(fn, fp, yerr=yerr, fmt="x", color=C_DARK, ms=4.5, capsize=2.2, lw=1.0,
-                        label=r"Eq.(2) + 15 ppm scenario (3$\sigma$)")
-            ax.plot(nat["jexores"]["n_tr"][:25], nat["jexores"]["abio_3s"][:25], "--", color=C_RED, lw=1.5,
-                    label=r"Native JExoRES errors (3$\sigma$, $\gamma=0$)")
-            ax.plot(nat["jexopipe"]["n_tr"][:25], nat["jexopipe"]["abio_3s"][:25], "-.", color=C_PURPLE, lw=1.5,
-                    label=r"Native JexoPipe errors (3$\sigma$, $\gamma=0$)")
-        ax.axhline(90.0, color=C_DARK, ls="--", lw=0.9, alpha=0.75)
-        ax.set_xlim(0.5, 25.5)
-        ax.set_ylim(-2, 105)
-        ax.set_xlabel(r"Total JWST MIRI transits ($N_{\rm tr}$; 5.85 h each)")
-        ax.grid(alpha=0.22, lw=0.6)
-        ax_top = ax.twiny()
-        ax_top.set_xlim(0.5 * 5.85, 25.5 * 5.85)
-        ax_top.set_xlabel("MIRI science exposure (hours)", fontsize=8.6)
-        ax_top.set_title(title, fontsize=9.6, pad=10)
+    smooth = forecast["MIRI_g0.0"]
+    smooth_avg = results["forecast_integrated"]["MIRI_g0.0"]
+    smooth_limits = np.array(smooth["ci95_pct"]["abio_3s"])
+    measured = [
+        (native["jexores"], C_BLUE, "-", "Published JExoRES"),
+        (native["jexopipe"], C_ORANGE, "-.", "Published JexoPipe"),
+    ]
+    for col, ax in enumerate(axes[0]):
+        if col == 0:
+            eq2 = smooth
+            eq2_lo, eq2_hi = smooth_limits.T
+            curves = [(record, record["ci_lo"], record["ci_hi"], color, style, label)
+                      for record, color, style, label in measured]
+        else:
+            eq2 = smooth_avg
+            eq2_lo, eq2_hi = eq2["ci_lo"], eq2["ci_hi"]
+            curves = [(record["integrated"], record["integrated"]["ci_lo"],
+                       record["integrated"]["ci_hi"], color, style, label)
+                      for record, color, style, label in measured]
+        curves.insert(0, (eq2, eq2_lo, eq2_hi, C_DARK, "-", "Smooth Eq. (2)"))
+        for record, low, high, color, style, label in curves:
+            visits = record["n_tr"]
+            power = record["abio_3s"]
+            ax.fill_between(visits, low, high, color=color, alpha=0.15, linewidth=0)
+            ax.plot(visits, power, color=color, ls=style, lw=1.7, label=label)
+            crossing = next((i for i, value in enumerate(power) if value >= 90), None)
+            if crossing is not None:
+                ax.plot(visits[crossing], power[crossing], marker="o", ms=3.6,
+                        markerfacecolor="white", markeredgecolor=color, zorder=4)
+        ax.set_xlim(0.7, 30.4)
+        ax.set_xticks([1, 5, 10, 15, 20, 25, 30])
+    axes[0, 0].set_title(r"(a) Abiotic $3\sigma$, center sampled", loc="left")
+    axes[0, 1].set_title(r"(b) Abiotic $3\sigma$, bin averaged", loc="left")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="center", bbox_to_anchor=(0.54, 0.595),
+               ncol=3, handletextpad=0.5, frameon=False)
 
-    ax1.set_ylabel("Power at nominal cutoff (%)")
-    handles, labels = ax1.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.51, -0.28),
-               ncol=3, fontsize=7.0, frameon=True, framealpha=0.96, edgecolor="#CCCCCC")
-    save_fig(fig, "fig4_k218_forecast")
+    curve_specs = [
+        ("flat_3s", 0.0, C_GRAY, ":", r"Flat-line $3\sigma$"),
+        ("abio_5pct", 0.0, C_GREEN, "-.", "Abiotic 5%"),
+        ("abio_3s", 0.0, C_DARK, "-", r"Abiotic $3\sigma$, $\gamma=0$"),
+        ("abio_3s", 0.5, C_PURPLE, "--", r"Abiotic $3\sigma$, $\gamma=0.5$"),
+    ]
+    for ax, coverage, title in [
+        (axes[1, 0], "MIRI", "(c) MIRI only, Eq. (2)"),
+        (axes[1, 1], "JOINT", "(d) Synthetic NIR + MIRI, Eq. (2)"),
+    ]:
+        for key, gamma, color, style, label in curve_specs:
+            record = forecast[f"{coverage}_g{gamma}"]
+            ax.plot(record["n_tr"], record[key], color=color, ls=style, lw=1.7, label=label)
+        ax.set_title(title, loc="left")
+        ax.set_xlim(0.7, 30.4)
+        ax.set_xticks([1, 5, 10, 15, 20, 25, 30])
+    floor = forecast["MIRI_g0.0_floor15"]
+    power = np.array(floor["abio_3s"])
+    yerr = [power - floor["ci_lo"], floor["ci_hi"] - power]
+    axes[1, 0].errorbar(floor["n_tr"], power, yerr=yerr, fmt="x", color=C_BLUE,
+                        ms=4.0, capsize=1.7, lw=0.8, label=r"Abiotic $3\sigma$, 15 ppm floor")
+    handles, labels = axes[1, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.54, 0.018),
+               ncol=3, frameon=False, columnspacing=1.1, handletextpad=0.5)
+    save(fig, "fig4_k218_forecast")
 
-
-def make_fig5():
-    fc = RES["forecast"]
-    mx = RES["mixture"]
+# ===========================================================================
+# FIGURE 5: DMS vs. DMDS Discrimination & Organosulfur Mixture (Two-Column)
+# ===========================================================================
+def make_fig5(results):
+    fc = results["forecast"]
+    mx = results["mixture"]
     ntrs = np.array(fc["MIRI_g0.0"]["n_tr"][:22])
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.2),
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.55),
                                    gridspec_kw={"wspace": 0.28})
 
     ax1.plot(ntrs, fc["MIRI_g0.0"]["dmds_5pct"][:22], "o-", color=C_BLUE, ms=3.8, lw=1.8,
              label=r"MIRI-only, $\gamma=0$")
     ax1.plot(ntrs, fc["JOINT_g0.0"]["dmds_5pct"][:22], "s--", color=C_GREEN, ms=3.6, lw=1.6,
-             label=r"Joint NIR+MIR, $\gamma=0$")
+             label=r"Joint, $\gamma=0$")
     ax1.plot(ntrs, fc["MIRI_g0.5"]["dmds_5pct"][:22], "^-", color=C_ORANGE, ms=3.8, lw=1.8,
              label=r"MIRI-only, $\gamma=0.5$")
     ax1.plot(ntrs, fc["JOINT_g0.5"]["dmds_5pct"][:22], "D--", color=C_PURPLE, ms=3.4, lw=1.6,
-             label=r"Joint NIR+MIR, $\gamma=0.5$")
+             label=r"Joint, $\gamma=0.5$")
     ax1.axhline(90.0, color=C_DARK, ls="--", lw=0.9, alpha=0.75)
-    ax1.set_title(r"(a) DMS with DMDS allowed ($A_{\rm DMS}=120$ ppm)", fontsize=8.8)
+    ax1.set_title("(a) DMS contribution with DMDS allowed", loc="left")
     ax1.set_xlabel(r"MIRI transits ($N_{\rm tr}$)")
     ax1.set_ylabel("Power at nominal 5% cutoff (%)")
     ax1.set_xlim(0.5, 22.5)
     ax1.set_ylim(-2, 105)
     ax1.grid(alpha=0.22, lw=0.6)
-    ax1.legend(loc="lower right", fontsize=7.5, frameon=True, framealpha=0.94, edgecolor="#CCCCCC")
+    ax1.legend(loc="upper left", bbox_to_anchor=(-0.015, -0.22), ncol=2,
+               title="Joint uses synthetic NIR", title_fontsize=8.6,
+               frameon=False, columnspacing=0.9, handletextpad=0.5)
 
     f_dm = mx["f_dmds"]
     ax2.plot(f_dm, mx["dms_above_abio"], "o-", color=C_BLUE, ms=4.5, lw=1.8,
-             label="DMS detected above abiotic")
-    ax2.plot(f_dm, mx["dms_with_dmds_allowed"], "s-", color=C_GREEN, ms=4.5, lw=1.8,
-             label="Detect DMS (DMDS allowed)")
-    ax2.plot(f_dm, mx["dmds_with_dms_allowed"], "^-", color=C_ORANGE, ms=4.5, lw=1.8,
-             label="Detect DMDS (DMS allowed)")
-    ax2.set_title(r"(b) Organosulfur mixture ($N_{\rm tr}=6$, 120 ppm)", fontsize=9.2)
-    ax2.set_xlabel(r"DMDS fraction $f_{\rm DMDS} = A_{\rm DMDS}/(A_{\rm DMS}+A_{\rm DMDS})$")
-    ax2.set_ylabel("Trigger rate at nominal 5% cutoff (%)")
+             label="DMS above composite abiotic")
+    ax2.plot(f_dm, mx["rej_dmds_for_dms"], "s-", color=C_GREEN, ms=4.5, lw=1.8,
+             label="DMS with DMDS allowed")
+    ax2.plot(f_dm, mx["rej_dms_for_dmds"], "^-", color=C_ORANGE, ms=4.5, lw=1.8,
+             label="DMDS with DMS allowed")
+    ax2.set_title("(b) Mixture, six MIRI transits", loc="left")
+    ax2.set_xlabel("DMDS fraction of injected sulfur")
+    ax2.set_ylabel("Trigger rate (%)")
     ax2.set_xlim(-0.04, 1.04)
     ax2.set_ylim(-2, 105)
     ax2.grid(alpha=0.22, lw=0.6)
-    ax2.legend(loc="upper right", fontsize=7.3, frameon=True, framealpha=0.94, edgecolor="#CCCCCC")
-    save_fig(fig, "fig5_dmds_mixture")
+    ax2.legend(loc="upper left", bbox_to_anchor=(-0.015, -0.22), frameon=False)
 
+    fig.subplots_adjust(left=0.105, right=0.98, bottom=0.31, top=0.91)
+    save(fig, "fig5_dmds_mixture")
 
-def make_fig6():
-    sw = RES["boundary_sweep"]
-    og = RES["offgrid_boundary"]
-    rn = RES["red_noise"]
-    ex = RES["extra_confounders"]
+# ===========================================================================
+# FIGURE 6: Referee-Driven Stress Tests (Two-Column, 3 Panels)
+# ===========================================================================
+def make_fig6(results):
+    sw = results["boundary_sweep"]
+    og = results["offgrid_boundary"]
+    rn = results["red_noise"]
+    ex = results["extra_confounders"]
 
     fig, (ax1, ax2, ax3) = plt.subplots(
-        1, 3, figsize=(7.8, 3.15), gridspec_kw={"wspace": 0.44}
+        1, 3, figsize=(7.8, 3.5), gridspec_kw={"wspace": 0.42}
     )
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.36, top=0.91)
 
+    # Panel (a): Boundary sweep + off-grid counterexample marker
     a_c2 = sw["a_c2h4"]
-    ax1.plot(a_c2, sw["far_emp95"], "^--", color=C_ORANGE, ms=4, label=f"Emp. 95% ($q={sw['q_emp95']:.2f}$)")
-    ax1.plot(a_c2, sw["far_w60"], "s-", color=C_SKY, ms=4, label=f"Wilks@60 ($q={sw['q_w60']:.2f}$)")
-    ax1.plot(a_c2, sw["far_nom"], "o-", color=C_BLUE, lw=2.0, ms=4, label=r"Interior ($q=2.71$)")
-    ax1.plot([0], [og["far_pct"]], "*", color=C_RED, ms=8.5, zorder=5,
-             label=f"Off-grid face ({og['far_pct']:.1f}%)")
+    ax1.plot(a_c2, sw["far_emp95"], "^--", color=C_ORANGE, ms=4,
+             label=rf"Empirical 95th percentile ($q={sw['q_emp95']:.2f}$)")
+    ax1.plot(a_c2, sw["far_w60"], "s-", color=C_SKY, ms=4,
+             label=rf"Tolerance cutoff at 60 ppm ($q={sw['q_w60']:.2f}$)")
+    ax1.plot(a_c2, sw["far_nom"], "o-", color=C_BLUE, lw=1.8, ms=4,
+             label=r"Nominal cutoff ($q=2.71$)")
+    ax1.plot([0], [og["far_pct"]], "*", color="#B2182B", ms=8.5, zorder=5,
+             label="Joint, off-grid null")
     ax1.axhline(5.0, color=C_DARK, ls="--", lw=0.9)
-    ax1.set_title("(a) Null boundary FAR", fontsize=9.2)
+    ax1.set_title("(a) Null boundary", loc="left")
     ax1.set_xlabel(r"True $A_{\rm C_2H_4}$ (ppm)")
     ax1.set_ylabel("Held-out FAR (%)")
-    ax1.set_ylim(0, 11.8)
+    ax1.set_ylim(0, 8.8)
     ax1.grid(alpha=0.22, lw=0.6)
-    ax1.legend(loc="upper left", fontsize=6.4, frameon=True, framealpha=0.93)
+    ax1.legend(loc="upper left", bbox_to_anchor=(-0.015, -0.26),
+               fontsize=7.9, handletextpad=0.5, frameon=False)
 
+    # Panel (b): Red-noise misspecification
     labels = ["AR(0.3)", "AR(0.5)", "AR(0.7)", "GP-SE"]
+    b_white = [rn[l]["white"] for l in labels]
+    b_g05   = [rn[l]["fixed05"] for l in labels]
+    b_est   = [rn[l]["est_gls"] for l in labels]
     x = np.arange(len(labels))
     w = 0.26
-    ax2.bar(x - w, [rn[l]["white"] for l in labels], width=w, color=C_ORANGE, label="White fit")
-    ax2.bar(x, [rn[l]["fixed05"] for l in labels], width=w, color=C_SKY, label=r"Fixed $\gamma=0.5$")
-    ax2.bar(x + w, [rn[l]["est_gls"] for l in labels], width=w, color=C_BLUE, label=r"Est. $\hat{\gamma}$ GLS")
+    ax2.bar(x - w, b_white, width=w, color=C_ORANGE, label="White fit")
+    ax2.bar(x, b_g05, width=w, color=C_SKY, label=r"Fixed $\gamma=0.5$")
+    ax2.bar(x + w, b_est, width=w, color=C_BLUE, label=r"Est. $\hat{\gamma}$ GLS")
     ax2.axhline(5.0, color=C_DARK, ls="--", lw=0.9)
-    ax2.set_title("(b) Red-noise misspec.", fontsize=9.2)
+    ax2.set_title("(b) Red-noise fits", loc="left")
     ax2.set_xticks(x)
-    ax2.set_xticklabels(labels, fontsize=7.6, rotation=18, ha="right")
+    ax2.set_xticklabels(["0.3", "0.5", "0.7", "SE GP"], fontsize=8.8)
+    ax2.set_xlabel(r"True AR(1) $\gamma$ or GP")
     ax2.set_ylabel("Held-out FAR (%)")
     ax2.set_ylim(0, 9.8)
     ax2.grid(alpha=0.22, lw=0.6, axis="y")
-    ax2.legend(loc="upper left", fontsize=6.7, frameon=True, framealpha=0.93)
+    ax2.legend(loc="upper left", bbox_to_anchor=(-0.015, -0.26),
+               fontsize=8.2, handletextpad=0.5, frameon=False)
 
-    cats = ["Base", r"+C$_3$H$_4$", r"+CH$_3$SH", "+Both"]
+    # Panel (c): Extra confounders
+    cats = ["Base", r"C$_3$H$_4$", r"CH$_3$SH", "Both"]
     xc = np.arange(len(cats))
     w2 = 0.35
     ax3.bar(xc - w2 / 2, ex["miri"], width=w2, color=C_BLUE, label="MIRI-only")
-    ax3.bar(xc + w2 / 2, ex["joint"], width=w2, color=C_GREEN, label="Joint NIR+MIR")
-    ax3.set_title("(c) Extra confounders", fontsize=9.2)
+    ax3.bar(xc + w2 / 2, ex["joint"], width=w2, color=C_GREEN, label="Joint with synthetic NIR")
+    ax3.set_title("(c) Added confounders", loc="left")
     ax3.set_xticks(xc)
-    ax3.set_xticklabels(cats, fontsize=7.6, rotation=20, ha="right")
+    ax3.set_xticklabels(cats, fontsize=8.3)
     ax3.set_ylabel(r"1-transit $\sigma_{\rm DMS}$ (ppm)", labelpad=2)
-    ax3.set_ylim(0, 210)
+    ax3.set_ylim(0, 205)
     ax3.grid(alpha=0.22, lw=0.6, axis="y")
-    ax3.legend(loc="upper left", fontsize=6.8, frameon=True, framealpha=0.93)
-    save_fig(fig, "fig6_referee_diagnostics")
+    ax3.legend(loc="upper left", bbox_to_anchor=(-0.015, -0.26),
+               fontsize=8.2, handletextpad=0.5, frameon=False)
 
+    save(fig, "fig6_referee_diagnostics")
 
-def make_fig7():
-    lam_r = np.array(GO["jexores"]["lam"])
-    dep_r = np.array(GO["jexores"]["depth_ppm"])
-    err_r = np.array(GO["jexores"]["err_ppm"])
-    lam_p = np.array(GO["jexopipe"]["lam"])
-    dep_p = np.array(GO["jexopipe"]["depth_ppm"])
-    err_p = np.array(GO["jexopipe"]["err_ppm"])
+# ===========================================================================
+# FIGURE 7: Empirical Validation on GO 2722 MIRI/LRS Spectra (Monomer Bands)
+# ===========================================================================
+def make_fig7(results):
+    observed = results["empirical_all"]
+    fig = plt.figure(figsize=(7.4, 5.6))
+    layout = fig.add_gridspec(4, 2, height_ratios=[2.05, 0.95, 0.32, 1.55],
+                              hspace=0.26, wspace=0.14)
+    fig.subplots_adjust(left=0.105, right=0.985, bottom=0.095, top=0.94)
+    depth_axes = []
+    residual_axes = []
+    fits = [
+        ("flat", "Flat line", C_GRAY, "--", 1.2),
+        ("abiotic", "Composite abiotic", C_BLUE, "-", 1.8),
+        ("abiotic_dms", "Abiotic + DMS", "#B2182B", "-.", 1.45),
+        ("abiotic_dmds", "Abiotic + DMDS", C_ORANGE, ":", 1.55),
+    ]
+    for col, (key, title) in enumerate([("jexores", "(a) JExoRES"), ("jexopipe", "(b) JexoPipe")]):
+        spectrum = observed[key]
+        wavelength = spectrum["wavelength_um"]
+        depth = np.array(spectrum["depth_ppm"])
+        errors = np.array(spectrum["sigma_ppm"])
+        fitted = spectrum["integrated"]["g0.0"]["fitted"]
 
-    Te = build_templates(lam_r, [len(lam_r)], "MIRI", BANDS)
-    We, _ = build_whitening(err_r, [len(lam_r)], 0.0)
-    ye = We @ dep_r
+        depth_ax = fig.add_subplot(layout[0, col], sharey=depth_axes[0] if depth_axes else None)
+        residual_ax = fig.add_subplot(layout[1, col], sharex=depth_ax,
+                                      sharey=residual_axes[0] if residual_axes else None)
+        depth_axes.append(depth_ax)
+        residual_axes.append(residual_ax)
 
-    def fit_curve(free_c, pos_c):
-        m = SemiNNLSModel(We, Te, free_c, pos_c)
-        a_pos, rss = m.solve_single(ye)
-        Xp = np.column_stack([We @ Te[c] for c in pos_c]) if pos_c else np.zeros((len(lam_r), 0))
-        Xf = np.column_stack([We @ Te[c] for c in free_c])
-        beta, _, _, _ = linalg.lstsq(Xf, ye - (Xp @ a_pos if pos_c else 0.0))
-        lf = np.linspace(5.75, 11.85, 300)
-        Tf = {sp: eval_species(lf, sp, BANDS) for sp in BANDS}
-        Tf["const"] = np.ones_like(lf)
-        Tf["haze"] = -np.log(lf / 8.0) / np.std(np.log(lam_r / 8.0))
-        yhat_bin = sum(beta[i] * Te[c] for i, c in enumerate(free_c)) + sum(a_pos[i] * Te[c] for i, c in enumerate(pos_c))
-        yhat_fine = sum(beta[i] * Tf[c] for i, c in enumerate(free_c)) + sum(a_pos[i] * Tf[c] for i, c in enumerate(pos_c))
-        return lf, yhat_fine, yhat_bin, rss
+        for ax in (depth_ax, residual_ax):
+            ax.axvspan(*FISHER_WINDOW, color=C_WINDOW, zorder=0)
+            ax.set_xlim(5.58, 12.02)
+            ax.set_xticks([6, 7, 8, 9, 10, 11, 12])
+            ax.tick_params(labelleft=col == 0)
+            ax.grid(axis="y", color="#DEDFE3", lw=0.55)
+        depth_ax.set_title(title, loc="left")
+        depth_ax.set_ylim(1730, 3890)
+        depth_ax.set_yticks([2000, 2500, 3000, 3500])
+        depth_ax.tick_params(labelbottom=False)
+        depth_ax.errorbar(wavelength, depth, xerr=spectrum["half_width_um"], yerr=errors,
+                          fmt="o", ms=2.6, color=C_DARK, ecolor="#969696",
+                          lw=0.72, capsize=1.25, label=r"Published data ($1\sigma$)", zorder=2)
+        residual_ax.axhline(0, color=C_GRAY, lw=0.8, zorder=1)
+        residual_ax.set_ylim(-3.0, 3.0)
+        residual_ax.set_yticks([-2, 0, 2])
+        for model, label, color, style, width in fits:
+            # The ordinates are the saved native-bin averages for this reduction.
+            # Connecting lines guide the eye between the centers.
+            depth_ax.plot(wavelength, fitted[model], color=color, ls=style, lw=width,
+                          label=label, zorder=3)
+            residual = (depth - fitted[model]) / errors
+            residual_ax.plot(wavelength, residual, color=color, ls=style, lw=width * 0.75)
 
-    lf, y_flat_f, y_flat_b, r_flat = fit_curve(["const"], [])
-    _, y_abio_f, y_abio_b, r_abio = fit_curve(["const", "haze"], ["CH4", "C2H4", "C2H6"])
-    _, y_dms_f, y_dms_b, r_dms = fit_curve(["const", "haze"], ["CH4", "C2H4", "C2H6", "DMS"])
-    _, y_dmds_f, y_dmds_b, r_dmds = fit_curve(["const", "haze"], ["CH4", "C2H4", "C2H6", "DMDS"])
+    depth_axes[0].set_ylabel("Transit depth (ppm)")
+    residual_axes[0].set_ylabel(r"Residual ($\sigma$)")
+    handles, labels = depth_axes[0].get_legend_handles_labels()
+    labels = [labels[-1], *labels[:-1]]
+    handles = [handles[-1], *handles[:-1]]
+    fit_legend = fig.add_subplot(layout[2, :])
+    fit_legend.axis("off")
+    fit_legend.legend(handles, labels, loc="center", ncol=5,
+                      frameon=False, columnspacing=1.15, handletextpad=0.45)
 
-    fig = plt.figure(figsize=(7.6, 4.4))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1.55, 1.0], height_ratios=[1.85, 1.0],
-                          hspace=0.06, wspace=0.28)
-    ax1 = fig.add_subplot(gs[0, 0])
-    ax1r = fig.add_subplot(gs[1, 0], sharex=ax1)
-    ax2 = fig.add_subplot(gs[:, 1])
-
-    ax1.axvspan(9.35, 10.65, color=C_YELLOW, alpha=0.14, zorder=0)
-    ax1.text(10.0, 3360, "DMS/DMDS\nwindow", ha="center", va="top", fontsize=7.3,
-             color="#8A5A00", fontweight="bold")
-    ax1.errorbar(lam_r, dep_r, yerr=err_r, fmt="o", color=C_DARK, ms=3.5, lw=0.8, capsize=1.5,
-                 zorder=4, label="GO 2722 JExoRES (29 bins)")
-    ax1.errorbar(lam_p, dep_p, yerr=err_p, fmt="s", mfc="none", mec="#888888", ecolor="#BBBBBB",
-                 ms=3.5, lw=0.7, capsize=1.2, zorder=3, label="GO 2722 JexoPipe (open squares)")
-    ax1.plot(lf, y_flat_f, "--", color="#555555", lw=1.2, label=rf"JExoRES flat ($\chi^2_\nu={r_flat/28:.2f}$)")
-    ax1.plot(lf, y_abio_f, "-", color=C_BLUE, lw=1.9, label=rf"JExoRES abiotic ($\chi^2={r_abio:.1f}$)")
-    ax1.plot(lf, y_dms_f, "-", color=C_RED, lw=1.4, label=rf"Abiotic + DMS ($\Delta\chi^2={max(0,r_abio-r_dms):.2f}$)")
-    ax1.plot(lf, y_dmds_f, ":", color=C_ORANGE, lw=1.7, label=rf"Abiotic + DMDS ($\Delta\chi^2={max(0,r_abio-r_dmds):.2f}$)")
-    ax1.set_title("(a) GO 2722 MIRI/LRS Data vs. Forward Model", fontsize=9.5, fontweight="bold")
-    ax1.set_ylabel("Transit Depth (ppm)")
-    ax1.set_xlim(5.6, 12.0)
-    ax1.set_ylim(1750, 3500)
-    ax1.grid(alpha=0.2, lw=0.5)
-    ax1.legend(loc="lower left", ncol=2, fontsize=5.9, frameon=True, framealpha=0.95,
-               edgecolor="#CCCCCC", columnspacing=0.8, handlelength=1.6)
-    plt.setp(ax1.get_xticklabels(), visible=False)
-
-    ax1r.axhline(0, color="#666666", lw=0.8, ls="--")
-    ax1r.axvspan(9.35, 10.65, color=C_YELLOW, alpha=0.14, zorder=0)
-    ax1r.plot(lam_r, (dep_r - y_flat_b) / err_r, "o", color="#888888", ms=3.2, label="Flat")
-    ax1r.plot(lam_r, (dep_r - y_abio_b) / err_r, "s", color=C_BLUE, ms=3.2, label="Abiotic")
-    ax1r.plot(lam_r, (dep_r - y_dms_b) / err_r, "^", color=C_RED, ms=3.2, label="Abiotic+DMS")
-    ax1r.set_xlabel(r"Wavelength ($\mu$m)")
-    ax1r.set_ylabel(r"Residual ($\sigma$)")
-    ax1r.set_ylim(-2.6, 2.6)
-    ax1r.grid(alpha=0.2, lw=0.5)
-    ax1r.legend(loc="lower left", ncol=3, fontsize=6.6, frameon=True, framealpha=0.92,
-                handletextpad=0.3, columnspacing=0.7)
-
-    lf2 = np.linspace(5.8, 12.0, 200)
-    sig_eq2 = 75.0 * np.exp(1.35 * (np.maximum(0.0, (lf2 - 6.0) / 6.0) ** 1.35))
-    ax2.axvspan(10.5, 12.0, color="#FADBD8", alpha=0.35, zorder=0)
-    ax2.plot(lam_r, err_r, "o-", color=C_DARK, ms=3.2, lw=1.2, label=r"Published JExoRES $1\sigma$")
-    ax2.plot(lam_p, err_p, "s--", color="#666666", ms=3.0, lw=1.1, label=r"Published JexoPipe $1\sigma$")
-    ax2.plot(lf2, sig_eq2, "-", color="#C0392B", lw=1.8, label=r"Eq. (2) smooth model ($\Delta\lambda=0.20\,\mu$m)")
-    ax2.axhline(120.9, color=C_GREEN, ls=":", lw=1.4, label="Pipeline RMS diff. (121 ppm)")
-    ax2.text(10.55, 555, "Red end: Eq. (2)\nunderstates actual $\\sigma$\n(optimistic $N_{\\rm tr}$)",
-             ha="center", va="center", fontsize=6.8, color="#922B21")
-    ax2.set_title("(b) Empirical vs. Eq. (2) Noise", fontsize=9.5, fontweight="bold")
-    ax2.set_xlabel(r"Wavelength ($\mu$m)")
-    ax2.set_ylabel("1-Transit Per-Bin Uncertainty (ppm)")
-    ax2.set_xlim(5.6, 12.0)
-    ax2.set_ylim(40, 790)
-    ax2.grid(alpha=0.2, lw=0.5)
-    ax2.legend(loc="upper left", fontsize=6.5, frameon=True, framealpha=0.94, edgecolor="#CCCCCC")
-    save_fig(fig, "fig7_empirical_k218b")
+    comparison = fig.add_subplot(layout[3, :], sharex=depth_axes[0])
+    comparison.axvspan(10.5, 12.02, color="#F6E5E4", zorder=0)
+    for key, name, color, style in [
+        ("jexores", "JExoRES", C_BLUE, "o-"),
+        ("jexopipe", "JexoPipe", C_ORANGE, "s--"),
+    ]:
+        spectrum = observed[key]
+        comparison.plot(spectrum["wavelength_um"], spectrum["sigma_ppm"], style,
+                        color=color, lw=1.25, ms=2.8, label=name)
+    grid, model_errors, _ = build_grid("MIRI")
+    comparison.plot(grid, model_errors, color=C_DARK, lw=1.45, label="Smooth Eq. (2)")
+    rms = results["empirical_diagnostics"]["go_depth_difference_rms_ppm"]
+    comparison.axhline(rms, color=C_GREEN, ls=":", lw=1.35,
+                       label=f"Depth difference RMS ({rms:.0f} ppm)")
+    comparison.set_title("(c) Single-transit uncertainty", loc="left")
+    comparison.set_xlabel(WAVELENGTH_LABEL)
+    comparison.set_ylabel("Per-bin error (ppm)")
+    comparison.set_ylim(0, 790)
+    comparison.set_yticks([0, 200, 400, 600])
+    comparison.grid(axis="y", color="#DEDFE3", lw=0.55)
+    comparison.legend(loc="upper left", ncol=2, frameon=False,
+                      handletextpad=0.5, columnspacing=1.35)
+    save(fig, "fig7_empirical_k218b")
 
 
 def main():
-    make_fig1()
-    make_fig2()
-    make_fig3()
-    make_fig4()
-    make_fig5()
-    make_fig6()
-    make_fig7()
-    print(f"Generated all 7 native vector PDF figures in {FIG_DIR}")
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    results = json.loads((DATA_DIR / "monomer_results.json").read_text(encoding="utf-8"))
+    make_fig1(load_bands_csv())
+    make_fig2(results)
+    make_fig3(results)
+    make_fig4(results)
+    make_fig5(results)
+    make_fig6(results)
+    make_fig7(results)
+    print(f"Generated seven vector figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

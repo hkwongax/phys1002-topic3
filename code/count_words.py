@@ -1,64 +1,74 @@
-#!/usr/bin/env python3
-"""Reproducible LaTeX word and token counter for PHYS1002 Topic 3.
-
-Run from the repository root:
-    python3 code/count_words.py
-"""
-
-import re
+"""Count specific manuscript components with a documented, deterministic convention."""
+import argparse
 from pathlib import Path
+import re
 
-ROOT = Path(__file__).resolve().parents[1]
-TEX = ROOT / "manuscript" / "PHYS1002_Topic3_ApJ_Research_Paper.tex"
+from pypdf import PdfReader
 
-
-def strip_latex_to_words(text, keep_math_as_one=True):
-    s = re.sub(r"(?<!\\)%.*", "", text)
-    s = re.sub(r"\\begin\{(?:table|figure)\*?\}.*?\\end\{(?:table|figure)\*?\}", " ", s, flags=re.S)
-    s = re.sub(r"\\begin\{equation\}.*?\\end\{equation\}", " ", s, flags=re.S)
-    s = re.sub(r"\\(?:section|subsection|subsubsection)\*?\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}", " ", s)
-    s = re.sub(r"\\label\{[^}]*\}", " ", s)
-    s = re.sub(r"\\href\{[^}]*\}\{([^}]*)\}", r" \1 ", s)
-    s = re.sub(r"\\(?:cite[a-z]*|ref)\{[^}]*\}", " ", s)
-    if keep_math_as_one:
-        s = re.sub(r"\$[^$]+\$", " MATHTOKEN ", s)
-    else:
-        s = re.sub(r"\$[^$]+\$", " ", s)
-    s = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", " ", s)
-    s = re.sub(r"[{}$~\\]", " ", s)
-    return re.findall(r"[A-Za-z0-9][A-Za-z0-9\-\.'%]*", s)
+MANUSCRIPT = Path(__file__).resolve().parents[1] / "manuscript"
+PAPER = MANUSCRIPT / "PHYS1002_Topic3_ApJ_Research_Paper.tex"
 
 
-def main():
-    tex = TEX.read_text(encoding="utf-8")
-    m_abs = re.search(r"\\textbf\{ABSTRACT\}\\par\\smallskip\\noindent\s*(.*?)\\par\\smallskip\\noindent", tex, re.S)
-    abs_raw = m_abs.group(1) if m_abs else ""
-    abs_words_math1 = strip_latex_to_words(abs_raw, keep_math_as_one=True)
-    abs_words_nomath = strip_latex_to_words(abs_raw, keep_math_as_one=False)
-    abs_plain = re.sub(r"\\(?:textit|textbf|mathrm|texttt)\{([^}]*)\}", r"\1", abs_raw)
-    abs_plain = re.sub(r"\\,|~", " ", abs_plain)
-    abs_plain = re.sub(r"[{}$\\]", "", abs_plain)
-    abs_ws = abs_plain.split()
+def omit_argument_commands(text, commands):
+    pattern = re.compile(r"\\(?:" + commands + r")\*?(?:\[[^\]]*\])*\s*\{")
+    pieces = []
+    start = 0
+    while found := pattern.search(text, start):
+        pieces.append(text[start:found.start()] + " ")
+        depth = 1
+        index = found.end()
+        while depth and index < len(text):
+            if text[index] in "{}" and text[index-1] != "\\":
+                depth += 1 if text[index] == "{" else -1
+            index += 1
+        if depth:
+            raise ValueError("Unbalanced argument for " + found.group())
+        start = index
+    return "".join(pieces) + text[start:]
 
-    s_intro = tex.split(r"\section{Introduction}")[1]
-    main_part, rest = s_intro.split(r"\section*{Acknowledgments and AI Disclosure}")
-    ack_part, app_rest = rest.split(r"\appendix")
-    app_part = app_rest.split(r"\begin{thebibliography}")[0]
 
-    n_eq = len(re.findall(r"\\begin\{equation\}", tex))
-    n_fig = len(re.findall(r"\\begin\{figure\*?\}", tex))
-    n_tab = len(re.findall(r"\\begin\{table\*?\}", tex))
-    n_bib = len(re.findall(r"\\bibitem", tex))
+def tokens(text, math_word):
+    text = re.sub(r"\\begin\{(table\*?|figure\*?|equation\*?|align\*?)\}.*?\\end\{\1\}", " ", text, flags=re.S)
+    text = omit_argument_commands(text, r"(?:sub)*section|label|(?:eq|auto)?ref|cite[a-z]*|begin|end|setlength")
+    text = re.sub(r"\\href\{[^{}]*\}", "", text)
+    text = re.sub(r"\\(?:url|nolinkurl)\{[^{}]*\}", " LINK ", text)
+    text = re.sub(r"(?<!\\)\$(?:\\.|[^$])*?(?<!\\)\$|\\\(.*?\\\)", " MATH " if math_word else " ", text, flags=re.S)
+    text = text.replace(r"\%", "%").replace(r"\_", "_").replace("~", " ").replace("---"," ")
+    text = re.sub(r"\\[a-zA-Z@]+\*?(?:\[[^]]*\])?", "", text)
+    return re.findall(r"[^\W_]+(?:[’'.-][^\W_]+)*", text, flags=re.UNICODE)
 
-    print("=== Reproducible Source Counts (PHYS1002_Topic3_ApJ_Research_Paper.tex) ===")
-    print(f"Abstract (plain whitespace tokens):  {len(abs_ws)}  (AAS limit <= 250)")
-    print(f"Abstract (prose words, math=1):      {len(abs_words_math1)}")
-    print(f"Abstract (prose words, no math):     {len(abs_words_nomath)}")
-    print(f"Main text Secs 1-7 (math=1 / no):    {len(strip_latex_to_words(main_part, True))} / {len(strip_latex_to_words(main_part, False))}")
-    print(f"Acknowledgments (math=1):            {len(strip_latex_to_words(ack_part, True))}")
-    print(f"Appendices A-B (math=1 / no):        {len(strip_latex_to_words(app_part, True))} / {len(strip_latex_to_words(app_part, False))}")
-    print(f"Equations / Figures / Tables / Refs: {n_eq} / {n_fig} / {n_tab} / {n_bib}")
+
+def components():
+    source = re.sub(r"(?<!\\)%[^\n]*", "", PAPER.read_text(encoding="utf8"))
+    abstract = re.search(r"\\textbf\{ABSTRACT\}.*?\\noindent\s*(.*?)\\par", source, re.S)
+    if abstract is None:
+        abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", source, re.S)
+    if abstract is None:
+        raise ValueError("Cannot locate abstract")
+    main, other = source.split(r"\section{Introduction}", 1)[1].split(r"\section*{Acknowledgments and AI Disclosure}", 1)
+    back_matter, appendices = other.split(r"\appendix", 1)
+    ack, availability = back_matter.split(r"\section*{Data and Software Availability}", 1)
+    appendices = appendices.split(r"\begin{thebibliography}", 1)[0]
+    pieces = {"Abstract": abstract.group(1), "Body": main, "Acknowledgments": ack,
+              "Availability": availability, "Appendices": appendices}
+    numbers = {}
+    for name, value in pieces.items():
+        numbers[name+"Words"] = len(tokens(value, True))
+        numbers[name+"Prose"] = len(tokens(value, False))
+    for name, env in [("Figures","figure"),("Tables","table"),("Equations","equation")]:
+        numbers[name] = len(re.findall(r"\\begin\{"+env+r"\*?\}",source))
+    numbers["References"] = len(re.findall(r"\\bibitem\b",source))
+    numbers["PaperPages"] = len(PdfReader(PAPER.with_suffix(".pdf")).pages)
+    return numbers
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="update the research note’s numerical macros")
+    args = parser.parse_args()
+    result = components()
+    for name, value in result.items():
+        print(f"{name}: {value}")
+    if args.write:
+        output = "".join("\\newcommand{\\Count"+name+"}{"+str(value)+"}\n" for name,value in result.items())
+        (MANUSCRIPT / "paper_counts.tex").write_text(output,encoding="utf8")

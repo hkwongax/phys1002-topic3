@@ -1,151 +1,112 @@
 #!/usr/bin/env python3
-"""Reproduce the three Luque et al. (2025) MIRI/LRS reduction checks.
+"""Fit the three Luque et al. reductions with the shared MIRI model."""
 
-Reads data/band_parameters.csv (single source of truth) and the three public
-CSVs in data/luque_miri/, selects the 24 channels centered in 6-12 um, fits
-the same semi-NNLS abiotic model under both white (gamma=0) and AR(1) red
-(gamma=0.5) noise, and writes data/luque_reduction_fits.json.
-
-Run from the repository root:
-    python3 code/fit_luque_reductions.py
-"""
 import csv
 import json
-from collections import defaultdict
-from pathlib import Path
+
 import numpy as np
+from scipy import stats
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-LUQUE_DIR = DATA / "luque_miri"
-MIRI_FINE = np.linspace(6.0, 12.0, 601)
+from spectral_model import BANDS, DATA_DIR, SemiNNLSModel, build_templates, build_whitening
 
-
-def load_bands(csv_path=None):
-    path = Path(csv_path) if csv_path else (DATA / "band_parameters.csv")
-    bands = defaultdict(list)
-    with path.open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            bands[r["species"]].append((
-                float(r["center_um"]),
-                float(r["sigma_um"]),
-                float(r["relative_weight"]),
-            ))
-    return dict(bands)
+LUQUE_NAMES = ("Eureka", "exoTEDRF", "SPARTA")
+GO_FILES = {"jexores": "https://osf.io/download/w8qtb/", "jexopipe": "https://osf.io/download/6pev4/"}
+BASE = ("CH4", "C2H4", "C2H6")
 
 
-def eval_species(lam, sp, bands):
-    y = np.zeros_like(lam, dtype=float)
-    for c, w, amp in bands[sp]:
-        y += amp * np.exp(-0.5 * ((lam - c) / w) ** 2)
-    ym = np.zeros_like(MIRI_FINE, dtype=float)
-    for c, w, amp in bands[sp]:
-        ym += amp * np.exp(-0.5 * ((MIRI_FINE - c) / w) ** 2)
-    return y / np.max(ym)
+def read_go():
+    """Read the two unmodified OSF tables, retaining the 29 bins in each release."""
+    spectra = {}
+    for name in GO_FILES:
+        centers, half_widths, depth, error = np.loadtxt(DATA_DIR / "go2722" / f"{name}.txt", skiprows=1).T
+        spectra[name] = centers, half_widths, depth * 1e6, error * 1e6
+    return spectra
 
 
-def build_ar1_whitening(sig, gamma):
-    M = len(sig)
-    W = np.zeros((M, M), dtype=float)
-    W[0, 0] = 1.0 / sig[0]
-    if M > 1:
-        denom = np.sqrt(1.0 - gamma ** 2)
-        for j in range(1, M):
-            W[j, j] = 1.0 / (sig[j] * denom)
-            W[j, j - 1] = -gamma / (sig[j - 1] * denom)
-    return W
-
-
-class SemiNNLS:
-    def __init__(self, W, T, free_cols, pos_cols):
-        self.Xf = np.column_stack([W @ T[c] for c in free_cols])
-        self.Q, _ = np.linalg.qr(self.Xf, mode="reduced")
-        self.p = len(pos_cols)
-        Xp = np.column_stack([W @ T[c] for c in pos_cols])
-        self.Xp = Xp - self.Q @ (self.Q.T @ Xp)
-        self.G = self.Xp.T @ self.Xp
-        self.subsets = []
-        for mask in range(1, 1 << self.p):
-            idx = [j for j in range(self.p) if (mask >> j) & 1]
-            try:
-                self.subsets.append((idx, np.linalg.inv(self.G[np.ix_(idx, idx)])))
-            except np.linalg.LinAlgError:
-                pass
-
-    def rss(self, y):
-        yp = y - self.Q @ (self.Q.T @ y)
-        if self.p == 0:
-            return float(yp @ yp)
-        B = self.Xp.T @ yp
-        best = 0.0
-        for idx, Ginv in self.subsets:
-            Bs = B[idx]
-            a = Ginv @ Bs
-            if np.all(a >= -1e-12):
-                best = max(best, float(Bs @ a))
-        return max(0.0, float(yp @ yp) - best)
-
-
-def load_luque_csv(path):
-    rows = list(csv.DictReader(path.open(encoding="utf-8")))
-    lam = np.array([float(r["wavelength"]) for r in rows])
-    dep = np.array([float(r["dppm"]) for r in rows])
+def read_luque(name):
+    path = DATA_DIR / "luque_miri" / f"{name}_K2-18b_MIRI_LRS_R70.csv"
+    with path.open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source))
+    centers = np.array([float(row["wavelength"]) for row in rows])
+    # The original bin_width column is 0.125 µm on a grid of contiguous
+    # 0.250 µm bins. Check that treating it as a half-width reproduces the edges.
+    half_widths = np.array([float(row["bin_width"]) for row in rows])
+    if not np.allclose(centers[:-1] + half_widths[:-1], centers[1:] - half_widths[1:]):
+        raise ValueError(f"Could not recover contiguous bin edges from {path.name}")
+    depth = np.array([float(row["dppm"]) for row in rows])
     if "dppm_err" in rows[0]:
-        err = np.array([float(r["dppm_err"]) for r in rows])
+        error = np.array([float(row["dppm_err"]) for row in rows])
     else:
-        err = 0.5 * (np.array([float(r["dppm_err_neg"]) for r in rows])
-                     + np.array([float(r["dppm_err_pos"]) for r in rows]))
-    m = (lam >= 6.0) & (lam <= 12.0)
-    return lam[m], dep[m], err[m]
+        error = np.array([(float(row["dppm_err_neg"]) + float(row["dppm_err_pos"])) / 2 for row in rows])
+    keep = (centers >= 6) & (centers <= 12)
+    return centers[keep], half_widths[keep], depth[keep], error[keep]
 
 
-def fit_reduction(path, bands, gamma=0.0):
-    lam, dep, err = load_luque_csv(path)
-    T = {sp: eval_species(lam, sp, bands) for sp in ["CH4", "C2H4", "C2H6", "DMS", "DMDS"]}
-    T["const"] = np.ones_like(lam)
-    T["haze"] = -(np.log(lam / 8.0)) / np.std(np.log(lam / 8.0))
-    W = build_ar1_whitening(err, gamma)
-    y = W @ dep
-    m0 = SemiNNLS(W, T, ["const", "haze"], ["CH4", "C2H4", "C2H6"])
-    md = SemiNNLS(W, T, ["const", "haze"], ["CH4", "C2H4", "C2H6", "DMS"])
-    mm = SemiNNLS(W, T, ["const", "haze"], ["CH4", "C2H4", "C2H6", "DMDS"])
-    r0 = m0.rss(y)
-
-    def clean(x):
-        x = max(0.0, x)
-        return 0.0 if x < 1e-9 else float(x)
-
-    return {
-        "n_bins": int(len(lam)),
-        "T_abio_to_DMS": clean(r0 - md.rss(y)),
-        "T_abio_to_DMDS": clean(r0 - mm.rss(y)),
-        "chi2_abio": float(r0),
+def observe(spectrum, bands=BANDS, *, source):
+    centers, half_widths, depth, error = spectrum
+    n_bins = len(centers)
+    model_specs = {
+        "flat": (("const",), ()),
+        "dms": (("const",), ("DMS",)),
+        "dmds": (("const",), ("DMDS",)),
+        "abiotic": (("const", "haze"), BASE),
+        "abiotic_dms": (("const", "haze"), BASE + ("DMS",)),
+        "abiotic_dmds": (("const", "haze"), BASE + ("DMDS",)),
+        "both": (("const", "haze"), BASE + ("DMDS", "DMS")),
     }
+    out = {"source": source, "wavelength_um": centers.tolist(), "half_width_um": half_widths.tolist(),
+           "depth_ppm": depth.tolist(), "sigma_ppm": error.tolist()}
+    for label, width in (("point", None), ("integrated", half_widths)):
+        templates = build_templates(centers, [n_bins], "MIRI", bands, half_widths=width)
+        out[label] = {}
+        for gamma in (0.0, 0.5):
+            whitening, _ = build_whitening(error, [n_bins], gamma)
+            y = whitening @ depth
+            chi2, fitted, coefficients = {}, {}, {}
+            for name, (free, positive) in model_specs.items():
+                model = SemiNNLSModel(whitening, templates, free, positive)
+                amplitudes, chi2[name] = model.solve_single(y)
+                molecular = sum((amplitude * templates[sp] for sp, amplitude in zip(positive, amplitudes)),
+                                np.zeros_like(depth))
+                continuum, *_ = np.linalg.lstsq(model.X_free, y - whitening @ molecular, rcond=None)
+                fitted[name] = (molecular + sum(a * templates[key] for a, key in zip(continuum, free))).tolist()
+                coefficients[name] = {key: float(a) for key, a in zip(free + positive, (*continuum, *amplitudes))}
+            dof_flat = n_bins - 1
+            active = [sp for sp in BASE if coefficients["abiotic"][sp] > 1e-9]
+            dof_abiotic = n_bins - 2 - len(active)
 
+            def improvement(null, alternative):
+                delta = chi2[null] - chi2[alternative]
+                return float(delta) if delta > 1e-9 else 0.0
 
-def run_all(bands=None):
-    bands = bands or load_bands()
-    out = {
-        "method": "24 MIRI channels centered in 6-12 um; const + log-wavelength slope free; "
-                  "CH4/C2H4/C2H6 nonnegative; bands loaded from data/band_parameters.csv",
-        "reductions": {},
-        "reductions_g05": {},
-    }
-    for name in ["Eureka", "exoTEDRF", "SPARTA"]:
-        path = LUQUE_DIR / f"{name}_K2-18b_MIRI_LRS_R70.csv"
-        out["reductions"][name] = fit_reduction(path, bands, gamma=0.0)
-        out["reductions_g05"][name] = fit_reduction(path, bands, gamma=0.5)
-    dest = DATA / "luque_reduction_fits.json"
-    dest.write_text(json.dumps(out, indent=2), encoding="utf-8")
+            out[label][f"g{gamma}"] = {
+                "n_bins": n_bins,
+                "flat_chi2": chi2["flat"], "flat_chi2_red": chi2["flat"] / dof_flat,
+                "flat_p_value_white": float(stats.chi2.sf(chi2["flat"], dof_flat)) if gamma == 0 else None,
+                "abio_chi2": chi2["abiotic"], "abio_chi2_red": chi2["abiotic"] / dof_abiotic,
+                "abio_chi2_per_N": chi2["abiotic"] / n_bins,
+                "abio_dof_eff": dof_abiotic, "abio_active_names": active,
+                "abio_active_species": len(active),
+                "T_flat_DMS": improvement("flat", "dms"),
+                "T_flat_DMDS": improvement("flat", "dmds"),
+                "T_abio_DMS": improvement("abiotic", "abiotic_dms"),
+                "T_abio_DMDS": improvement("abiotic", "abiotic_dmds"),
+                "T_DMDS_DMS": improvement("abiotic_dmds", "both"),
+                "fitted": fitted, "coefficients_ppm": coefficients,
+            }
     return out
 
 
-def main():
-    out = run_all()
-    for name in ["Eureka", "exoTEDRF", "SPARTA"]:
-        print(name, "g=0:", out["reductions"][name], "g=0.5:", out["reductions_g05"][name])
-    print("wrote", DATA / "luque_reduction_fits.json")
+def run_luque():
+    source = "https://doi.org/10.5281/zenodo.15685551"
+    fits = {name: observe(read_luque(name), source=source) for name in LUQUE_NAMES}
+    out = {"source": source, "reductions": fits}
+    path = DATA_DIR / "luque_reduction_fits.json"
+    path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    return fits
 
 
 if __name__ == "__main__":
-    main()
+    for name, rec in run_luque().items():
+        print(name, [(gam, round(fit["T_abio_DMS"], 3), round(fit["T_abio_DMDS"], 3))
+                     for gam, fit in rec["integrated"].items()])

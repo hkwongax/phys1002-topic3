@@ -1,0 +1,29 @@
+\section*{Appendix 1. User Prompt Log}
+Key user prompts from the research session are recorded below, grouped by stage (lightly edited for spelling and clarity while preserving the original phrasing and tone).
+
+\textbf{Stage 1: Guidelines and Benchmark Calibration}
+\begin{itemize}
+\item \textbf{P01:} ``Submit both (1) a research essay and (2) a research note, both in PDF format. The PDF file should be converted from (preferably) LaTeX, Markdown, or (less preferably) DOCX, instead of a scanned copy. In particular: (1) Please use AI, preferably a Coding/Research Agent such as OpenCode, Codex, or DSH. (2) Choosing directions that AI handles well (e.g., math, coding, literature search) and that you can verify usually leads to better results. (3) Human checking is needed to reduce AI hallucinations, such as verifying that the reference list is real. Above are the guidelines. Please read and analyze them; I will share some good and bad examples next.'' \textit{[Attached: PHYS1002\_Research\_Essay\_Guidelines.pdf]}
+\item \textbf{P02:} ``1. Bad example: directly asking AI without any back-and-forth. \quad 3. AI evaluations --- we will not rely only on AI evaluation, but also include human checking. Still, the AI evaluation here is decent for these two examples.'' \textit{[Attached: Topic19\_Research\_Paper.pdf, Topic19\_Research\_Note.pdf, evaluation scorecard image]}
+\item \textbf{P03:} ``Here is the 22.5-mark example.'' \textit{[Attached: topic19\_ringdown\_PRD\_paper.pdf, topic19\_research\_note (1).pdf]}
+\end{itemize}
+
+\textbf{Stage 2: Topic Selection and Scoping}
+\begin{itemize}
+\item \textbf{P04:} ``2. Decent example: ask more questions, let AI provide options, make decisions yourself, and add your own taste and creativity. There's lots of room to improve once you understand the content well. (Note: this example picked a rather technical topic, though less technical topics are also fine.) I'm comfortable with math and coding, and I enjoy exoplanets and the Solar System the most.''
+\item \textbf{P05:} ``I'm most interested in Option 1.''
+\item \textbf{P06:} ``Let's go with Angle B, and add a case-study test as well. No specific target journal preference.''
+\item \textbf{P07:} ``I'm very happy targeting an ApJ Research Article. Let's also test the DMDS vs.\ DMS degeneracy.''
+\end{itemize}
+
+\textbf{Stage 3: Simulated Peer Review, Audit, Counter-Review, and Final Revision}
+\begin{itemize}
+\item \textbf{P08:} ``I'm really glad with these findings. Let's run a simulated ApJ referee review next to stress-test our model. My name is Wong Hok Kan, Student ID 21171929.''
+\item \textbf{P09:} ``Verdict: 22 / 25 (88\%) --- top-decade submission, currently capped by reference accuracy, not by science \textit{[detailed criterion-by-criterion DSH audit identifying swapped/missing reference attributions, missing UAT keywords, Figure 5 legend check, and reproducibility packaging]}. Do you agree with the verdict? If you agree, improve the research paper; if not, leave it as is.''
+\item \textbf{P10:} ``\textit{[Follow-up DSH verdict: 23.25 / 25 (93\%), flagging Niraula et al.\ 2025 venue, Liu et al.\ 2026 published status, Eq.\ (2) 102\,ppm rounding, DSH tool disclosure, and Canvas two-PDF / reproducibility-archive wording]}. Do you agree with the verdict in the screenshot? Again, if you agree, improve the research paper; if not, leave it as is.''
+\item \textbf{P11:} ``\textit{[DSH final check flagging Appendix 2 overfull hbox, README en-dash encoding, and noting that one figure comparing our model to the published GO~2722 MIRI/LRS bins is the remaining lever toward 24.5/25]}. Do you agree?''
+\item \textbf{P12:} ``Where can I get the external data file?'' $\rightarrow$ ``Are these files correct?'' \textit{[Uploaded official OSF release: K2-18b\_miri\_lrs\_jexores.txt, K2-18b\_miri\_lrs\_jexopipe.txt, OSF\_Readme.txt]}
+\item \textbf{P13:} ``\textit{[Final pre-submission critique recommending an explicit single-sentence research question at the end of Section 1, moderated calibration claim in Section 3.3/Appendix A, clearer empirical overfitting nuance, an assumption-to-consequence table, a reference-verification record, and explicit student ownership rationale]}. If you agree with these points, please improve both the research paper and the research note.''
+\item \textbf{P14:} ``Revise before submission. Three frequencies used to distinguish DMS from DMDS belong to molecular dimers in the cited laboratory measurements \textit{[counter-review flagging Kuipers et al.\ 2026 Table S2 monomer bands, 10$\rightarrow$13 MIRI transits, Table 3 calibration mismatch, off-grid boundary face, and 16.25/25 provisional score]}. 16.25 is not good. Please review and analyze carefully. Thank you.'' $\rightarrow$ ``Yes, go ahead. Just do it on this machine.''
+\end{itemize}
+

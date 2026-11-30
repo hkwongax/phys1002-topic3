@@ -1,25 +1,113 @@
 {
-  "method": "16-point Gauss-Legendre average of each Gaussian template over [lambda - 0.10, lambda + 0.10] um (full width 0.20 um), normalized at continuous MIRI peak",
+  "method": "Average molecular Gaussian templates by 16-point Gauss-Legendre quadrature between bin edges. The log-continuum is evaluated at centers.",
   "full_width_um": 0.2,
   "half_width_um": 0.1,
   "point_sampled": {
-    "sigma_abio_ppm": 100.0711,
-    "sigma_vs_dmds_ppm": 119.3924,
-    "cos_dms_c2h4": 0.64108,
-    "cos_dms_dmds": 0.8476
+    "sigma_abio_ppm": 100.07119567130844,
+    "sigma_vs_dmds_ppm": 119.39243205697548,
+    "discrimination_window_share_pct": 70.22248343136022,
+    "leave_window_out_dmds_loss_pct": 93.05030554609249,
+    "cos_dms_c2h4": 0.6410771127802238,
+    "cos_dms_dmds": 0.8475964658558098
   },
   "bin_integrated": {
-    "sigma_abio_ppm": 101.6817,
-    "sigma_vs_dmds_ppm": 121.538,
-    "cos_dms_c2h4": 0.64083,
-    "cos_dms_dmds": 0.84757
+    "sigma_abio_ppm": 101.68178071792833,
+    "sigma_vs_dmds_ppm": 121.53800442293863,
+    "discrimination_window_share_pct": 70.0816564871869,
+    "leave_window_out_dmds_loss_pct": 93.0812024086375,
+    "cos_dms_c2h4": 0.6408319537716375,
+    "cos_dms_dmds": 0.8475692293077207
   },
-  "change": {
-    "sigma_abio_pct": 1.609,
-    "sigma_vs_dmds_pct": 1.797,
-    "power_12_transit_integrated_pct": 86.35,
-    "power_13_transit_point_pct": 91.0,
-    "power_13_transit_integrated_pct": 89.65,
-    "power_14_transit_integrated_pct": 92.15
+  "change_pct": {
+    "sigma_abio_ppm": 1.6094391955802978,
+    "sigma_vs_dmds_ppm": 1.797075684779803
+  },
+  "power_point_g0": {
+    "n": 13,
+    "p_at_n": 91.0,
+    "ci95_at_n": [
+      89.65989653996462,
+      92.21842228453212
+    ],
+    "n_prev": 12,
+    "p_prev": 87.65,
+    "ci95_prev": [
+      86.12768580012902,
+      89.06094161076676
+    ]
+  },
+  "power_integrated_g0": {
+    "n": 14,
+    "p_at_n": 92.15,
+    "ci95_at_n": [
+      90.8834303792302,
+      93.29127420854788
+    ],
+    "n_prev": 13,
+    "p_prev": 89.65,
+    "ci95_prev": [
+      88.23137196912263,
+      90.9511325656012
+    ]
+  },
+  "rev9_basis_width_check": {
+    "0.10_um_full": {
+      "n_tr": [
+        12,
+        13,
+        14
+      ],
+      "N": 2000,
+      "hits": [
+        1783,
+        1847,
+        1879
+      ],
+      "abio_3s": [
+        89.15,
+        92.35,
+        93.95
+      ],
+      "ci_lo": [
+        87.70414223305049,
+        91.0969351653501,
+        92.81411004981528
+      ],
+      "ci_hi": [
+        90.47990054420384,
+        93.47713500437425,
+        94.95479849065953
+      ],
+      "crossing_90": 13
+    },
+    "0.20_um_full": {
+      "n_tr": [
+        12,
+        13,
+        14
+      ],
+      "N": 2000,
+      "hits": [
+        1765,
+        1831,
+        1873
+      ],
+      "abio_3s": [
+        88.25,
+        91.55,
+        93.65
+      ],
+      "ci_lo": [
+        86.75737631091833,
+        90.24422751828331,
+        92.49077447348574
+      ],
+      "ci_hi": [
+        89.62942213103159,
+        92.73236935785764,
+        94.67911577686388
+      ],
+      "crossing_90": 13
+    }
   }
 }

@@ -10,6 +10,7 @@
 \usepackage{caption}
 \usepackage{microtype}
 \usepackage{mathptmx}
+\renewcommand{\rmdefault}{lmr}
 
 \graphicspath{{figures/}}
 
@@ -41,11 +42,11 @@
 \makeatother
 
 \captionsetup{font=small, labelfont=bf}
-\bibliographystyle{plainnat}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 
 \title{\vspace{-1.4em}\large\bfseries Abiotic Confounder Degeneracy, DMS--DMDS Discrimination, and Calibrated Candidate Biosignature Detection in JWST Transmission Spectra: A K2-18\,b Case Study}
-\author{\normalsize Wong Hok Kan\\[2pt]\footnotesize Student ID: 21171929 \textbar\ PHYS1002 AI-Assisted Research Essay (Topic 3) \textbar\ Target Benchmark: \textit{The Astrophysical Journal} (Research Article)}
-\date{\footnotesize Dated: November 30, 2026}
+\author{\normalsize Wong Hok Kan\\[2pt]\footnotesize Student ID 21171929 \textbar\ PHYS1002 AI-Assisted Research Essay (Topic 3)\\[1pt]\footnotesize Target Benchmark \textit{The Astrophysical Journal} (Research Article)}
+\date{\footnotesize November 30, 2026}
 
 \begin{document}
 
@@ -55,8 +56,8 @@
 \vspace{-1.6em}
 \begin{quote}
 \small\textbf{ABSTRACT}\par\smallskip\noindent
-Across all five published reductions of the single GO~2722 K2-18\,b MIRI/LRS transit, neutral-monomer fits show little support for adding DMS or DMDS above a flexible abiotic hydrocarbon basis ($T_{\mathrm{abio}\to\mathrm{DMS}}\le 1.18$, $T_{\mathrm{abio}\to\mathrm{DMDS}}\le 0.24$ under diagonal errors; $\le 2.27$ at $\gamma=0.5$). On \texttt{JExoRES} and \texttt{JexoPipe} under diagonal errors, either sulfur template improves over a flat line by a nominal $\sim 3\sigma$ ($T=9.71$--$13.95$), while a flat line also gives an acceptable absolute fit ($\chi^2_\nu=1.06$--$1.16$). To quantify follow-up requirements, we build a 0.8--12\,$\mu$m benchmark using selected Kuipers et al.\ (2026) Table~S2 neutral monomer bands for DMS and DMDS alongside $\mathrm{CH_4}$, $\mathrm{CO_2}$, $\mathrm{C_2H_4}$, $\mathrm{C_2H_6}$, and haze across 48 cells. In MIRI-only spectra, $\cos(\mathrm{DMS},\mathrm{C_2H_4})=0.641$; 100\,ppm of omitted $\mathrm{C_2H_4}$ projects into 59.0\,ppm of apparent DMS under a $\mathrm{CH_4}$-only null. Naive nulls suffer severe false DMS attribution (18.3\%--100\%) that worsens with stacking, whereas composite-abiotic calibration holds false alarms $\le 4.27\%$ within the 48-cell bank. Assumed NIRISS/NIRSpec forecasts halve abiotic DMS uncertainty (100.1 to 48.7\,ppm) yet raise $\cos(\mathrm{DMS},\mathrm{DMDS})$ from 0.848 to 0.974, leaving separation MIRI-limited (70.2\% post-fit Fisher share in 9.35--10.65\,$\mu$m). For a 120\,ppm DMS signal, 90\% nominal $3\sigma$ power requires 13--22 center-sampled MIRI transits under our smooth envelope (14 bin-integrated white noise; 16/23 center-sampled and 16/24 bin-integrated on native \texttt{JExoRES}/\texttt{JexoPipe} error curves; 6--12 Joint). Detecting a 120\,ppm DMS contribution with DMDS allowed at 90\% power and a nominal 5\% cutoff requires 8--15 MIRI transits.\par\smallskip\noindent
-\footnotesize\textit{Unified Astronomy Thesaurus concepts:} Exoplanet atmospheres (487); Transmission spectroscopy (2133); Biosignatures (2018); Astrostatistics techniques (1886); James Webb Space Telescope (2291)
+K2-18\,b's mid-infrared transmission spectrum has been attributed to dimethyl sulfide (DMS) or dimethyl disulfide (DMDS). We fit five extractions of the same JWST/MIRI exposure with a fixed hydrocarbon and continuum basis. With native-bin averaging and diagonal errors, adding either sulfur template improves the composite fits by at most $\Delta\chi^2=1.07$. Both templates also remain below the nominal 5\% cutoff in all five reductions under an illustrative correlated noise law. For the two original extractions, each sulfur template improves on a constant-depth model, which itself gives an acceptable absolute fit. In a controlled methane-only comparison, 100\,ppm of omitted ethylene projects onto 59\,ppm of apparent DMS. Across 48 pre-specified simulation cells, the calibrated composite test has a 5\% simultaneous false-alarm bound at 95\% confidence. Its largest observed held-out rate is 4.27\%. For a 120\,ppm DMS injection, 90\% power at the nominal $3\sigma$ cutoff takes 14 visits with bin-averaged templates and smooth white noise, and 16 or 24 visits with the two published white-error curves and bin widths. Adding synthetic near-infrared coverage helps separate DMS from hydrocarbons. With DMDS allowed, the MIRI-only forecast takes 9 visits under white noise and 15 under correlated noise to reach 90\% power at the nominal 5\% cutoff. These estimates depend on the assumed signal and covariance.\par\smallskip\noindent
+\footnotesize\textit{Unified Astronomy Thesaurus concepts} Exoplanet atmospheres (487); Transmission spectroscopy (2133); Biosignatures (2018); Astrostatistics techniques (1886); James Webb Space Telescope (2291)
 \end{quote}
 \vspace{0.4em}
 \end{@twocolumnfalse}
@@ -65,73 +66,81 @@ Across all five published reductions of the single GO~2722 K2-18\,b MIRI/LRS tra
 \section{Introduction}
 \label{sec:intro}
 
-Transmission spectroscopy with the \textit{James Webb Space Telescope} (JWST; \citealp{Gardner2006}) has brought the atmospheres of temperate, habitable-zone sub-Neptunes within observational reach. Because $\mathrm{H_2}$-dominated envelopes possess large atmospheric scale heights compared to terrestrial secondary atmospheres, candidate ``Hycean'' worlds---planets hypothesized to host global liquid-water oceans beneath $\mathrm{H_2}$-rich skies---have been proposed as near-term targets for biosignature searches \citep{Seager2020,Madhusudhan2021}. Among these, K2-18\,b ($R_p=2.610\pm0.087\,R_\oplus$, $M_p=8.63\pm1.35\,M_\oplus$, $T_{\mathrm{eq}}\approx 255$--280\,K; \citealp{Montet2015,Benneke2019,Cloutier2019}) has become the archetype testbed for interpreting weak molecular signatures near JWST's sensitivity frontier.
+Transmission spectroscopy with the \textit{James Webb Space Telescope} (JWST; \citealp{Gardner2006}) makes weak absorption bands accessible in temperate sub-Neptunes. The scale height of a hydrogen-rich atmosphere can amplify these bands. Hydrogen-rich atmospheres have motivated tests of habitability \citep{Seager2020}, including the Hycean hypothesis of a global water ocean beneath a hydrogen-rich envelope \citep{Madhusudhan2021}. K2-18\,b was validated by \citet{Montet2015}; here we adopt the radius from \citet{Benneke2019} and mass from \citet{Cloutier2019}. Multiple atmospheric interpretations of this planet motivate a controlled comparison of detection tests.
 
-Initial \textit{Hubble Space Telescope} WFC3 observations (1.1--1.7\,$\mu$m) were attributed to $\mathrm{H_2O}$ \citep{Benneke2019,Tsiaras2019}, before broader JWST NIRISS/SOSS and NIRSpec/G395H spectra (0.8--5.2\,$\mu$m) resolved the $\mathrm{H_2O}$--$\mathrm{CH_4}$ degeneracy, establishing $\mathrm{CH_4}$ ($\sim 1\%$) with non-detections of $\mathrm{H_2O}$ and $\mathrm{NH_3}$ alongside an initial $\mathrm{CO_2}$ inference ($\sim 0.1$--$1\%$; \citealp{Madhusudhan2023,Wogan2024}) that subsequent reanalyses found to be statistically weak \citep{Schmidt2025} before repeated NIRSpec transits refined the $\mathrm{CH_4}$ and $\mathrm{CO_2}$ constraints \citep{Hu2025,FernandezRodriguez2026}. That initial near-infrared study also noted a tentative ($\sim 1\sigma$) hint of dimethyl sulfide (DMS, $\mathrm{CH_3SCH_3}$), a volatile organosulfur gas produced primarily by marine phytoplankton on Earth \citep{DomagalGoldman2011,Schwieterman2018}, though \citet{Tsai2024} already highlighted that photochemical hydrocarbon absorption strongly overlaps DMS in JWST transmission spectra.
+Early \textit{Hubble}/WFC3 spectra were interpreted as water absorption \citep{Benneke2019,Tsiaras2019}. JWST NIRISS/SOSS and NIRSpec/G395H observations favored methane and reported evidence for carbon dioxide \citep{Madhusudhan2023}. \citet{Schmidt2025} recovered methane and weakened the original carbon dioxide inference, while four further NIRSpec visits strengthened the constraints on both gases \citep{Hu2025}. When fitting the original near-infrared data, \citet{Madhusudhan2023} reported $2.4\sigma$ evidence for dimethyl sulfide (DMS) with zero detector offsets, about $1\sigma$ with one and no significant evidence with two. \citet{FernandezRodriguez2026} studied stellar contamination and instrument overlap in a reanalysis of one original transit from each NIR instrument. DMS is associated with marine biology on Earth \citep{DomagalGoldman2011,Schwieterman2018}, and atmospheric calculations admit competing abiotic interpretations \citep{Wogan2024,Hu2025,Tsai2026}.
 
-The debate intensified sharply following JWST MIRI/LRS (6--12\,$\mu$m) observations of a single transit of K2-18\,b under GO Program 2722. \citet{Madhusudhan2025} reported that the MIRI spectrum departs from a featureless flat line at $3.4\sigma$ and exhibits $3\sigma$ evidence for DMS and/or dimethyl disulfide (DMDS, $\mathrm{CH_3S_2CH_3}$) at high abundance ($\gtrsim 10$\,ppmv), estimating that 1--3 additional MIRI transits (8--24\,h, i.e., 2--4 total transits including GO~2722) could elevate the significance to 4--5$\sigma$ and help break the DMS--DMDS degeneracy. However, a rapid sequence of independent reanalyses challenged both the statistical robustness and uniqueness of this inference. \citet{Taylor2025} applied model-agnostic Gaussian feature tests to the published MIRI spectrum and found at most $\sim 2\sigma$ preference over a flat line ($\ln B = 1.21$). \citet{Luque2025} performed an independent joint reduction of NIRISS, NIRSpec, and MIRI data, concluded there is insufficient statistical evidence for DMS or DMDS, and estimated via scaled \texttt{JExoRES} simulations that an average of $26 \pm 13$ MIRI transits are required to reject a flat line at $3\sigma$. \citet{Welbanks2026} demonstrated that pairwise Bayesian model comparisons over small species sets do not translate directly into robust detections, showing that abiotic hydrocarbons such as propyne ($\mathrm{C_3H_4}$) yield comparable or higher evidence, while \citet{PicaCiamarra2026} systematically searched 661 trace gases and highlighted the sensitivity of moderate Bayes factors ($\ln B \ge 2.0$) to detector offsets and alternative molecules. More recently, \citet{Binet2026} performed a systematic Bayesian comparison across all five published reductions of the same GO~2722 MIRI/LRS transit, finding conditional DMS evidence ($\ln B = 2.2$--$5.6$) alongside competing gases depending on baseline and wavelength-cut choices, while \citet{FernandezRodriguez2026} examined near-infrared atmospheric and photochemical degeneracies on K2-18\,b.
+Using a single mid-infrared transit obtained in GO~2722, \citet{Madhusudhan2025} reported a $3.4\sigma$ departure from a constant depth and about $3\sigma$ evidence for DMS and/or dimethyl disulfide (DMDS). They projected $4$--$5\sigma$ evidence from one to three further MIRI visits under their analysis. The strength and uniqueness of that inference depend on the model. \citet{Taylor2025} found $\ln B=1.21$ in one comparison of a two-Gaussian model to a constant. \citet{Luque2025} found insufficient evidence for either sulfur gas across separate reductions and estimated a mean of $26\pm13$ visits to first reject flat at $3\sigma$ in their simulated observations. \citet{Welbanks2026} recovered comparable or higher Bayesian evidence for alternative absorbers, including propyne. In a search of 661 trace gases, \citet{PicaCiamarra2026} found DMS passed their stated Bayes-factor threshold across the tested configurations, with offsets and competing species affecting the broader set of preferences.
 
-Two deeper physical and statistical vulnerabilities also emerged. First, \citet{Stevenson2025} showed that unresolved MIRI/LRS instrumental systematics and correlated red noise render the retrieved composition highly sensitive to wavelength-binning shifts: 87.5\% of retrievals under their preferred binning scheme did not favor DMS/DMDS, and DMS was largely interchangeable with abiotic ethylene ($\mathrm{C_2H_4}$). Second, photochemical and microphysical forward models demonstrated that hazy, high-metallicity sub-Neptune atmospheres naturally produce short hydrocarbons ($\mathrm{C_2H_4}$, $\mathrm{C_2H_6}$, $\mathrm{C_3H_4}$), organosulfur byproducts ($\mathrm{CH_3SH}$), and photochemical hazes that reproduce the 0.8--12\,$\mu$m K2-18\,b spectrum without invoking biological DMS \citep{Reed2024,Hu2025,Liu2026,Jordan2026,Tsai2026,Lavvas2026}.
+The closest comparison is \citet{Binet2026}, who applied Bayesian retrievals to the same five MIRI reductions studied here. Their reference retrieval gave $\ln B=2.2$--$5.6$ for DMS across the five reductions, with competitive evidence for diethyl sulfide and chloroethane. Their baseline and wavelength cuts differ from the fixed hydrocarbon templates and bin selections used here. These studies probe different hypotheses on a shared exposure. Bayes factors integrate evidence over specified parameter priors \citep{Benneke2013,Trotta2008}; the present likelihood comparison asks how much adding one template reduces a weighted residual sum of squares. Operational false-alarm rates require specifying which decision and which null realizations are repeated \citep{Niraula2025,Welbanks2026}.
 
-This controversy also sits atop a longstanding statistical challenge in exoplanet atmospheric retrievals. Since nested-sampling Bayesian evidence ratios were introduced to transmission spectroscopy \citep{Trotta2008,Benneke2013}, molecular ``detections'' have routinely been quoted by mapping pairwise Bayes factors $\ln B$ onto Gaussian $\sigma$-equivalents against narrow reference models. As emphasized by \citet{Welbanks2026} and \citet{Niraula2025}, however, Bayesian evidence ratios measure only \textit{relative} model adequacy within the chosen hypothesis space and lack frequentist Type-I error guarantees when plausible absorbers are omitted or when spectral bins exhibit correlated noise \citep{Davey2025,Wang2026}. Finally, new free-electron laser (FELIX) molecular-beam measurements of isolated neutral DMS and DMDS monomers and dimers across 650--3300\,$\mathrm{cm^{-1}}$ \citep{Kuipers2026,Tsai2026} now pin down every neutral monomer vibrational band position governing DMS--DMDS overlap.
+The physical overlaps also have precedent. \citet{Tsai2024} identified DMS overlap with methane in the near-infrared and with photochemical hydrocarbons in the mid-infrared. \citet{Stevenson2025} found ethylene competitive with DMS and reported that seven of eight preferred binning phases did not favor DMS or DMDS. Laboratory experiments demonstrate abiotic organosulfur production in atmospheric analogues \citep{Reed2024}; photochemical models supply plausible ethylene and sulfur-bearing alternatives \citep{Jordan2026,Lavvas2026,Tsai2026}. Hazy retrievals also fit the transmission spectrum \citep{Liu2026}. Effects of spectral binning and correlated errors are relevant to such comparisons \citep{Davey2025,Wang2026}. Recent isolated neutral monomer measurements give a basis for locating selected DMS and DMDS bands \citep{Kuipers2026}.
 
-Despite this rich literature, an essential operational question remains unanswered quantitatively: \textit{under realistic JWST MIRI/LRS and joint NIR+MIR noise profiles, how severely do omitted abiotic confounders inflate false DMS attribution under standard null tests, and how many JWST transits are required to achieve calibrated detection above a composite abiotic null and to detect a DMS contribution with DMDS allowed?} Existing K2-18\,b reanalyses either evaluate a single observed transit realization \citep{Binet2026}, test flat-line rejection \citep{Luque2025}, or compare Bayesian evidence ratios without frequentist Type-I error calibration across an unknown abiotic nuisance space.
-
-In this paper, we formulate and execute a controlled, reproducible spectroscopic benchmark anchored to K2-18\,b's physical parameters and selected neutral monomer entries from \citet{Kuipers2026} SI Table~S2. Our original contributions are fourfold: (1) an exact analytic projection and Fisher-information decomposition showing how omitted $\mathrm{C_2H_4}$/$\mathrm{C_2H_6}$ bias naive DMS retrievals and why 9.35--10.65\,$\mu$m carries 70.2\% of post-fit DMS--DMDS Fisher share (and 93.1\% under leave-window-out refitting); (2) a five-stream, 48-cell Monte Carlo benchmark comparing naive nulls against consistent finite-sample Wilks/interior-calibrated composite-abiotic nulls under white and AR(1) red noise; (3) a direct quantitative test of published follow-up forecasts \citep{Madhusudhan2025,Luque2025} across MIRI-only (both our smooth envelope and native published error curves) and archival-anchored Joint NIR+MIR forecasts, including DMS--DMDS mixture asymmetry; and (4) a suite of referee-driven stress tests plus direct empirical validation across all five published reductions of the GO~2722 transit, complementing \citet{Binet2026} from a frequentist profile-likelihood perspective. Specifically, this paper asks: \textit{within a physically anchored 0.8--12\,$\mu$m benchmark, how severely do omitted abiotic confounders and correlated noise inflate false-positive DMS attribution, and how many JWST MIRI transits are estimated, under a linear benchmark, to achieve detection above a composite abiotic null and detect a DMS contribution with DMDS allowed?}
+We quantify how much omitted hydrocarbon absorption projects onto a DMS template and how the resulting false attribution changes as MIRI visits accumulate. We then estimate how many visits give 90\% power to detect an injected DMS feature above a composite hydrocarbon baseline or to detect its contribution when DMDS is also allowed. The contribution is the combination of the projection calculation, finite-bank null calibration with a held-out evaluation, and fixed-count power comparisons that make the reference spectrum and covariance explicit. The five reductions provide an application of these fixed-template tests to the observed MIRI exposure. Near-infrared coverage enters only as a forecast assumption.
 
 \section{Physical Forward Model and Spectral \texorpdfstring{\mbox{Basis}}{Basis}}
 \label{sec:model}
 
 \subsection{Reference Planet and JWST Noise Model}
-We anchor our physical scale to K2-18\,b: $R_p = 2.610\,R_\oplus$, $M_p = 8.63\,M_\oplus$ ($g = 12.42\,\mathrm{m\,s^{-2}}$), $R_p/R_* = 0.05332$ (baseline transit depth $(R_p/R_*)^2 = 2843.0$\,ppm; \citealp{Madhusudhan2025}), and equilibrium temperature $T_{\mathrm{eq}} = 255$\,K. For an $\mathrm{H_2}$-dominated atmosphere ($\mu = 2.3\,\mathrm{u}$), the isothermal pressure scale height is $H = k_B T_{\mathrm{eq}}/(\mu g) = 74.1$\,km, corresponding to a single-scale-height transit-depth modulation of
+For K2-18\,b we adopt $R_p=2.610\,R_\oplus$, $M_p=8.63\,M_\oplus$, $T_{\mathrm{eq}}=255$\,K, and $R_p/R_*=0.05332$ \citep{Benneke2019,Cloutier2019,Madhusudhan2025}. These give a surface gravity of $12.42\,\mathrm{m\,s^{-2}}$ and a reference transit depth of 2843\,ppm. An isothermal hydrogen-rich atmosphere with mean molecular mass $\mu=2.3\,\mathrm{u}$ has scale height $H=k_BT_{\mathrm{eq}}/(\mu g)\simeq74.1$\,km. One scale height adds
 \begin{equation}
-\Delta D_H = \frac{2 R_p H}{R_*^2} = 25.34\,\mathrm{ppm}.
+\Delta D_H = \frac{2 R_p H}{R_*^2} \simeq 25.34\,\mathrm{ppm}.
 \label{eq:scaleheight}
 \end{equation}
-A 4--5 scale-height molecular absorption band therefore produces a 100--125\,ppm transit-depth feature, consistent with the mid-infrared feature amplitudes discussed for candidate organosulfur bands in \citet{Madhusudhan2025}.
+The 120\,ppm injection is a peak template depth corresponding to about 4.7 scale heights in this example. Connecting it to a mixing ratio would require a radiative-transfer model of the atmosphere and the specific absorber.
 
-We construct two observational configurations:
-\begin{enumerate}
-\item \textbf{MIRI-only (6.0--12.0\,$\mu$m):} $N_{\mathrm{MIRI}} = 30$ bins at the nominal K2-18\,b bin width $\Delta\lambda_{\mathrm{MIRI}} = 0.20\,\mu$m \citep{Madhusudhan2025,PicaCiamarra2026}. The single-transit (5.85\,h science exposure; 2.68\,h in-transit) per-bin uncertainty captures the steep mid-IR thermal-background and stellar-flux roll-off:
+In \textbf{MIRI-only} forecasts, 30 bins cover 6--12\,$\mu$m at a full width of 0.20\,$\mu$m. The smooth error model approximates the declining sensitivity toward the red end:
 \begin{equation}
-\sigma_{\mathrm{MIRI},1}(\lambda) = 75\,\exp\!\left[1.35\left(\frac{\lambda - 6}{6}\right)^{1.35}\right]\!\sqrt{\frac{0.20}{\Delta\lambda}}\;\mathrm{ppm},
+\begin{split}
+\sigma_{\mathrm{MIRI},1}(\lambda)={}&75\,\mathrm{ppm}
+ \sqrt{\frac{0.20\,\mu\mathrm{m}}{\Delta\lambda}}\\[-2pt]
+&{}\times \exp\!\left[1.35\left(\frac{\lambda-6\,\mu\mathrm{m}}{6\,\mu\mathrm{m}}\right)^{1.35}\right].
+\end{split}
 \label{eq:mirisig}
 \end{equation}
-which yields 75\,ppm at 6.0\,$\mu$m, 102\,ppm at 8.0\,$\mu$m, 164\,ppm at 10.0\,$\mu$m, and 289\,ppm at 12.0\,$\mu$m. Across 6--10\,$\mu$m, Eq.~(\ref{eq:mirisig}) tracks the published \texttt{JExoRES} envelope closely (median empirical-to-model ratio $1.02\times$), whereas beyond 10.5\,$\mu$m actual uncertainties rise faster (459\,ppm in \texttt{JExoRES} and 741\,ppm in \texttt{JexoPipe} at 11.79\,$\mu$m vs.\ 272\,ppm in Eq.~\ref{eq:mirisig}; Section~\ref{sec:empirical}). Because Eq.~(\ref{eq:mirisig}) understates red-end errors, its transit-count forecasts are \textit{optimistic} relative to the measured curves; we therefore also compute white-noise forecasts directly on the native \texttt{JExoRES} and \texttt{JexoPipe} error curves (Section~\ref{sec:results}). Stacking $N_{\mathrm{tr}}$ MIRI transits scales $\sigma_{\mathrm{MIRI}} = \sigma_{\mathrm{MIRI},1}/\sqrt{N_{\mathrm{tr}}}$ (tested with an illustrative quadrature systematic floor scenario in Section~\ref{sec:stress}).
-\item \textbf{Joint NIR+MIR forecast (0.8--12.0\,$\mu$m):} Combines the MIRI/LRS grid with an assumed synthetic near-infrared block of $N_{\mathrm{NIR}} = 44$ bins across 0.85--5.15\,$\mu$m ($\Delta\lambda_{\mathrm{NIR}} = 0.10\,\mu$m) with an assumed precision law $\sigma_{\mathrm{NIR}}(\lambda) = 26 + 18[(\lambda - 2.6)/2.6]^2$\,ppm (26--44\,ppm), representing fixed archival NIRISS/SOSS + NIRSpec/G395H depth while only $N_{\mathrm{tr}}$ (MIRI transits) is varied. All Joint NIR+MIR results are forward-model forecasts conditioned on this assumed NIR precision, continuous coverage, and a single NIR--MIRI offset; only MIRI/LRS is fit directly to measured GO~2722 depths in Section~\ref{sec:empirical}.
-\end{enumerate}
+The default forecast scales this envelope as $1/\sqrt{N_{\mathrm{tr}}}$; a separate scenario adds a 15\,ppm floor in quadrature. For comparison we also scale the two original published MIRI uncertainty curves in the same way, on their native wavelength grids and with diagonal errors. The observing-time conversions use 5.85\,h of science exposure per visit, including 2.68\,h in transit \citep{Madhusudhan2025}.
 
-\subsection{Physically Anchored Neutral Monomer Templates}
-Each molecular species $m$ is represented by a normalized absorption template $t_m(\lambda) = \tilde{t}_m(\lambda)/\max_{\lambda\in[6,12]}\tilde{t}_m(\lambda)$ (normalized globally for $\mathrm{CO_2}$, which lacks strong 6--12\,$\mu$m bands), where $\tilde{t}_m(\lambda) = \sum_b w_{m,b}\exp[-(\lambda - \lambda_{m,b})^2/(2\sigma_{m,b}^2)]$. Every DMS and DMDS band center $\lambda_{m,b}$ is read directly from the versioned table \texttt{data/band\_parameters.csv}, anchored exclusively to neutral monomer entries in \citet{Kuipers2026} SI Table~S2 (evaluated at exact wavenumber reciprocals $\lambda = 10^4/\tilde{\nu}$): DMS at 2935, 1424, 1306, 1024, and 970\,$\mathrm{cm^{-1}}$ (3.407, 7.022, 7.657, 9.766, 10.309\,$\mu$m) and DMDS at 2920, 1422, 1293, and 955\,$\mathrm{cm^{-1}}$ (3.425, 7.032, 7.734, 10.471\,$\mu$m). In particular, the 1302\,$\mathrm{cm^{-1}}$ (7.68\,$\mu$m) DMDS dimer line from an earlier draft is replaced by the 1293\,$\mathrm{cm^{-1}}$ (7.734\,$\mu$m) monomer band so no dimer line remains. Abiotic hydrocarbon centers follow HITRAN2020 \citep{Gordon2022}; Table~\ref{tab:bands} lists all adopted parameters, including the expanded confounders $\mathrm{C_3H_4}$ and $\mathrm{CH_3SH}$ tested in Section~\ref{sec:stress}.
+The \textbf{Joint forecast} adds 44 synthetic NIR bins centered from 0.85 to 5.15\,$\mu$m at 0.10\,$\mu$m spacing. We assume fixed errors of $(26+18[(\lambda-2.6\,\mu\mathrm{m})/(2.6\,\mu\mathrm{m})]^2)\,\mathrm{ppm}$, approximately 26--44\,ppm, and fit one common NIR--MIRI offset. This idealized block emulates wavelength coverage comparable to NIRISS/SOSS plus NIRSpec/G395H. It neither samples instrumental gaps nor propagates the measured uncertainties and detector boundaries. Only the observed MIRI spectrum is used in the empirical fits.
+
+\subsection{Molecular Basis and Finite-Bin Averaging}
+For species $m$ we use $t_m(\lambda)\propto\sum_b w_{m,b}\exp[-(\lambda-\lambda_{m,b})^2/(2\sigma_{m,b}^2)]$, with the proportionality chosen for unit peak on a fine MIRI grid (the full grid for $\mathrm{CO_2}$, which has negligible modeled MIRI absorption). Table~\ref{tab:bands} gives the adopted centers, widths and weights. For sulfur these centers are selected directly from the neutral monomer columns of \citet{Kuipers2026}, \href{https://ndownloader.figshare.com/files/66325053}{supporting Table~S2}, taking $\lambda(\mu\mathrm{m})=10^4/\tilde{\nu}(\mathrm{cm^{-1}})$. In particular, the adopted DMDS bend is 1293\,$\mathrm{cm^{-1}}$; 1302\,$\mathrm{cm^{-1}}$ belongs to the DMDS dimer. Table~S2 establishes positions. The Gaussian widths and relative weights are effective envelope parameters specified in the accompanying band file. The hydrocarbon centers are informed by HITRAN2020 \citep{Gordon2022} and vibrational assignments, including the gas-phase ethylene bend at 949.3\,$\mathrm{cm^{-1}}$ and the ethane rock at 821.6\,$\mathrm{cm^{-1}}$ \citep{Shimanouchi1972}. The selected modes probe where features overlap the instrument bandpass; their weights do not encode pressure- and temperature-dependent cross sections.
 
 \begin{table}[!t]
 \centering
-\caption{Adopted Infrared Vibrational Band Parameters Anchored to Neutral Monomer Entries in \citet{Kuipers2026} SI Table~S2 and HITRAN2020 \citep{Gordon2022}.}
+\caption{Effective Gaussian bands used in the benchmark. Each triplet is center ($\mu$m), standard deviation ($\mu$m), and relative weight.}
 \label{tab:bands}
 \footnotesize
-\begin{tabular}{@{}lp{5.9cm}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{0.77\columnwidth}@{}}
 \toprule
-Species & Band centers $\lambda_{m,b}$ ($\mu$m) [$\sigma_{m,b}$ ($\mu$m), rel.\ weight] \\
+Species & Center [width, weight] \\
 \midrule
 $\mathrm{CH_4}$ & 1.15 [0.06, 0.35], 1.40 [0.08, 0.50], 1.68 [0.09, 0.65], 2.30 [0.12, 0.85], 3.32 [0.16, 1.00], 7.66 [0.38, 0.80] \\
 $\mathrm{CO_2}$ & 2.00 [0.06, 0.35], 2.75 [0.08, 0.60], 4.30 [0.14, 1.00] \\
 $\mathrm{C_2H_4}$ & 3.22 [0.12, 0.45], 6.92 [0.26, 0.65], 10.53 [0.42, 1.00] \\
 $\mathrm{C_2H_6}$ & 3.35 [0.13, 0.70], 6.82 [0.25, 0.85], 12.17 [0.48, 1.00] \\
-DMS$^\dagger$ & 3.407 [0.15, 0.75], 7.022 [0.26, 1.00], 7.657 [0.24, 0.55], 9.766 [0.28, 0.82], 10.309 [0.30, 0.78] \\
-DMDS$^\dagger$ & 3.425 [0.15, 0.70], 7.032 [0.26, 1.00], 7.734 [0.24, 0.50], 10.471 [0.34, 0.85] \\
+DMS & 3.407 [0.15, 0.75], 7.022 [0.26, 1.00], 7.657 [0.24, 0.55], 9.766 [0.28, 0.82], 10.309 [0.30, 0.78] \\
+DMDS & 3.425 [0.15, 0.70], 7.032 [0.26, 1.00], 7.734 [0.24, 0.50], 10.471 [0.34, 0.85] \\
 $\mathrm{C_3H_4}^*$ & 3.01 [0.11, 0.65], 6.90 [0.28, 0.70], 10.70 [0.40, 1.00] \\
 $\mathrm{CH_3SH}^*$ & 3.40 [0.14, 0.75], 7.50 [0.28, 0.85], 9.35 [0.32, 1.00] \\
 \bottomrule
 \end{tabular}\par\smallskip
-\raggedright\scriptsize $^\dagger$All DMS (2935, 1424, 1306, 1024, 970\,$\mathrm{cm^{-1}}$) and DMDS (2920, 1422, 1293, 955\,$\mathrm{cm^{-1}}$) centers are isolated neutral monomer assignments from \citet{Kuipers2026} SI Table~S2, loaded by all scripts from \texttt{data/band\_parameters.csv}; no dimer feature is retained. Widths and relative weights are adopted effective Gaussian parameters representing the band envelopes rather than measured absolute cross sections; direct opacity comparison is deferred to future radiative-transfer work. Sensitivity across monomer-center choices (MIRI $\gamma=0$, center-sampled): earlier Revision 9 (DMDS 1302\,$\mathrm{cm^{-1}}$) gave $\sigma_{\mathrm{abio}}=97.7$\,ppm, $\sigma_{\mathrm{vs\,DMDS}}=120.2$\,ppm, 13-transit $3\sigma$ power 92.5\%, GO~2722 $T_{\mathrm{abio}\to\mathrm{DMS}}=0.35$/$0.46$; replacing only DMDS 1302 with 1293\,$\mathrm{cm^{-1}}$ gave $\sigma_{\mathrm{abio}}=97.7$\,ppm, $\sigma_{\mathrm{vs\,DMDS}}=113.7$\,ppm; anchoring all nine adopted sulfur centers to Table~S2 monomers gives $\sigma_{\mathrm{abio}}=100.1$\,ppm, $\sigma_{\mathrm{vs\,DMDS}}=119.4$\,ppm, 13-transit $3\sigma$ power 91.0\%, and GO~2722 $T_{\mathrm{abio}\to\mathrm{DMS}}=0.79$/$1.18$ (all $<2.71$). Integrating each template via 16-point Gauss--Legendre quadrature over the full 0.20\,$\mu$m bin width ($\pm 0.10\,\mu$m half-width; \texttt{data/bin\_integration\_check.json}) changes $\sigma_{\mathrm{abio}}$ by $+1.61\%$ (100.07 to 101.68\,ppm), $\sigma_{\mathrm{vs\,DMDS}}$ by $+1.80\%$ (119.39 to 121.54\,ppm), and smooth white-noise $3\sigma$ power from 91.0\% (center-sampled) to 89.65\% at 13 transits and 92.15\% at 14 transits (shifting the 90\% crossing from 13 to 14). $^*$Expanded confounders used in Section~\ref{sec:stress}. Continuum terms add a constant baseline, a centered $-\ln(\lambda/8\,\mu\mathrm{m})$ haze slope, and (in Joint mode) a free NIR--MIRI offset.
+\raggedright\scriptsize DMS and DMDS wavenumbers, in row order, are 2935, 1424, 1306, 1024, 970 and 2920, 1422, 1293, 955\,$\mathrm{cm^{-1}}$, respectively \citep{Kuipers2026}. $^*$Exploratory confounder in Section~\ref{sec:stress}.
 \end{table}
 
-Figure~\ref{fig:templates} illustrates the spectroscopic origin of the degeneracy in MIRI/LRS. Near 7.0\,$\mu$m and 7.6--7.7\,$\mu$m, DMS, DMDS, $\mathrm{C_2H_4}$, $\mathrm{C_2H_6}$, and $\mathrm{CH_4}$ overlap heavily due to shared $\mathrm{CH_3}$/$\mathrm{CH_2}$ bending modes. The primary physical discriminant between neutral DMS and DMDS monomers is the $\mathrm{CH_3}$-rocking region: DMS exhibits a monomer doublet at 9.77 and 10.31\,$\mu$m (1024 and 970\,$\mathrm{cm^{-1}}$), whereas DMDS lacks the 9.77\,$\mu$m peak and shifts redward to 10.47\,$\mu$m (955\,$\mathrm{cm^{-1}}$)---directly overlapping ethylene's strong 10.53\,$\mu$m $\nu_7$ band (950\,$\mathrm{cm^{-1}}$) where MIRI/LRS uncertainties climb above 170\,ppm.
+Figure~\ref{fig:templates} illustrates the overlap near 7.0 and 7.6--7.7\,$\mu$m, where DMS and DMDS compete with methane, ethylene and ethane. The DMS rocking bands near 9.77 and 10.31\,$\mu$m and the DMDS rock near 10.47\,$\mu$m provide spectral leverage, although the latter overlaps the strong ethylene band near 10.53\,$\mu$m.
+
+The simulation bank evaluates molecular templates at bin centers. For the bin-averaged forecasts and empirical fits we approximate a top-hat bin with center $\lambda_i$ and half-width $h_i$. With 16-point Gauss--Legendre nodes $x_j$ and weights $a_j$, the average is
+\begin{equation}
+\bar t_{m,i} \simeq \tfrac12\sum_{j=1}^{16}a_j\,t_m(\lambda_i+h_i x_j).
+\label{eq:bin}
+\end{equation}
+In Equation~(\ref{eq:bin}), $h_i=0.10\,\mu$m for the 0.20\,$\mu$m model bins. On each native grid we use the reported widths. The continuum basis and error bars are held fixed when switching the molecular sampling convention.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{fig1_templates_fisher.pdf}
-\caption{\textbf{Top:} Normalized MIRI/LRS (6--12\,$\mu$m) neutral monomer templates anchored to \citet{Kuipers2026} SI Table~S2 and \citet{Gordon2022}, overlaid with the 1-transit K2-18\,b Eq.~(\ref{eq:mirisig}) uncertainty curve (dashed right axis). \textbf{Bottom:} Post-full-fit per-bin Fisher information share $g_{\perp,i}^2/\|g_\perp\|_2^2$ for DMS vs.\ composite abiotic confounders (blue) and DMS with DMDS allowed (orange). The 9.35--10.65\,$\mu$m window carries 53.4\% of DMS--abiotic and 70.2\% of DMS--DMDS post-fit share (and removing this window before refitting causes a 93.1\% loss of DMS--DMDS Fisher information).}
+\caption{\textbf{(a)} MIRI molecular templates with selected neutral DMS and DMDS centers. The dashed curve gives the smooth single-visit uncertainties (right axis). \textbf{(b)} Per-bin fraction of the full-fit DMS Fisher information for white noise, with the hydrocarbon and continuum baseline projected out (blue), and with DMDS also projected out (orange). The 9.35--10.65\,$\mu$m window contains 53.4\% and 70.2\% of the respective shares. Removing the window and refitting the nuisance basis reduces the latter information by 93.1\%. Plotting code developed with Gemini and revised with Codex.}
 \label{fig:templates}
 \end{figure}
 
@@ -140,15 +149,19 @@ In the baseline linear-amplitude model, the observed transmission spectrum vecto
 d = X_{\mathrm{free}}\beta_{\mathrm{free}} + X_{\mathrm{pos}}A_{\mathrm{pos}} + e, \qquad A_{\mathrm{pos}} \ge 0,
 \label{eq:linear}
 \end{equation}
-where $X_{\mathrm{free}}$ contains unconstrained continuum parameters (baseline transit depth, log-wavelength haze slope, and a free NIR--MIRI instrumental offset in Joint mode) and $X_{\mathrm{pos}}$ contains physical molecular absorption amplitudes constrained to $A_m \ge 0$, avoiding unphysical negative absorption features criticized in agnostic Gaussian fits \citep{PicaCiamarra2026}. Noise $e \sim \mathcal{N}(0,\Sigma)$ has covariance $\Sigma_{ij} = \sigma_i \sigma_j R_{ij}(\gamma)$, where $R_{ij}(\gamma) = \gamma^{|i-j|}$ is applied independently within the NIR and MIRI instrument blocks for $\gamma \in \{0, 0.5\}$.
+where $X_{\mathrm{free}}$ contains unconstrained continuum parameters (baseline transit depth, log-wavelength haze slope, and a free NIR--MIRI instrumental offset in Joint mode) and $X_{\mathrm{pos}}$ contains molecular absorption templates with amplitudes constrained to $A_m \ge 0$. Noise $e \sim \mathcal{N}(0,\Sigma)$ has covariance $\Sigma_{ij} = \sigma_i \sigma_j R_{ij}(\gamma)$, where $R_{ij}(\gamma) = \gamma^{|i-j|}$ is applied independently within the synthetic NIR and MIRI blocks for $\gamma \in \{0, 0.5\}$.
 
 \section{Statistical Framework and Calibration}
 \label{sec:stats}
 
 \subsection{Exact Whitening and Semi-NNLS Profile Likelihood}
-For each contiguous instrument segment of length $M$, the single exact Cholesky whitening operator $W$ satisfying $W\Sigma W^\top = I$ maps raw transit-depth measurements $d$ directly to unit-covariance space (combining $1/\sigma_j$ standardization and the AR(1) Cholesky factor in one pass):
+The whitening operator $W$ satisfies $W\Sigma W^\top=I$. Within a block, it acts on the raw depths $d$ as
 \begin{equation}
-(Wd)_0 = \frac{d_0}{\sigma_0}, \qquad (Wd)_j = \frac{d_j/\sigma_j - \gamma\, d_{j-1}/\sigma_{j-1}}{\sqrt{1 - \gamma^2}} \quad (j \ge 1).
+\begin{split}
+(Wd)_0 &= d_0/\sigma_0,\\
+(Wd)_j &= \frac{d_j/\sigma_j-\gamma d_{j-1}/\sigma_{j-1}}{\sqrt{1-\gamma^2}},
+\qquad j\ge1.
+\end{split}
 \label{eq:whiten}
 \end{equation}
 Let $y = Wd$, $\tilde{X}_{\mathrm{free}} = WX_{\mathrm{free}}$, and $\tilde{X}_{\mathrm{pos}} = WX_{\mathrm{pos}}$. Because $\beta_{\mathrm{free}}$ is unconstrained, profiling it out via a thin QR factorization $\tilde{X}_{\mathrm{free}} = QR$ yields the orthogonalized non-negative least-squares (semi-NNLS) residual sum of squares
@@ -161,7 +174,7 @@ where $y_\perp = (I - QQ^\top)y$ and $\tilde{X}_{\mathrm{pos},\perp} = (I - QQ^\
 T(d) = \mathrm{RSS}(\mathcal{M}_0) - \mathrm{RSS}(\mathcal{M}_1) \ge 0.
 \label{eq:lrt}
 \end{equation}
-For DMS--DMDS discrimination, we likewise use a strictly \textit{nested} composite test: \textbf{detecting a DMS contribution with DMDS allowed} compares $\mathcal{M}_0 = \mathrm{abiotic} + \mathrm{DMDS}$ against $\mathcal{M}_1 = \mathrm{abiotic} + \mathrm{DMDS} + \mathrm{DMS}$ (testing $H_0: A_{\mathrm{DMS}}=0$ with $A_{\mathrm{DMDS}}\ge 0$ free). Rejecting $H_0$ establishes that DMS is required even when DMDS is permitted, though it does not by itself exclude simultaneous DMDS in a mixture. Symmetrically, detecting a DMDS contribution with DMS allowed tests $H_0: A_{\mathrm{DMDS}}=0$ with $A_{\mathrm{DMS}}\ge 0$ free.
+For the nested discrimination test, $\mathcal{M}_0$ contains the composite hydrocarbon baseline and DMDS, with $A_{\mathrm{DMS}}=0$; $\mathcal{M}_1$ adds $A_{\mathrm{DMS}}\ge0$. Both models allow $A_{\mathrm{DMDS}}\ge0$. A rejection supports a DMS contribution given that basis and still permits a mixture. The reciprocal test interchanges the candidate gases.
 
 \subsection{Analytic Fisher Projection and Confounder Bias}
 To understand the physical origin of false-alarm inflation and sensitivity loss prior to simulation, consider the unconstrained local projection at the interior of the parameter space. Let $g_{\mathrm{DMS}} = W t_{\mathrm{DMS}}$ and let $P_0 = Q_0 Q_0^\top$ be the orthogonal projector onto the whitened null subspace $\mathcal{M}_0$. The unabsorbed DMS component is $g_\perp = (I - P_0)g_{\mathrm{DMS}}$, giving local Fisher information $\mathcal{I}_{\mathrm{DMS}} = \|g_\perp\|_2^2$ and $1\sigma$ amplitude uncertainty $\sigma_A = \mathcal{I}_{\mathrm{DMS}}^{-1/2}$. When an omitted abiotic confounder $\varepsilon = A_c t_c$ is present in the true atmosphere, minimizing the squared residual under $\mathcal{M}_1$ induces a leading deterministic bias \citep{Cutler2007}
@@ -169,46 +182,40 @@ To understand the physical origin of false-alarm inflation and sensitivity loss 
 \Delta A_{\mathrm{DMS}} = \frac{g_\perp^\top W \varepsilon}{\|g_\perp\|_2^2}.
 \label{eq:bias}
 \end{equation}
-We quantify spectral leverage in two complementary ways: the post-full-fit per-bin Fisher share $g_{\perp,i}^2 / \|g_\perp\|_2^2$ plotted in Figure~\ref{fig:templates} (which measures each bin's contribution holding the full-band projection fixed), and the leave-window-out refit loss $1 - \mathcal{I}_{\mathrm{DMS}}^{(-W)}/\mathcal{I}_{\mathrm{DMS}}$ (which re-projects the null subspace after masking window $W$).
+With diagonal noise, $g_{\perp,i}^2/\|g_\perp\|_2^2$ gives the share in bin $i$ after a full-band fit. A separate leave-window-out test masks the selected bins and recomputes the entire projection. Its fractional information loss can exceed the original share because the remaining bins constrain the nuisance directions less effectively.
 
-\subsection{Finite-Sample Wilks Calibration and Forecast Scope}
-In our linear Gaussian model with non-negativity constraints $A_m \ge 0$, the finite-sample null distribution of $T$ under the composite abiotic null $\Theta_0 = \{A_{\mathrm{abio}} \ge 0\}$ depends on which abiotic boundary constraints are active \citep{SelfLiang1987}. In our primary 48-cell benchmark (Section~\ref{sec:design}, Table~\ref{tab:far}, Figure~\ref{fig:heatmap}), we compute each cell's finite-sample order-statistic tolerance threshold $q_{\mathrm{cal}}$ on an independent calibration stream of $N_{\mathrm{cal}} = 3000$ realizations following \citet{Wilks1941},
+\subsection{Calibration and Reference Cutoffs}
+The finite-sample null distribution depends on the covariance and the active non-negativity boundaries \citep{SelfLiang1987}. When the nuisance parameters are interior in the regular limit, adding one non-negative target gives $\frac12\delta_0+\frac12\chi^2_1$. Its nominal 5\% and one-sided $3\sigma$ cutoffs are $2.7055$ and $9.0$ respectively. The transit and mixture curves apply these fixed cutoffs, including the curves with DMDS in the null. Their nominal levels describe the reference distribution; their achieved false-alarm probabilities may vary with the simulation background.
+
+For each design point in the 48-cell bank, we calibrate a separate threshold from $N_{\mathrm{cal}}=3000$ independent null draws. The order-statistic rule of \citet{Wilks1941} gives
 \begin{equation}
-q_{\mathrm{cal}} = T_{(k)}, \qquad k = 1 + F^{-1}_{\mathrm{Bin}(N_{\mathrm{cal}},\,1-\alpha)}\!\left(1 - \frac{\eta}{H}\right),
+\begin{split}
+q_{\mathrm{cal}} &= T_{(k)},\\
+k &= 1+F^{-1}_{\mathrm{Bin}(N_{\mathrm{cal}},1-\alpha)}
+                  (1-\eta/H).
+\end{split}
 \label{eq:wilks}
 \end{equation}
-with $\alpha=0.05$, family confidence $1-\eta=0.95$, and $H=48$ cells, yielding $k=2886$ (the 96.20th empirical percentile; Appendix~\ref{app:proof}). In the unconstrained interior of $\Theta_0$, the null distribution approaches the half-$\chi^2_1$ limit ($\frac{1}{2}\delta_0 + \frac{1}{2}\chi^2_1$), whose exact 5\% cutoff is $q_{\mathrm{nom}} = F^{-1}_{\chi^2_1}(0.90) = 2.7055$ and whose one-sided $3\sigma$ ($\alpha = 1.35\times 10^{-3}$) cutoff is $T = 9.0$.
-
-We distinguish two explicit testing scopes:
-\begin{enumerate}
-\item \textit{48-cell calibrated bank:} Every cell applies $q_{\mathrm{eff}} = \max(q_{\mathrm{cal}}, q_{\mathrm{nom}})$, ensuring calibrated cutoffs are never looser than $q_{\mathrm{nom}}$. This finite-bank rule holds held-out FAR within 1.03\%--4.27\% across all 48 cells and $\le 4.27\%$ across the $A_{\mathrm{C_2H_4}}\in[0,300]$\,ppm interior sweep. Off-grid boundary faces where an active nuisance constraint ($A_m=0$) couples positively with DMS can exceed 5\% at $q_{\mathrm{nom}}$: our Joint $\gamma=0.5$ face ($N_{\mathrm{tr}}=1$, $A_{\mathrm{C_2H_4}}=0$, $A_{\mathrm{C_2H_6}}=120$\,ppm) gives 5.37\% at $q_{\mathrm{nom}}$ and 4.66\%/4.64\% at $q=3.0$ on fresh 30,000-draw streams, while an extreme off-grid face ($A_{\mathrm{CH_4}}=A_{\mathrm{C_2H_6}}=300$, $A_{\mathrm{CO_2}}=A_{\mathrm{C_2H_4}}=0$\,ppm) reaches 5.18\% at $q=3.0$ (Section~\ref{sec:stress}). Thus, $q_{\mathrm{eff}}$ is a finite-bank guarantee, and arbitrary off-grid faces require face-specific calibration.
-\item \textit{1--30 transit K2-18\,b forecasts and mixture curves:} Figures~\ref{fig:k218}--\ref{fig:dmds} and Table~\ref{tab:k218} evaluate the fixed nominal half-$\chi^2_1$ cutoffs ($T > 2.7055$ for nominal 5\%, $T > 9.0$ for nominal $3\sigma$) across $N_{\mathrm{tr}}=1$--30 so transit curves remain directly comparable across scenarios without re-estimating 30 separate empirical quantiles per curve. The $T>9.0$ cutoff is validated independently at $N_{\mathrm{cal}}=20{,}000$ (Section~\ref{sec:design}). When an analyst tests \textit{either} sulfur gas simultaneously via $\max(T_{\mathrm{DMS}}, T_{\mathrm{DMDS}})$, the nominal 5\% cutoff incurs a modest multiplicity inflation (6.68\%--6.93\%; Section~\ref{sec:stress}).
-\end{enumerate}
+The choices $\alpha=0.05$, $\eta=0.05$, and $H=48$ give $k=2886$. We apply $q_{\mathrm{eff}}=\max(q_{\mathrm{cal}},2.7055)$. Appendix~\ref{app:proof} gives the simultaneous guarantee at these 48 specified settings. In the bank the truth is known by construction. When only membership in this finite bank is assumed, the largest of its 48 $q_{\mathrm{eff}}$ values (3.413 rounded upward) gives a common 5\% cutoff with the same simultaneous assurance. To use a common threshold when the nuisance amplitudes are unknown, one could define a scientifically justified nuisance domain before inspecting detections and calibrate the cutoff against its largest null tail. This requires validation in the intended domain, including active boundaries. A search that can declare either sulfur species needs a joint cutoff for the statistic $\max(T_{\mathrm{DMS}},T_{\mathrm{DMDS}})$.
 
 \section{Numerical Design and Validation}
 \label{sec:design}
 
-Our main parameter bank spans $4\times 3\times 2\times 2 = 48$ cells: MIRI transits $N_{\mathrm{tr}}\in\{1,3,6,12\}$, abiotic $\mathrm{C_2H_4}$ amplitude $A_{\mathrm{abio}}\in\{0,60,120\}$\,ppm (paired with $\mathrm{C_2H_6}$ at $0.7 A_{\mathrm{abio}}$, plus fixed K2-18\,b-like background $A_{\mathrm{CH_4}}=120$\,ppm, $A_{\mathrm{CO_2}}=90$\,ppm, and haze slope $25$\,ppm), coverage $\in\{\mathrm{MIRI},\mathrm{JOINT}\}$, and spectral correlation $\gamma\in\{0,0.5\}$. Five independent random streams spawned via NumPy's \texttt{SeedSequence(2026112201)} supply $N_{\mathrm{cal}}=3000$ calibration draws, $N_{\mathrm{null}}=3000$ null-evaluation draws, $N_{\mathrm{pow}}=2000$ power-evaluation draws (across 12 DMS injection levels $A_{\mathrm{DMS}}\in\{20,40,60,80,100,125,150,200,250,300,400,500\}$\,ppm), $2000$ DMS--DMDS discrimination draws, and $2000$ K2-18\,b follow-up forecast draws ($N_{\mathrm{tr}}\in[1,30]$). Common standard-normal innovations are paired across models within each stream.
+The 48 simulations span $N_{\mathrm{tr}}\in\{1,3,6,12\}$ MIRI visits, $A_{\mathrm{C_2H_4}}\in\{0,60,120\}$\,ppm, MIRI-only or Joint coverage, and $\gamma\in\{0,0.5\}$. We set $A_{\mathrm{C_2H_6}}=0.7 A_{\mathrm{C_2H_4}}$, $A_{\mathrm{CH_4}}=120$\,ppm, and a 25\,ppm log-wavelength haze coefficient. The Joint block also uses $A_{\mathrm{CO_2}}=90$\,ppm. These assignments define experimental cases. They are not retrieved atmospheric abundances.
 
-We compare four explicit null/likelihood procedures: (i) \textbf{Flat-line null} ($\mathrm{const}$ [+ $\mathrm{inst\_offset}$], white likelihood); (ii) \textbf{$\mathrm{CH_4}$(+$\mathrm{CO_2}$) null} (white likelihood); (iii) \textbf{Uncalibrated abiotic white-likelihood} ($\mathrm{CH_4}$+$\mathrm{CO_2}$+$\mathrm{C_2H_4}$+$\mathrm{C_2H_6}$+haze, nominal $q_{\mathrm{nom}}=2.7055$); and (iv) \textbf{Calibrated composite-abiotic} (exact $W(\gamma)$ whitening + consistent threshold $q_{\mathrm{eff}}=\max(q_{\mathrm{cal}}, q_{\mathrm{nom}})$).
+We compare a flat baseline, a methane baseline (also allowing $\mathrm{CO_2}$ for Joint), and a composite baseline containing the hydrocarbon and continuum components described above. The flat and methane comparisons use a white likelihood. The composite fit is evaluated both with a white likelihood and the nominal cutoff and with the generating covariance and calibrated cutoff. In Joint, each comparison fits the common NIR--MIRI offset. Calibrations and held-out evaluations each use 3000 draws per cell; injection tests use 2000. The twelve injected amplitudes are 20, 40, 60, 80, 100, 125, 150, 200, 250, 300, 400 and 500\,ppm. We define $A_{90}$ as the first tested amplitude with estimated power at least 90\%. Mixture and follow-up forecasts use independent simulation streams and shared innovations for paired scenarios. The published-error forecasts explicitly compare bin-center evaluations and bin averages using matched draws.
 
-Four internal numerical checks validate the implementation prior to interpretation:
-\begin{enumerate}
-\item \textit{Whitening exactness:} $\max_{i,j}|(W\Sigma W^\top - I)_{ij}| = 5.55\times 10^{-16}$ for $\gamma=0.5$.
-\item \textit{Noiseless recovery and solver exactness:} Fitting a six-component noiseless spectrum ($\mathrm{const}$, haze, $\mathrm{CH_4}$, $\mathrm{C_2H_4}$, $\mathrm{C_2H_6}$, DMS) recovers all true amplitudes to maximum error $9.66\times 10^{-13}$\,ppm ($\mathrm{RSS}=1.80\times 10^{-27}$), and our vectorized active-set NNLS matches \texttt{scipy.optimize.nnls} to $2.13\times 10^{-14}$.
-\item \textit{Collinearity diagnostics:} Normalized whitened design matrices are well-conditioned, with condition numbers 5.82 (MIRI) and 16.51 (Joint) and DMS variance inflation factors $\mathrm{VIF}_{\mathrm{DMS}} = 5.76$ (MIRI) and 5.60 (Joint).
-\item \textit{High-$N$ $3\sigma$ tail check:} An independent $N_{\mathrm{cal}}=20{,}000$ null simulation at $N_{\mathrm{tr}}=13$ (MIRI, $\gamma=0$) yields 13 exceedances above $T=9.0$ ($\mathrm{FAR}=6.50\times 10^{-4}$, 95\% Clopper--Pearson CI $[3.46\times 10^{-4},\,1.11\times 10^{-3}]$; 99.865th quantile $= 8.091$), confirming that $T>9.0$ is slightly conservative relative to exact one-sided $3\sigma$ ($\alpha=1.35\times 10^{-3}$).
-\end{enumerate}
+A Cholesky whitening check gives agreement with unit covariance within $4.44\times10^{-16}$. The largest error in recovering a noiseless six-component spectrum is $1.22\times10^{-12}$\,ppm, and the active-subset solver agrees with SciPy non-negative least squares within $2.13\times10^{-14}$. The normalized design condition numbers are 5.82 (MIRI) and 16.51 (Joint). At 13 smooth, center-sampled white MIRI visits with a moderate background, 13 of 20,000 independent zero-DMS spectra exceed $T=9$ (0.065\%, exact 95\% CI 0.035\%--0.111\%). This is a pointwise diagnostic of the nominal $3\sigma$ cutoff. The boundary and multiplicity diagnostics consider other generating conditions.
 
 \section{Results}
 \label{sec:results}
 
-\subsection{Analytic Degeneracy and the False-Alarm Inflation Paradox}
-Table~\ref{tab:analytic} summarizes the single-transit analytic Fisher diagnostics under the full Table~S2 neutral monomer templates. In MIRI-only spectra ($\gamma=0$), DMS exhibits strong spectral overlap with ethylene ($\cos(\mathrm{DMS},\mathrm{C_2H_4}) = 0.641$) and dimethyl disulfide ($\cos(\mathrm{DMS},\mathrm{DMDS}) = 0.848$). Projecting out the composite abiotic subspace retains only 35.9\% of the flat-line DMS Fisher information, inflating $\sigma_A$ from 59.9 to 100.1\,ppm; projecting out DMDS as well retains only 25.2\% ($\sigma_A = 119.4$\,ppm). Under a white-noise ($\gamma=0$) $\mathrm{CH_4}$-only null ($\mathrm{const}+\mathrm{CH_4}$), Equation~(\ref{eq:bias}) and noiseless NNLS both confirm that 100\,ppm of omitted $\mathrm{C_2H_4}$ projects directly into 59.0\,ppm (59.04\,ppm) of apparent DMS.
+\subsection{Hydrocarbon Projection and False DMS Attribution}
+The single-visit diagnostics in Table~\ref{tab:analytic} separate the effects of nuisance fitting and instrument coverage. With white MIRI errors, the fixed DMS and ethylene bands have a cosine of 0.641 after removing the constant, and the two sulfur templates have a cosine of 0.848. The composite baseline retains 35.9\% of the DMS Fisher information relative to the constant baseline and increases the local standard error from 59.9 to 100.1\,ppm. Allowing DMDS raises it to 119.4\,ppm. Equation~(\ref{eq:bias}) gives 59.0\,ppm of apparent DMS per 100\,ppm of omitted ethylene when fitting a constant and methane. The constrained fit recovers the same offset in a noiseless check.
 
 \begin{table}[!t]
 \centering
-\caption{Single-Transit ($N_{\mathrm{tr}}=1$) Analytic Fisher Diagnostics and Projected Uncertainties (Full Table~S2 Monomer Templates).}
+\caption{Single-visit Fisher diagnostics for the selected bands.}
 \label{tab:analytic}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
@@ -218,7 +225,7 @@ Config. & $\cos_{\mathrm{C_2H_4}}$ & $\cos_{\mathrm{DMDS}}$ & $f_{\mathrm{abio}}
  & & & & (ppm) & (ppm) & (ppm) \\
 \midrule
 MIRI, $\gamma=0$ & 0.641 & 0.848 & 0.359 & 59.9 & 100.1 & 119.4 \\
-MIRI, $\gamma=0.5$ & 0.655 & 0.854 & 0.367 & 79.9 & 132.0 & 158.5 \\
+MIRI, $\gamma=0.5$ & 0.655 & 0.854 & 0.367 & 79.9 & 132.0 & 158.6 \\
 Joint, $\gamma=0$ & 0.575 & 0.974 & 0.232 & 23.4 & 48.7 & 108.7 \\
 Joint, $\gamma=0.5$ & 0.431 & 0.971 & 0.275 & 32.9 & 62.7 & 147.9 \\
 \bottomrule
@@ -226,285 +233,289 @@ Joint, $\gamma=0.5$ & 0.431 & 0.971 & 0.275 & 32.9 & 62.7 & 147.9 \\
 \raggedright\scriptsize Note: $f_{\mathrm{abio}} = \mathcal{I}_{\mathrm{abio}}/\mathcal{I}_{\mathrm{flat}}$ is the fraction of flat-line DMS Fisher information retained after projecting out all abiotic confounders; cosines are evaluated orthogonal to the continuum baseline (+ offset in Joint mode).
 \end{table}
 
-Figure~\ref{fig:far} and Table~\ref{tab:far} expose the resulting \textit{stacking paradox} under zero-DMS abiotic atmospheres (where naive-null triggers represent \textit{false DMS attribution} rather than mere rejection of a flat line). At $N_{\mathrm{tr}}=1$ ($\gamma=0$), moderate-to-strong abiotic hydrocarbons ($A_{\mathrm{abio}}=60$--120\,ppm) trigger 33.6\%--60.7\% false DMS attribution at nominal 5\% under a flat-line null and 18.3\%--46.1\% under a $\mathrm{CH_4}$-only null. Rather than suppressing false positives, stacking additional MIRI transits \textit{amplifies} them: at $N_{\mathrm{tr}}=6$, the naive $\mathrm{CH_4}$-only null triggers 56.2\%--98.8\% false DMS attribution (11.6\%--79.9\% false $3\sigma$ claims) because shrinking photon noise exposes the unmodeled $\mathrm{C_2H_4}$/$\mathrm{C_2H_6}$ projection at higher signal-to-noise. Under correlated red noise ($\gamma=0.5$), an uncalibrated white-likelihood abiotic fit spans 3.80\%--11.43\% FAR across all 24 red-noise cells (7.7\%--10.9\% in the Table~\ref{tab:far} rows). By contrast, our consistent composite-abiotic procedure ($q_{\mathrm{eff}}=\max(q_{\mathrm{cal}}, 2.7055)$) satisfies $\mathrm{FAR}_{\mathrm{cal}} \le \mathrm{FAR}_{\mathrm{uncal}}$ across every white-noise cell and holds independent null false-alarm rates strictly within 1.03\%--4.27\% across all 48 cells.
+Figure~\ref{fig:far} and Table~\ref{tab:far} show how the omitted signal comes to dominate the shrinking measurement errors. For the moderate and strong backgrounds and white MIRI errors, the methane-only comparison falsely attributes DMS in 18.3\% and 46.1\% of one-visit simulations at the nominal 5\% cutoff. At six visits the rates rise to 56.2\% and 98.8\%. Rejection can be correct as a statement about the restricted spectral null while falsely attributing the missing absorption to DMS. Across the 24 correlated-noise cells, fitting the composite model with a white likelihood gives rates from 3.80\% to 11.43\%. With each design cell's generating covariance and calibrated cutoff, observed held-out rates range from 1.03\% to 4.27\% across all 48 cells.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.82\textwidth]{fig2_far_inflation.pdf}
-\caption{Held-out false DMS attribution rates ($N_{\mathrm{null}}=3000$, zero DMS) vs.\ MIRI transits for moderate (left) and strong (right) abiotic hydrocarbon backgrounds. Naive flat-line and $\mathrm{CH_4}$-only nulls climb toward 100\% false attribution as transits accumulate, and uncalibrated white-likelihood abiotic fits exceed 5\% under $\gamma=0.5$ red noise, whereas calibrated composite-abiotic fits remain strictly below 5\%.}
+\includegraphics[width=0.85\textwidth]{fig2_far_inflation.pdf}
+\caption{Held-out rejection rates under DMS-free simulated spectra, with 3000 draws per cell. Moderate and strong backgrounds have ethylene amplitudes of 60 and 120\,ppm respectively, and ethane fixed at 70\% of each value. Flat and methane-only curves use white-noise realizations ($\gamma=0$); their rejections are false DMS attributions. The two composite curves use correlated realizations ($\gamma=0.5$), fitted with a white likelihood or with the generating covariance and calibration. The reference line marks 5\%. Plotting code developed with Gemini and revised with Codex.}
 \label{fig:far}
 \end{figure*}
 
 \begin{table}[!t]
 \centering
-\caption{Held-Out False DMS Attribution Rates (\%) Under Purely Abiotic Spectra ($N_{\mathrm{null}}=3000$, Zero DMS) and Calibrated $A_{90}$ (ppm).}
+\caption{Held-out DMS attribution and the first tested amplitude with 90\% calibrated power in selected cells.}
 \label{tab:far}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lcccccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Cell (Cov, $\gamma$, $N_{\mathrm{tr}}$, $A_{\mathrm{abio}}$) & Flat & $\mathrm{CH_4}$ & $\mathrm{CH_4}$ & Abio & Abio & $A_{90}$ \\
- & (5\%) & (5\%) & ($3\sigma$) & uncal & cal & (ppm) \\
+Cell & Flat & Methane & Composite & Calibrated & $A_{90}$ \\
+ & \multicolumn{4}{c}{Rejection rate (\%)} & (ppm) \\
 \midrule
-MIRI, 0.0, 1, 60 & 33.6 & 18.3 & 1.0 & 2.4 & 2.40 & 300 \\
-MIRI, 0.0, 1, 120 & 60.7 & 46.1 & 7.2 & 3.7 & 3.67 & 300 \\
-MIRI, 0.0, 6, 60 & 92.5 & 56.2 & 11.6 & 4.3 & 4.13 & 125 \\
-MIRI, 0.0, 6, 120 & 100.0 & 98.8 & 79.9 & 5.2 & 4.27 & 125 \\
-MIRI, 0.5, 1, 120 & 57.3 & 45.3 & 13.5 & 7.7 & 3.03 & 400 \\
-MIRI, 0.5, 6, 120 & 98.9 & 94.4 & 72.7 & 10.9 & 3.57 & 200 \\
-Joint, 0.0, 1, 120 & 100.0 & 68.4 & 20.1 & 4.3 & 3.23 & 200 \\
-Joint, 0.0, 6, 120 & 100.0 & 99.1 & 83.6 & 4.7 & 3.07 & 100 \\
-Joint, 0.5, 6, 120 & 100.0 & 95.5 & 75.7 & 10.7 & 4.07 & 125 \\
+MIRI, 0.0, 1, 60 & 33.6 & 18.3 & 2.4 & 2.40 & 300 \\
+MIRI, 0.0, 1, 120 & 60.7 & 46.1 & 3.7 & 3.67 & 300 \\
+MIRI, 0.0, 6, 60 & 92.5 & 56.2 & 4.3 & 4.13 & 125 \\
+MIRI, 0.0, 6, 120 & 100.0 & 98.8 & 5.2 & 4.27 & 125 \\
+MIRI, 0.5, 1, 120 & 57.3 & 45.3 & 7.7 & 3.03 & 400 \\
+MIRI, 0.5, 6, 120 & 98.9 & 94.4 & 10.9 & 3.57 & 200 \\
+Joint, 0.0, 1, 120 & 100.0 & 68.4 & 4.3 & 3.23 & 200 \\
+Joint, 0.5, 6, 120 & 100.0 & 95.5 & 10.7 & 4.07 & 125 \\
 \bottomrule
 \end{tabular}\par\smallskip
-\raggedright\scriptsize Note: Abio uncal uses white-noise likelihood with $q_{\mathrm{nom}}=2.7055$ (spanning 3.80\%--11.43\% across all 24 $\gamma=0.5$ cells); Abio cal uses exact $W(\gamma)$ whitening with $q_{\mathrm{eff}}=\max(q_{\mathrm{cal}}, 2.7055)$ (1.03\%--4.27\% across all 48 cells). Uncal values are displayed to one decimal and cal values to two; coincident thresholds give identical counts. $A_{90}$ is the first point on the discrete 12-level injection grid $\{20,40,60,80,100,125,150,200,250,300,400,500\}$\,ppm reaching 90\% power.
+\raggedright\scriptsize Cells list coverage, $\gamma$, MIRI visits and ethylene amplitude in ppm. All tests use the nominal 5\% cutoff except the calibrated column, which uses $q_{\mathrm{eff}}$ and the generating covariance. Each rejection rate uses 3000 zero-DMS simulations.
 \end{table}
 
-\subsection{48-Cell Calibrated Sensitivity Map}
-Figure~\ref{fig:heatmap} maps the calibrated 90\% detection threshold $A_{90}$ across all 48 cells. At $N_{\mathrm{tr}}=1$ in MIRI-only mode, a DMS feature must reach 300\,ppm ($\gamma=0$) or 400\,ppm ($\gamma=0.5$)---roughly 12--16 atmospheric scale heights on K2-18\,b---to reach calibrated 90\% power above abiotic confounders. Adding the assumed Joint NIR+MIR coverage lowers $A_{90}$ substantially: at $N_{\mathrm{tr}}=1$, Joint $A_{90}$ drops to 150/150/200\,ppm ($\gamma=0$, in increasing $A_{\mathrm{abio}}=0/60/120$\,ppm) and 200/200/200\,ppm ($\gamma=0.5$); at $N_{\mathrm{tr}}=6$, Joint coverage reaches 100\,ppm ($\gamma=0$) and 125\,ppm ($\gamma=0.5$) vs.\ 125 and 200\,ppm for MIRI-only. Near-infrared observations break the abiotic degeneracy by independently constraining $\mathrm{CH_4}$ (1.15--3.32\,$\mu$m), $\mathrm{CO_2}$ (4.30\,$\mu$m), the haze slope, and the 3.22--3.41\,$\mu$m C--H stretch offset between $\mathrm{C_2H_4}$ and DMS.
+\subsection{Sensitivity in the 48 Simulation Cells}
+Figure~\ref{fig:heatmap} shows $A_{90}$ for each design point. For a single MIRI visit and moderate or strong hydrocarbon absorption, the first successful injection is 300\,ppm in white noise and 400\,ppm in the correlated scenario. For one visit in Joint, values from zero to strong hydrocarbon absorption are 150, 150 and 200\,ppm for white noise and 200\,ppm at all three backgrounds for $\gamma=0.5$. The synthetic near-infrared block constrains the methane bands, the carbon dioxide band near 4.30\,$\mu$m and the continuum; the differing C--H band centers provide additional leverage between ethylene and DMS.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{fig3_sensitivity_heatmap.pdf}
-\caption{Calibrated 90\% DMS detection threshold $A_{90}$ (ppm) across all 48 parameter cells ($N_{\mathrm{pow}}=2000$ per cell, consistent $\max(q_{\mathrm{cal}}, 2.7055)$ threshold). Adding archival NIRISS+NIRSpec coverage (right column) substantially lowers the minimum detectable DMS amplitude relative to MIRI-only (left column).}
+\caption{The first tested DMS amplitude $A_{90}$ (ppm) with at least 90\% estimated power at $q_{\mathrm{eff}}$ (2000 injections per tested amplitude and cell). Rows use white or correlated noise. The Joint panels use fixed synthetic NIR precisions while MIRI errors shrink with additional visits. Plotting code developed with Gemini and revised with Codex.}
 \label{fig:heatmap}
 \end{figure}
 
-\subsection{K2-18\texorpdfstring{\,}{ }b Case Study: Testing Published Follow-Up Forecasts}
-To test the follow-up estimates of \citet{Madhusudhan2025} (1--3 additional MIRI transits, 8--24\,h, i.e., 2--4 total transits) and contrast with \citet{Luque2025} ($26 \pm 13$ transits: the mean and standard deviation of the first transit count achieving $3\sigma$ flat-line rejection under a different injected signal), Figure~\ref{fig:k218} and Table~\ref{tab:k218} track fixed-count detection power from 1 to 30 total MIRI transits (using fixed nominal cutoffs $T>2.7055$ and $T>9.0$) for a 120\,ppm DMS signal ($\sim 4.7$ scale heights) over a moderate abiotic background ($A_{\mathrm{C_2H_4}}=60$\,ppm, $A_{\mathrm{C_2H_6}}=42$\,ppm).
+\subsection{Fixed-Count Forecasts for K2-18\,b}
+Figure~\ref{fig:k218} and Table~\ref{tab:k218} use an injection with $A_{\mathrm{DMS}}=120$\,ppm over 60\,ppm of ethylene, 42\,ppm of ethane and the methane and continuum of the bank. Power at each visit count is the fraction of independent realizations that exceed the specified reference cutoff. At 3--4 total white MIRI visits, the flat-line comparison has 99.5\%--100\% power at the nominal $3\sigma$ cutoff. Detection above the composite baseline has only 14.4\%--24.9\% under diagonal errors and 5.5\%--9.4\% with $\gamma=0.5$. A small number of visits can resolve a spectral structure already represented by the simpler alternatives while still providing little power to attribute it to DMS.
 
-Under a \textit{naive flat-line $3\sigma$ test} (MIRI-only, $\gamma=0$, center-sampled), 2--4 total transits (11.7--23.4\,h) already achieve 94.5\%--100\% detection power (99.5\%--100\% at 3--4 transits)---explaining why optimistic flat-line projections suggest rapid confirmation. Once abiotic confounders are included in the null model, however, 3--4 total MIRI-only transits yield only 14.4\%--24.9\% $3\sigma$ power at $\gamma=0$ and 5.5\%--9.4\% at $\gamma=0.5$. Achieving $\ge 90\%$ fixed-count power at nominal $3\sigma$ requires \textbf{13 total MIRI transits (76.1\,h)} under our smooth Eq.~(\ref{eq:mirisig}) white-noise envelope with center sampling (91.0\% [89.7\%, 92.2\%] at 13 vs.\ 87.7\% [86.1\%, 89.1\%] at 12; 95\% binomial CIs), or \textbf{14 transits (81.9\,h)} with full 0.20\,$\mu$m bin integration (89.65\% at 13, 92.15\% at 14), and \textbf{22 transits (128.7\,h)} under $\gamma=0.5$ red noise (center-sampled; 90.1\% vs.\ 88.2\% at 21). Replacing Eq.~(\ref{eq:mirisig}) with the actual published single-transit error curves scaled by $1/\sqrt{N_{\mathrm{tr}}}$ (white noise, $N=4000$ matched draws) increases the $3\sigma$ crossing to \textbf{16 MIRI transits (93.6\,h)} on \texttt{JExoRES} under both center sampling ($\sigma_{\mathrm{abio},1}=108.7$\,ppm; 91.8\% [90.9\%, 92.6\%] at 16 vs.\ 89.7\% at 15) and exact OSF half-width integration ($\sigma_{\mathrm{abio},1}=110.9$\,ppm; 90.7\% at 16 vs.\ 88.3\% at 15), and to \textbf{23 transits (134.6\,h)} center-sampled ($\sigma_{\mathrm{abio},1}=133.2$\,ppm; 90.6\% at 23 vs.\ 89.0\% at 22) or \textbf{24 transits (140.4\,h)} bin-integrated ($\sigma_{\mathrm{abio},1}=135.9$\,ppm; 90.7\% at 24 vs.\ 89.3\% at 23) on \texttt{JexoPipe}. This confirms that Eq.~(\ref{eq:mirisig})'s smaller red-end errors make its forecasts optimistic. Because \citet{Luque2025}'s $26 \pm 13$ measures a different quantity (mean $\pm$ SD of first flat-line rejection for a different signal), the two metrics are not interchangeable validations, though both show 1--3 additional MIRI transits are far too few. Anchoring the forecast with the assumed Joint NIR+MIR block reduces the nominal $3\sigma$ composite-abiotic requirement (center-sampled) to \textbf{6 MIRI transits (35.1\,h)} for white noise (93.1\% vs.\ 88.9\% at 5) and \textbf{12 transits (70.2\,h)} for red noise (92.2\% vs.\ 89.8\% at 11).
+With smooth white errors, the estimated 90\% composite-null crossing is 13 visits with center samples or 14 with full-bin averages. Holding the noise law fixed, bin averaging reduces peak contrast and increases the single-visit local DMS error from 100.07 to 101.68\,ppm. The native error curves, scaled as $1/\sqrt{N_{\mathrm{tr}}}$, move the white-noise crossing to 16 visits for JExoRES with either sampling convention, and to 23 (center samples) or 24 (bin averages) for JexoPipe. The 14-, 16- and 24-visit integrated estimates correspond to 81.9, 93.6 and 140.4\,h of science exposure, respectively. The stated crossings are the first counts at which the point estimates meet 90\%; the intervals in Figure~\ref{fig:k218} quantify Monte Carlo uncertainty. For the three white-noise bin-averaged forecasts (smooth, JExoRES, JexoPipe), the crossing powers are 92.15\% [90.88\%, 93.29\%], 90.648\% [90.466\%, 90.828\%], and 90.607\% [90.425\%, 90.787\%]. One visit earlier, the estimates are 89.65\% [88.23\%, 90.95\%], 88.159\% [87.957\%, 88.359\%], and 88.989\% [88.793\%, 89.182\%]. The smooth grid uses 2000 draws and the native grids use 100,000 matched draws per visit count.
+
+The Joint forecast first reaches nominal $3\sigma$ power of 90\% at 6 visits in white noise and 12 with $\gamma=0.5$, compared with 13 and 22 under the smooth center-sampled MIRI model (the red MIRI count is 23 with bin averaging). For center samples at the quoted counts, the 95\% power intervals are 91.85\%--94.13\% and 90.88\%--93.29\% for white and correlated Joint forecasts, and 89.66\%--92.22\% and 88.71\%--91.37\% for the corresponding MIRI forecasts. These changes isolate the effect of the assumed NIR coverage and precision. The $1$--$3$ additional visits in \citet{Madhusudhan2025} refer to a projected rise to $4$--$5\sigma$ in their analysis. The $26\pm13$ in \citet{Luque2025} is the mean and standard deviation of the first flat-line rejection count under their injected PLATON spectrum. Our endpoint is fixed-count power above specified hydrocarbon confounders for the 120\,ppm DMS feature. Therefore, each reported visit count pertains to its own signal and decision rule.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.82\textwidth]{fig4_k218_forecast.pdf}
-\caption{K2-18\,b follow-up transit forecast ($A_{\mathrm{DMS}}=120$\,ppm, $A_{\mathrm{C_2H_4}}=60$\,ppm; center-sampled templates, fixed nominal cutoffs $T>2.7055$ and $T>9.0$) for MIRI-only (a) and assumed Joint NIR+MIR forecast with fixed NIR depth (b). The shaded band marks 2--4 total transits (1--3 additional transits, 8--24\,h, beyond GO~2722; \citealp{Madhusudhan2025}). Panel (a) also shows white-noise forecasts scaled directly from the published \texttt{JExoRES} (16 transits) and \texttt{JexoPipe} (23 center-sampled / 24 bin-integrated) error curves alongside the illustrative 15\,ppm noise-floor scenario (15 transits).}
+\includegraphics[width=0.94\textwidth]{fig4_k218_forecast.pdf}
+\caption{Forecast power for a 120\,ppm DMS feature over 60\,ppm of ethylene and 42\,ppm of ethane. \textbf{(a, b)} White-noise MIRI-only power above the composite hydrocarbon baseline at $T>9$, comparing the smooth model and native JExoRES and JexoPipe error curves. Panel (a) samples at bin centers and panel (b) averages over full bins. Shading gives pointwise 95\% exact binomial intervals, and rings mark the first estimates reaching 90\%. \textbf{(c, d)} Center-sampled forecasts with smooth MIRI errors alone and with the synthetic NIR block. The reference cutoffs are $T>2.7055$ and $T>9$. In (c), the 15\,ppm markers illustrate a constant error floor added in quadrature. The horizontal reference is 90\% power and the vertical band marks the two to four total visits discussed by \citet{Madhusudhan2025}. Plotting code developed with Gemini and revised with Codex.}
 \label{fig:k218}
 \end{figure*}
 
 \begin{table}[!t]
 \centering
-\caption{Conditional forecast: total MIRI transits (hours at 5.85\,h/transit) for $\ge 90\%$ power at fixed nominal cutoffs ($A_{\mathrm{DMS}}=120$\,ppm, $A_{\mathrm{C_2H_4}}=60$\,ppm, $A_{\mathrm{C_2H_6}}=42$\,ppm).}
+\caption{First total MIRI visit count with at least 90\% estimated power for the 120\,ppm DMS injection.}
 \label{tab:k218}
 \scriptsize
-\setlength{\tabcolsep}{1.6pt}
-\begin{tabular}{@{}lcccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Scenario (sampling) & Flat & Abio & Abio & DMS w/ DMDS \\
- & ($3\sigma$) & (5\%) & ($3\sigma$) & allowed (5\%) \\
+Scenario & \shortstack{Flat\\$3\sigma$} & \shortstack{Abio.\\5\%} & \shortstack{Abio.\\$3\sigma$} & \shortstack{DMDS\\allowed, 5\%} \\
 \midrule
-Eq.(2), $\gamma=0$ (ctr / int) & 2 (12\,h) & 6 (35\,h) & 13 / 14 & 9 (53\,h) \\
-Eq.(2), $\gamma=0$ (+15\,ppm$^*$) & --- & --- & 15 (88\,h) & --- \\
-\texttt{JExoRES}, $\gamma=0$ (ctr / int) & --- & --- & 16 / 16 & --- \\
-\texttt{JexoPipe}, $\gamma=0$ (ctr / int) & --- & --- & 23 / 24 & --- \\
-Eq.(2), $\gamma=0.5$ (ctr) & 3 (18\,h) & 11 (64\,h) & 22 (129\,h) & 15 (88\,h) \\
-Joint (fcst), $\gamma=0$ (ctr) & 1 (6\,h) & 2 (12\,h) & 6 (35\,h) & 8 (47\,h) \\
-Joint (fcst), $\gamma=0.5$ (ctr) & 1 (6\,h) & 4 (23\,h) & 12 (70\,h) & 14 (82\,h) \\
+Smooth MIRI, $\gamma=0$ & 2 & 6 & 13 / 14 & 9 \\
+Smooth MIRI, $\gamma=0.5$ & 3 & 11 & 22 / 23 & 15 \\
+MIRI white, 15\,ppm floor & --- & --- & 15 & --- \\
+JExoRES, diagonal & --- & --- & 16 / 16 & --- \\
+JexoPipe, diagonal & --- & --- & 23 / 24 & --- \\
+Joint, $\gamma=0$ & 1 & 2 & 6 & 8 \\
+Joint, $\gamma=0.5$ & 1 & 4 & 12 & 14 \\
 \bottomrule
 \end{tabular}\par\smallskip
-\raggedright\scriptsize Note: ``ctr'' = center-sampled; ``int'' = 16-point Gauss--Legendre bin-integrated (0.20\,$\mu$m full width for Eq.~2; exact OSF half-widths for \texttt{JExoRES}/\texttt{JexoPipe}; 76/82\,h for 13/14, 94\,h for 16, 135/140\,h for 23/24). $^*$Illustrative 15\,ppm quadrature floor (Section~\ref{sec:stress}).
+\raggedright\scriptsize Single values use bin centers. Paired values give center samples and bin averages in that order. The 5\% and $3\sigma$ levels refer to fixed nominal cutoffs. Joint uses fixed synthetic NIR precision. Each MIRI visit corresponds to 5.85\,h of science exposure. A dash indicates an unevaluated curve.
 \end{table}
 
-\subsection{Detecting DMS with DMDS Allowed and Mixture Asymmetry}
-A striking asymmetry emerges when comparing Joint NIR+MIR forecasts against MIRI-only for organosulfur discrimination. Because DMS (3.407\,$\mu$m) and DMDS (3.425\,$\mu$m) share nearly identical near-infrared C--H stretch bands \citep{Kuipers2026}, adding high-SNR NIRISS+NIRSpec data \textit{increases} their cosine similarity from 0.848 to 0.974 (Table~\ref{tab:analytic}), leaving the $1\sigma$ uncertainty for DMS with DMDS allowed almost unchanged (119.4 vs.\ 108.7\,ppm at $\gamma=0$; 158.5 vs.\ 147.9\,ppm at $\gamma=0.5$). Figure~\ref{fig:dmds}(a) confirms that MIRI-only and Joint NIR+MIR curves track nearly on top of each other: detecting a 120\,ppm DMS contribution with DMDS allowed ($\mathcal{M}_0=\mathrm{abio}+\mathrm{DMDS}$ vs.\ $\mathcal{M}_1=\mathrm{abio}+\mathrm{DMDS}+\mathrm{DMS}$) at nominal 5\% and 90\% power requires \textbf{8--9 MIRI transits (47--53\,h)} under white noise and \textbf{14--15 transits (82--88\,h)} under $\gamma=0.5$ red noise, regardless of near-infrared coverage.
+\subsection{A DMS Contribution with DMDS Allowed}
+The synthetic near-infrared coverage improves precision against the hydrocarbon basis but provides little new leverage between the sulfur templates, which have nearly coincident C--H stretches at 3.407 and 3.425\,$\mu$m \citep{Kuipers2026}. With white noise, adding the NIR block increases the full-grid DMS--DMDS cosine from 0.848 to 0.974. The local DMS uncertainty with DMDS allowed changes from 119.4 to 108.7\,ppm, compared with 100.1 to 48.7\,ppm above the hydrocarbon-only baseline. At the nominal 5\% cutoff and 90\% estimated power, the nested test takes 9 MIRI-only or 8 Joint visits under white noise, and 15 MIRI-only or 14 Joint visits under the $\gamma=0.5$ scenario (Figure~\ref{fig:dmds}a).
 
-Figure~\ref{fig:dmds}(b) evaluates photochemical DMS+DMDS mixtures ($f_{\mathrm{DMDS}} = A_{\mathrm{DMDS}}/120\,\mathrm{ppm} \in [0,1]$) at $N_{\mathrm{tr}}=6$ MIRI transits ($\gamma=0$), revealing a sharp bidirectional asymmetry. Pure DMS ($f_{\mathrm{DMDS}}=0$) detects a DMS contribution with DMDS allowed at 78.9\% power (89.4\% above abiotic), whereas pure DMDS ($f_{\mathrm{DMDS}}=1$) detects a DMDS contribution with DMS allowed at only 18.7\% power. Physically, DMS's diagnostic 9.77\,$\mu$m monomer peak sits in a cleaner, lower-noise region of MIRI/LRS, whereas DMDS's 10.47\,$\mu$m monomer band is heavily masked by $\mathrm{C_2H_4}$ (10.53\,$\mu$m) where MIRI uncertainties exceed 175\,ppm. Furthermore, if DMDS is omitted from the null model, pure DMDS triggers a false DMS detection in 16.9\% of 6-transit realizations.
+The six-visit, white MIRI experiment in Figure~\ref{fig:dmds}(b) varies the share of a fixed 120\,ppm total template amplitude assigned to each sulfur gas. In the pure-DMS case the nested test detects a DMS contribution in 78.9\% of draws. In the pure-DMDS case the reciprocal test detects a DMDS contribution in 18.7\%. Omitting DMDS in that case gives 16.9\% false DMS attribution. These asymmetries reflect the distinct 9.77\,$\mu$m DMS feature and the stronger blending of the 10.47\,$\mu$m DMDS band with ethylene.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.84\textwidth]{fig5_dmds_mixture.pdf}
-\caption{\textbf{(a)}~Power to detect a DMS contribution with DMDS allowed under the nested composite test ($A_{\mathrm{DMS}}=120$\,ppm, nominal 5\% cutoff) vs.\ MIRI transits; Joint NIR+MIR adds almost no discriminating power over MIRI-only. \textbf{(b)}~Organosulfur mixture curve at $N_{\mathrm{tr}}=6$ (MIRI, $\gamma=0$): pure DMS detects a DMS contribution with DMDS allowed at 78.9\% power, whereas pure DMDS detects a DMDS contribution with DMS allowed at only 18.7\% and triggers 16.9\% false DMS detections when omitted.}
+\includegraphics[width=0.86\textwidth]{fig5_dmds_mixture.pdf}
+\caption{\textbf{(a)} Power to detect a 120\,ppm DMS contribution with DMDS allowed at the nominal 5\% cutoff, for MIRI alone and with the fixed synthetic NIR block. \textbf{(b)} White-noise MIRI forecasts for six visits with total DMS plus DMDS amplitude of 120\,ppm. The horizontal coordinate is the template amplitude fraction $A_{\mathrm{DMDS}}/(A_{\mathrm{DMS}}+A_{\mathrm{DMDS}})$. The nested tests allow the other sulfur species in both models. The simpler DMS comparison omits DMDS and can therefore falsely attribute its signal to DMS. Plotting code developed with Gemini and revised with Codex.}
 \label{fig:dmds}
 \end{figure*}
 
-\subsection{Referee-Driven Stress Tests}
+\subsection{Sensitivity and Calibration Stress Tests}
 \label{sec:stress}
-Following simulated \textit{ApJ} referee reviews and independent technical audits, we executed six quantitative stress tests (Figure~\ref{fig:referee} and Table~\ref{tab:stress}) to probe every major idealization of the baseline model:
+Figure~\ref{fig:referee} and Table~\ref{tab:stress} summarize tests of boundaries, model error and wavelength sampling. The first check extends a moderate-background MIRI calibration across a paired ethylene--ethane sweep. Applying its raw $q_{\mathrm{cal}}$ to other backgrounds raises the simulated false-alarm rate above 5\%; all observed rates with the nominal cutoff in this sweep are below 5\%. On a different Joint boundary with $\gamma=0.5$, one visit, $A_{\mathrm{C_2H_4}}=0$ and $A_{\mathrm{C_2H_6}}=120$\,ppm, the nominal cutoff gives a rate above 5\%. Two separate fresh 30,000-draw validations at $q=3$ support using that threshold at this particular setting. With $A_{\mathrm{CH_4}}=A_{\mathrm{C_2H_6}}=300$\,ppm and $A_{\mathrm{CO_2}}=A_{\mathrm{C_2H_4}}=0$ on the same grid, the fixed cutoffs fail to provide the same assurance. For the first Joint face, the nominal rate is 5.37\% (95\% CI 5.11\%--5.63\%). At $q=3$ the independent validations give 2,788 exceedances in 60,000 total draws (4.65\%, one-sided exact 95\% upper limit 4.79\%). In the 300\,ppm case, 200,000 draws give 5.02\% at $q=3$ (95\% CI 4.93\%--5.12\%) and 0.180\% at $T>9$ (0.162\%--0.200\%), above the nominal 0.135\% tail.
 
-\begin{enumerate}
-\item \textit{Composite-null boundary sweep, off-grid faces, and either-sulfur multiplicity (Figure~\ref{fig:referee}a):} Evaluating the Wilks threshold calibrated at $A_{\mathrm{abio}}=60$\,ppm ($q_{\mathrm{cal}}=2.28$) across $A_{\mathrm{C_2H_4}}\in[0,300]$\,ppm shows FAR climbing from 1.53\% at the origin to 5.60\% at 300\,ppm as non-negativity constraints become inactive, whereas $q_{\mathrm{nom}}=2.7055$ caps the paired-background sweep at 1.17\%--4.27\%. Testing the off-grid Joint $\gamma=0.5$ boundary face ($N_{\mathrm{tr}}=1$, $A_{\mathrm{C_2H_4}}=0$, $A_{\mathrm{C_2H_6}}=120$\,ppm; $N=30{,}000$) yields $\mathrm{FAR}=5.37\%$ (95\% CI $[5.11\%, 5.63\%]$; $q_{95}=2.825$) at $q_{\mathrm{nom}}$; adopting $q=3.0$ gives 4.66\% ($[4.42\%,4.90\%]$) and 4.64\% ($[4.40\%,4.88\%]$) on two fresh 30,000-draw streams. On an extreme off-grid face ($A_{\mathrm{CH_4}}=A_{\mathrm{C_2H_6}}=300$, $A_{\mathrm{CO_2}}=A_{\mathrm{C_2H_4}}=0$\,ppm; $N=30{,}000$), $q=3.0$ gives 5.18\% ($[4.94\%,5.44\%]$) and $T>9$ gives 0.200\% ($[0.153\%,0.257\%]$, exceeding the nominal 0.135\% tail), illustrating the limits of these chosen cutoffs on extreme boundary faces and motivating face-specific calibration. Similarly, testing \textit{either} sulfur gas via $\max(T_{\mathrm{DMS}}, T_{\mathrm{DMDS}}) > 2.7055$ ($N=10{,}000$) gives nominal FAR 6.68\% ($[6.20\%,7.19\%]$) at Joint $\gamma=0, N_{\mathrm{tr}}=6$ and 6.93\% ($[6.44\%,7.45\%]$) at Joint $\gamma=0.5, N_{\mathrm{tr}}=12$, confirming a modest multiplicity penalty when scanning both gases.
-\item \textit{Estimated $\hat{\gamma}$ Kendall bias and GP-kernel misspecification (Figure~\ref{fig:referee}b):} Estimating lag-1 $\hat{\gamma}$ from $N=30$ MIRI residuals incurs strong downward finite-sample bias ($\bar{\hat{\gamma}}=0.239\pm 0.167$ for $\gamma_{\mathrm{true}}=0.5$; $0.367\pm 0.182$ for $\gamma_{\mathrm{true}}=0.7$). Under a squared-exponential GP kernel ($\ell_\lambda=0.35\,\mu$m, $\rho_{\mathrm{GP}}=0.6$), white-noise fitting inflates FAR to 5.93\%, whereas two-stage estimated-$\hat{\gamma}$ GLS with $q_{\mathrm{nom}}=2.7055$ holds FAR to 2.40\% (and 1.60\%--2.60\% across AR(1) $\gamma\in\{0.3,0.5,0.7\}$).
-\item \textit{Bin-width invariance and nonlinear $\mathrm{CH_4}$ opacity masking:} Sweeping $\Delta\lambda_{\mathrm{MIRI}}\in\{0.10,0.20,0.30,0.40\}\,\mu$m across five sub-bin phase shifts leaves Fisher uncertainties nearly invariant ($\sigma_{\mathrm{abio}}=98.46$--101.86\,ppm, $\pm 1.7\%$; $\cos(\mathrm{DMS},\mathrm{DMDS})=0.826$--0.852), showing that template discretization alone introduces $<1.7\%$ variation, so large binning shifts point to non-template effects (pixel-level systematics, noise realizations, or unmodeled spectral structure; Section~\ref{sec:discussion}). Conversely, generating test spectra with a calibrated nonlinear Beer--Lambert curve-of-growth proxy $\Delta D(\lambda) = \Delta D_H \ln[(\tau_0 + \sum_m c_m t_m(\lambda))/\tau_0]$ (optically thick $\mathrm{CH_4}$ masking DMS at 3.4 and 7.6\,$\mu$m, scaled to 120\,ppm isolated DMS) preserves near-nominal null control ($\mathrm{FAR}=1.33\%$ MIRI, $4.47\%$ Joint) but slashes 3-transit Joint $3\sigma$ power from 70.8\% (additive linear) to 3.4\% (nonlinear masked), and MIRI power from 14.9\% to 0.8\%.
-\item \textit{Expanded confounders $\mathrm{C_3H_4}$ and $\mathrm{CH_3SH}$ (Figure~\ref{fig:referee}c):} Adding propyne ($\mathrm{C_3H_4}$) and methanethiol ($\mathrm{CH_3SH}$) inflates single-transit MIRI $\sigma_{\mathrm{DMS}}$ from 100.1 to 178.6\,ppm (a $3.19\times$ MIRI variance/transit penalty), with 100\,ppm of omitted $\mathrm{CH_3SH}$ projecting into 65.6\,ppm (MIRI) or 76.0\,ppm (Joint) of apparent DMS. Joint NIR+MIR breaks $\mathrm{C_3H_4}$ degeneracy ($\sigma_{\mathrm{DMS}}$ unchanged at 48.7\,ppm), whereas adding $\mathrm{CH_3SH}$ inflates single-transit Joint $\sigma_{\mathrm{DMS}}$ to 69.3\,ppm and---with archival NIR depth held fixed---pushes the Joint $3\sigma$ 90\%-power crossing from 6 to \textbf{12 MIRI transits} (90.9\% Fisher; confirmed at \textbf{91.3\%} via constrained semi-NNLS Monte Carlo).
-\item \textit{Illustrative systematic noise-floor scenario (15\,ppm):} Adding an illustrative 15\,ppm quadrature noise floor to Eq.~(\ref{eq:mirisig}) shifts K2-18\,b's MIRI-only $3\sigma$ composite-abiotic threshold from 13 to \textbf{15 total transits} ($87.8\%\,[86.3\%,89.2\%]$ at $N_{\mathrm{tr}}=14$; $90.1\%\,[88.7\%,91.4\%]$ at $N_{\mathrm{tr}}=15$; $92.0\%\,[90.7\%,93.1\%]$ at $N_{\mathrm{tr}}=16$, 95\% CIs; Figure~\ref{fig:k218}a). Because multi-visit MIRI/LRS noise floors are not directly measured by a single transit, we treat 15\,ppm strictly as an illustrative scenario.
-\end{enumerate}
+The either-sulfur comparison uses $\max(T_{\mathrm{DMS}},T_{\mathrm{DMDS}})$; at the two Joint $3\sigma$ power crossings, applying the individual nominal 5\% cutoff to this decision yields roughly 7\% false alarms (Table~\ref{tab:stress}). Separate 50,000-draw calibrations of the maximum, followed by independent null and injection draws, give $3\sigma$ cutoffs of 10.32 (white) and 10.11 (correlated) at these two settings. Held-out false-alarm rates are 0.067\% and 0.077\%, and DMS-injection powers are 89.85\% (95\% CI 89.42\%--90.26\%) and 89.66\% (89.22\%--90.07\%). These are pointwise examples with the moderate background held fixed. Under simulated correlated noise, estimating an AR(1) coefficient from a single MIRI residual spectrum biases the coefficient downward. A two-stage generalized least-squares check with an estimated coefficient lowers false alarms relative to the white likelihood under the tested squared-exponential noise law. These exercises distinguish within-spectrum covariance from a persistent error floor across visits.
+
+A bin-phase sweep over 0.10--0.40\,$\mu$m bin widths changes the local DMS standard error by only a few percent for the adopted templates. Sensitivity to bin phase in observed spectra may arise from covariance, pixel-level systematics, the noise realization or unresolved spectral structure. This smooth-template test cannot distinguish among those causes \citep{Davey2025,Stevenson2025}. A nonlinear opacity proxy with feature depths proportional to $\ln(1+\tau/\tau_0)$ gives much lower three-visit power when methane masks DMS. It illustrates an effect that can occur when broad bands saturate and is independent of the native-bin correction.
+
+Two added absorbers, propyne and methanethiol, reduce the DMS Fisher information. With fixed synthetic NIR precision and white errors, the expanded-basis crossing was evaluated with an interior Fisher forecast and with fresh constrained likelihood simulations. Both methods put the crossing at 12 MIRI visits compared with six in the baseline. When the added absorbers each have 60\,ppm amplitude, 4,000 constrained simulations give 88.80\% power (95\% CI 87.78\%--89.76\%) at 11 visits and 91.15\% (90.23\%--92.01\%) at 12. Setting both added absorbers to zero gives the same crossing. A separate 15\,ppm noise floor shifts the smooth, center-sampled white MIRI crossing upward. The floor is illustrative and the single-visit spectra cannot determine a floor across visits.
+
+The spectral-center sensitivity retains the Gaussian widths and weights while replacing the earlier basis first with the 1293\,$\mathrm{cm^{-1}}$ DMDS bend alone and then with all selected monomer centers. The original, bend-only and selected bases give single-visit white MIRI errors of 97.71, 97.71 and 100.07\,ppm above hydrocarbons, and 120.16, 113.73 and 119.39\,ppm with DMDS allowed. The full-fit window share for the latter test is 69.83\%, 64.56\% and 70.22\%, respectively. The center-sampled MIRI crossings stay at 13 (white) and 22 (correlated), whereas Joint changes from 5 and 11 to 6 and 12 after all centers are aligned. The comparison tests the effect of line placement. Changes in band strength are a separate uncertainty. Changing the DMS 1024\,$\mathrm{cm^{-1}}$ weight by $-25\%$ or $+25\%$ and renormalizing gives local uncertainties of 144.0 or 117.6\,ppm with DMDS allowed, versus 119.4\,ppm at the adopted weight.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.88\textwidth]{fig6_referee_diagnostics.pdf}
-\caption{Referee-driven stress tests: \textbf{(a)}~composite-null boundary FAR sweep across $A_{\mathrm{C_2H_4}}\in[0,300]$\,ppm plus the off-grid Joint $\gamma=0.5$ boundary-face test ($A_{\mathrm{C_2H_4}}=0$, $A_{\mathrm{C_2H_6}}=120$\,ppm, red star at 5.37\%; $q=3.0$ gives 4.64--4.66\% on fresh draws, while an extreme $A_{\mathrm{CH_4}}=A_{\mathrm{C_2H_6}}=300$\,ppm face gives 5.18\%); \textbf{(b)}~held-out FAR under AR(1) and squared-exponential GP noise misspecification; \textbf{(c)}~1-transit $\sigma_{\mathrm{DMS}}$ inflation when adding $\mathrm{C_3H_4}$ and $\mathrm{CH_3SH}$ to the abiotic basis.}
+\caption{Stress tests of the composite DMS procedure. \textbf{(a)} Off-design false alarms as ethylene varies with ethane at 70\% of its amplitude, and a Joint boundary example with zero ethylene, 120\,ppm ethane and $\gamma=0.5$. \textbf{(b)} Tests under autoregressive and squared-exponential correlations, fitting the same null with a white likelihood, a fixed AR(1) correlation of 0.5, or an estimated AR(1) covariance. \textbf{(c)} Local single-visit DMS amplitude uncertainties under the baseline and expanded nuisance bases for MIRI and synthetic Joint coverage. Plotting code developed with Gemini and revised with Codex.}
 \label{fig:referee}
 \end{figure*}
 
 \begin{table}[!t]
 \centering
-\caption{Summary of Referee-Driven Stress-Test Diagnostics (Full Table~S2 Monomer Templates).}
+\caption{Selected stress-test outcomes for the composite DMS procedure. Powers use the fixed nominal $3\sigma$ cutoff unless stated.}
 \label{tab:stress}
 \scriptsize
-\begin{tabular}{@{}lp{5.1cm}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.28\columnwidth}p{0.65\columnwidth}@{}}
 \toprule
-Diagnostic Test & Quantitative Outcome \\
+Change & Observed simulation outcome \\
 \midrule
-Boundary \& faces & Wilks@60 ($q=2.28$) reaches 5.60\% at 300\,ppm; $q=2.71$ caps paired sweep $\le 4.27\%$; off-grid $C_2H_6=120$ face is 5.37\% at $q_{\mathrm{nom}}$ and 4.64--4.66\% at $q=3.0$; extreme $300$-ppm face is 5.18\% at $q=3.0$ (0.20\% at $T>9$). \\
-Either-sulfur FAR & $\max(T_{\mathrm{DMS}},T_{\mathrm{DMDS}})>2.71$: 6.68\% (Joint $\gamma=0, N=6$) and 6.93\% (Joint $\gamma=0.5, N=12$). \\
-Red-noise misspec. & GP-SE ($\ell=0.35\,\mu$m): white fit 5.93\% vs.\ est.-$\hat{\gamma}$ GLS ($q=2.71$) 2.40\% ($\bar{\hat{\gamma}}=0.24\pm0.18$). \\
-Bin-width sweep & $\Delta\lambda\in[0.1,0.4]\,\mu$m: $\sigma_{\mathrm{abio}}=98.46$--101.86\,ppm (phase-stable within $\pm 1.7\%$). \\
-Nonlinear masking & Optically thick $\mathrm{CH_4}$ reduces 3-transit Joint $3\sigma$ power from 70.8\% to 3.4\% (MIRI 14.9\% to 0.8\%). \\
-Extra confounders & $+\mathrm{C_3H_4}+\mathrm{CH_3SH}$ inflates MIRI variance by $3.19\times$ and raises Joint $3\sigma$ crossing from 6 to 12 transits (90.9\% Fisher; 91.3\% semi-NNLS MC). \\
-15\,ppm scenario & Illustrative floor shifts MIRI $3\sigma$ threshold from 13 to 15 transits ($90.1\%\,[88.7\%,91.4\%]$). \\
+Paired backgrounds & A raw MIRI cutoff calibrated at 60\,ppm gives 5.60\% false alarms at 300\,ppm. The nominal cutoff gives a maximum of 4.27\% in this sweep. \\
+Either-sulfur search & At 6 white or 12 correlated Joint visits, the nominal 5\% cutoff gives 7.27\% and 7.19\% false alarms. Pointwise thresholds give 4.94\% and 4.81\% on fresh null draws. \\
+Covariance mismatch & For the tested Gaussian-process law, false alarms are 5.93\% under a white likelihood and 2.40\% with fitted AR(1) generalized least squares. \\
+Bin phase & Across five phases per width, local DMS uncertainties above hydrocarbons are 98.46--101.86\,ppm. \\
+Nonlinear masking & At three white-noise visits, MIRI power changes from 14.87\% to 0.80\% and Joint from 70.80\% to 3.40\%. \\
+Extra absorbers & Adding propyne and methanethiol gives 178.6\,ppm local white MIRI uncertainty and shifts the white Joint crossing from 6 to 12 visits. \\
+15\,ppm floor & Smooth white MIRI crossing rises from 13 to 15 visits with center sampling. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Empirical Validation Across Five GO~2722 Reductions}
+\subsection{Fits to Five Reductions of the GO~2722 Transit}
 \label{sec:empirical}
-To test our neutral monomer forward model directly against real JWST observations, we fit the identical semi-non-negative linear framework (excluding $\mathrm{CO_2}$, which has no band in 6--12\,$\mu$m) to the 29 native bins (5.78--11.79\,$\mu$m; exact OSF measured half-widths 0.100--0.135\,$\mu$m) of both published GO~2722 MIRI/LRS reductions released by \citet{Madhusudhan2025} (\texttt{JExoRES} and \texttt{JexoPipe}; OSF archive \href{https://osf.io/gmhw3/}{osf.io/gmhw3}), as well as the three independent 24-channel MIRI/LRS reductions from \citet{Luque2025} (\texttt{Eureka!}, \texttt{exoTEDRF}, \texttt{SPARTA}; \href{https://zenodo.org/records/15685551}{Zenodo 15685551}). Crucially, all five reductions process the \textit{same single GO~2722 transit}, so they test pipeline robustness rather than independent transit realizations---providing a frequentist complement to the five-reduction Bayesian comparison of \citet{Binet2026}. Figure~\ref{fig:empirical} and Table~\ref{tab:empirical} summarize the fits.
+We fit two 29-bin spectra (\texttt{JExoRES} and \texttt{JexoPipe}, original OSF products, wavelength centers 5.78--11.79\,$\mu$m) and three 24-channel spectra (\texttt{Eureka!}, \texttt{exoTEDRF} and \texttt{SPARTA}, the published Luque et al.\ R70 products, with centers at 6.125--11.875\,$\mu$m) \citep{Madhusudhan2025,GO2722OSF,Luque2025,LuqueData2025}. The release masks and wavelength grids are retained. We average each molecular template over the published native widths and repeat the calculation at bin centers. We use reported marginal uncertainties and compare diagonal errors with the stated $\gamma=0.5$ scenario. The spectra are five reductions of one MIRI exposure, so they test sensitivity to reduction choices with the underlying exposure held fixed \citep{GO2722MAST,Binet2026}. Figure~\ref{fig:empirical} shows the two original spectra and their fits, and Table~\ref{tab:empirical} lists the sulfur improvements for all five.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.88\textwidth]{fig7_empirical_k218b.pdf}
-\caption{Empirical validation against the published GO~2722 K2-18\,b MIRI/LRS transmission spectra \citep{Madhusudhan2025} using selected Table~S2 neutral monomer templates. \textbf{(a)}~Observed 29-bin \texttt{JExoRES} (black circles) and \texttt{JexoPipe} (open gray squares) spectra overplotted with our weighted semi-NNLS fits: flat line ($\chi^2_\nu=1.06$), composite abiotic model ($\mathrm{CH_4}+\mathrm{C_2H_4}+\mathrm{C_2H_6}$+slope; $\chi^2=15.6$), abiotic+DMS ($\Delta\chi^2=0.79$), and abiotic+DMDS ($\Delta\chi^2=0.06$), with standardized \texttt{JExoRES} residuals below. \textbf{(b)}~Published 1-transit uncertainties vs.\ our smooth Eq.~(\ref{eq:mirisig}) envelope: Eq.~(\ref{eq:mirisig}) tracks the 6--10\,$\mu$m core (median ratio $1.02\times$ for \texttt{JExoRES}) while understating the red-end roll-off beyond 10.5\,$\mu$m (459\,ppm in \texttt{JExoRES} and 741\,ppm in \texttt{JexoPipe} at 11.79\,$\mu$m vs.\ 272\,ppm in Eq.~\ref{eq:mirisig}), making Eq.~(\ref{eq:mirisig}) transit-count forecasts \textit{optimistic} relative to measured errors (16/23 center-sampled and 16/24 bin-integrated on native curves vs.\ 13/14 under Eq.~\ref{eq:mirisig}). Dotted line: single-visit inter-pipeline RMS difference (121\,ppm).}
+\includegraphics[width=0.90\textwidth]{fig7_empirical_k218b.pdf}
+\caption{Fits and uncertainties for two reductions of the same GO~2722 K2-18\,b transit. \textbf{(a, b)} JExoRES and JexoPipe each show 29 transit depths, horizontal bin half-widths and vertical $1\sigma$ error bars. Each fit uses diagonal errors, and the lower strips show its residuals divided by the published uncertainties. The molecular templates are averaged over native bin widths. Connected lines guide the eye between fitted bin values. \textbf{(c)} Published single-visit uncertainties versus the smooth MIRI forecast from Equation~(\ref{eq:mirisig}). The two data curves come from \citet{GO2722OSF}; the horizontal reference is the 121\,ppm RMS difference between reduced depths. The shaded region begins at 10.5\,$\mu$m. Plotting code developed with Gemini and revised with Codex.}
 \label{fig:empirical}
 \end{figure*}
 
-Four empirical findings anchor our simulation results:
-\begin{enumerate}
-\item \textit{Flat-line acceptability vs.\ naive organosulfur improvement on \texttt{JExoRES}/\texttt{JexoPipe}:} Under diagonal errors, a constant transit depth yields $\chi^2 = 29.69$ ($\mathrm{dof}=28$, $\chi^2_\nu = 1.06$, $p=0.38$) on \texttt{JExoRES} (matching \citealp{Taylor2025} to two decimal places) and $\chi^2 = 32.39$ ($\chi^2_\nu = 1.16$, $p=0.26$) on \texttt{JexoPipe}---an acceptable absolute fit. Yet adding monomer DMS or DMDS alone above a flat line on these two reductions improves $\chi^2$ by $T_{\mathrm{flat}\to\mathrm{DMS}} = 9.71$--$12.58$ ($\sqrt{T} = 3.12$--$3.55\sigma$) and $T_{\mathrm{flat}\to\mathrm{DMDS}} = 11.41$--$13.95$ ($3.38$--$3.73\sigma$)---reproducing the nominal $\sim 3\sigma$ improvement of \citet{Madhusudhan2025} when hydrocarbons are omitted (by contrast, \texttt{SPARTA} yields much smaller flat-line changes of $3.30$ for DMS and $0.10$ for DMDS).
-\item \textit{Collapse under the composite abiotic null across all five reductions:} Including the abiotic basis ($\mathrm{CH_4}$, $\mathrm{C_2H_4}$, $\mathrm{C_2H_6}$, continuum slope) reduces $\chi^2$ to $15.56$ ($\chi^2_{\nu,\mathrm{eff}}=0.62$, per-data-point $\chi^2/N=0.54$) on \texttt{JExoRES} and $17.34$ ($\chi^2_{\nu,\mathrm{eff}}=0.69$, $\chi^2/N=0.60$) on \texttt{JexoPipe}, mirroring the overfitting regime ($\chi^2/N \le 0.65$) noted by \citet{Welbanks2026}. Above this abiotic null under diagonal errors ($\gamma=0$), adding monomer DMS yields only $T_{\mathrm{abio}\to\mathrm{DMS}} = 0.79$ (\texttt{JExoRES}; $0.724$ integrated over exact OSF half-widths) and $1.18$ (\texttt{JexoPipe}; $1.070$ bin-integrated), while adding monomer DMDS yields $T_{\mathrm{abio}\to\mathrm{DMDS}} = 0.06$ and $0.24$. The three independent \citet{Luque2025} reductions give $T_{\mathrm{abio}\to\mathrm{DMS}} = 0.011$ (\texttt{Eureka!}), $0.000$ (\texttt{exoTEDRF}), and $0.209$ (\texttt{SPARTA}), with $T_{\mathrm{abio}\to\mathrm{DMDS}}=0.000$ in each. Under $\gamma=0.5$ correlated noise, \texttt{JExoRES} and \texttt{JexoPipe} remain $T_{\mathrm{abio}\to\mathrm{DMS}} = 1.24$ and $2.27$ ($1.050$ and $1.923$ bin-integrated; $T_{\mathrm{abio}\to\mathrm{DMDS}} = 1.24$ and $2.18$), and the three Luque reductions are $0.000$, $0.000$, and $0.158$. All five reductions under both $\gamma=0$ and $\gamma=0.5$ remain strictly below $q_{\mathrm{nom}}=2.71$, and nested DMS--DMDS tests are likewise null ($T_{\mathrm{DMDS}\to\mathrm{DMS}} \le 0.94$). Because single-transit ($N_{\mathrm{tr}}=1$) power at $A_{\mathrm{DMS}}=120$\,ppm is only 27.5\% at nominal 5\% and 1.6\% at $3\sigma$, this null shows that DMS is not required relative to our flexible abiotic basis (which neither uniquely identifies a specific abiotic composition nor excludes sub-threshold DMS).
-\item \textit{Noise-envelope fidelity and direction of bias:} Across 6--10\,$\mu$m, Eq.~(\ref{eq:mirisig}) matches \texttt{JExoRES} uncertainties closely (median ratio $1.02\times$), whereas beyond 10.5\,$\mu$m actual uncertainties are $1.33\times$ (\texttt{JExoRES}, 459\,ppm at 11.79\,$\mu$m) to $1.81\times$ (\texttt{JexoPipe}, 741\,ppm) larger than Eq.~(\ref{eq:mirisig}) (272\,ppm). Because larger real red-end errors reduce mid-IR leverage, Eq.~(\ref{eq:mirisig}) makes our Table~\ref{tab:k218} transit counts \textit{optimistic}: scaling the native \texttt{JExoRES} and \texttt{JexoPipe} error curves directly increases the white-noise $3\sigma$ requirement from 13 (center-sampled) / 14 (bin-integrated) to 16/16 (\texttt{JExoRES}) and 23/24 (\texttt{JexoPipe}) transits.
-\item \textit{Inter-pipeline systematics:} Across the 29 bins, \texttt{JexoPipe} minus \texttt{JExoRES} shows a $+9.8$\,ppm mean offset and a $120.9$\,ppm RMS difference (median $|\Delta|=51.1$\,ppm). While this single-visit reduction discrepancy does not directly measure a multi-visit instrumental noise floor, it underscores why systematics-free $1/\sqrt{N_{\mathrm{tr}}}$ scaling is optimistic and motivates our illustrative 15\,ppm floor scenario (Section~\ref{sec:stress}).
-\end{enumerate}
+For JExoRES and JexoPipe with diagonal errors, the flat fit has $\chi^2=29.69$ and $32.39$ for 28 degrees of freedom ($p=0.38$ and $0.26$), respectively. Adding DMS or DMDS to the flat model improves $\chi^2$ by 9.49--13.69 across the two reductions when the native bins are averaged. An acceptable absolute fit and an improvement after adding a template address different statistical questions. Expressed with the regular one-target reference law, the improvements correspond to about $3$--$4\sigma$ against this particular baseline.
+
+With the composite baseline under diagonal errors, $\chi^2/N$ is 0.541 for JExoRES and 0.603 for JexoPipe, comparable with the per-data-point levels discussed by \citet{Welbanks2026}. The fitted methane and ethylene amplitudes are positive, and ethane is at the boundary; the nominal effective count is 25 degrees of freedom after the two continuum terms and two active molecular amplitudes. Dividing by 25 gives 0.627 and 0.699. Such low values could reflect flexibility, uncertainty estimates or covariance. They have a different denominator from $\chi^2/N$.
+
+Above the composite baseline across all five reductions, the largest bin-averaged improvements are 1.07 for DMS and 0.15 for DMDS with diagonal errors, and 1.92 and 1.80 under the correlated scenario. All comparisons remain below the nominal 5\% reference cutoff of 2.7055. Center sampling raises the largest statistics to 1.18 and 0.24 with diagonal errors and to 2.27 and 2.18 for $\gamma=0.5$, without changing that comparison. With DMDS allowed, the maximum nested DMS statistic is 0.92 at native widths (0.94 under center sampling). These results indicate that the sulfur templates are unnecessary to improve the specified composite fits by the prespecified amount. The model does not estimate abundance limits or determine a unique atmospheric composition.
 
 \begin{table}[!t]
 \centering
-\caption{Empirical Fits to GO~2722 MIRI/LRS Spectra (29 Native Bins, Selected Table~S2 Monomer Templates)}
+\caption{Native-bin averaged sulfur improvements over the composite hydrocarbon and continuum fit for one transit.}
 \label{tab:empirical}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{@{}lcccc@{}}
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Metric & JExoRES & JExoRES & JexoPipe & JexoPipe \\
- & ($\gamma=0$) & ($\gamma=0.5$) & ($\gamma=0$) & ($\gamma=0.5$) \\
+ & & \multicolumn{2}{c}{$\gamma=0$} & \multicolumn{2}{c}{$\gamma=0.5$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Reduction & Bins & DMS & DMDS & DMS & DMDS \\
 \midrule
-Flat $\chi^2$ ($\chi^2_\nu$, dof=28) & 29.69 (1.06) & 38.94 (1.39) & 32.39 (1.16) & 40.40 (1.44) \\
-Abio $\chi^2$ ($\chi^2_{\nu,\mathrm{eff}}$) & 15.56 (0.62) & 28.48 (1.14) & 17.34 (0.69) & 29.10 (1.16) \\
-Abio $\chi^2/N$ ($N=29$) & 0.54 & 0.98 & 0.60 & 1.00 \\
-$T_{\mathrm{flat}\to\mathrm{DMS}}$ (naive) & 9.71 & 8.70 & 12.58 & 11.37 \\
-$T_{\mathrm{flat}\to\mathrm{DMDS}}$ (naive) & 11.41 & 10.62 & 13.95 & 12.45 \\
-$T_{\mathrm{abio}\to\mathrm{DMS}}$ (ctr / int) & \textbf{0.79} / 0.72 & \textbf{1.24} / 1.05 & \textbf{1.18} / 1.07 & \textbf{2.27} / 1.92 \\
-$T_{\mathrm{abio}\to\mathrm{DMDS}}$ (ctr / int) & \textbf{0.06} / 0.03 & \textbf{1.24} / 1.02 & \textbf{0.24} / 0.15 & \textbf{2.18} / 1.80 \\
-$T_{\mathrm{DMDS}\to\mathrm{DMS}}$ (nested) & 0.73 & 0.32 & 0.94 & 0.59 \\
+JExoRES & 29 & 0.724 & 0.032 & 1.050 & 1.015 \\
+JexoPipe & 29 & 1.070 & 0.151 & 1.923 & 1.797 \\
+Eureka! & 24 & 0.018 & 0.000 & 0.000 & 0.000 \\
+exoTEDRF & 24 & 0.000 & 0.000 & 0.000 & 0.000 \\
+SPARTA & 24 & 0.199 & 0.000 & 0.158 & 0.000 \\
 \bottomrule
 \end{tabular}\par\smallskip
-\raggedright\scriptsize Note: ``ctr'' = center-sampled; ``int'' = integrated over exact OSF measured half-widths (exact DMS values: 0.724/1.070 at $\gamma=0$; 1.050/1.923 at $\gamma=0.5$). The three independent \citet{Luque2025} reductions of the same transit give $T_{\mathrm{abio}\to\mathrm{DMS}} = 0.011$ (\texttt{Eureka!}), $0.000$ (\texttt{exoTEDRF}), $0.209$ (\texttt{SPARTA}) at $\gamma=0$ ($0.000, 0.000, 0.158$ at $\gamma=0.5$) and $T_{\mathrm{abio}\to\mathrm{DMDS}}=0.000$ in all cases.
+\raggedright\scriptsize Values are decreases in $\chi^2$ after adding one non-negative template. $\gamma=0$ uses the published marginal uncertainties; $\gamma=0.5$ illustrates covariance between adjacent bins. Published bin ranges and full precision are in the accompanying fit data.
 \end{table}
+
+The smooth noise law follows the central JExoRES errors but underestimates the red-end errors. The median measured-to-smooth error ratio above 10.5\,$\mu$m is 1.33 for JExoRES and 1.81 for JexoPipe. At 11.79\,$\mu$m it gives 272\,ppm versus 459 and 741\,ppm from JExoRES and JexoPipe. Those larger red-end errors contribute to the lower sensitivity in Table~\ref{tab:k218}, where the comparison uses the complete native grids and uncertainty curves. The two reductions of the single exposure differ by 120.9\,ppm RMS across 29 bins. This is a reduction discrepancy, distinct from an error floor across epochs.
 
 \section{Astrophysical Discussion and Limitations}
 \label{sec:discussion}
 
-\subsection{Reconciling the 2025--2026 K2-18\,b Debate}
-Our results help reconcile why \citet{Madhusudhan2025} reported $3\sigma$ evidence for DMS/DMDS while \citet{Taylor2025}, \citet{Luque2025}, \citet{Welbanks2026}, and \citet{Stevenson2025} reported null or non-unique MIRI inferences, and why \citet{Binet2026} found conditional Bayesian DMS evidence ($\ln B = 2.2$--$5.6$) alongside competing gases across the same five MIRI reductions depending on baseline and wavelength-cut choices (complemented in the near-infrared by \citealp{FernandezRodriguez2026}). Because a single MIRI/LRS transit of K2-18\,b has per-bin uncertainties of 75--459\,ppm (\texttt{JExoRES}), flat-line rejection tests conflate unmodeled abiotic hydrocarbons, haze slopes, and red noise with organosulfur bands. More importantly, our stacking-paradox result shows that merely acquiring 1--3 additional MIRI transits will not resolve the controversy if retrievals omit plausible photochemical hydrocarbons ($\mathrm{C_2H_4}$, $\mathrm{C_2H_6}$, $\mathrm{C_3H_4}$) or sulfur intermediates ($\mathrm{CH_3SH}$).
+\subsection{Comparison with Atmospheric Retrievals}
+Spectral structure, template attribution, and atmospheric composition are distinct endpoints. For JExoRES and JexoPipe with diagonal errors, the GO~2722 spectra give acceptable constant fits and improve when a sulfur template is added to that baseline. They also fit a hydrocarbon and continuum basis, with little improvement when either sulfur template is then added. The Binet et al.\ comparison used the same five reductions, but applied radiative-transfer retrievals with a methane and carbon dioxide reference model and different wavelength selections, including removal of the first point in each of the three Luque spectra \citep{Binet2026}. Their marginal evidences for DMS and other molecules and our profile statistics therefore answer different conditional questions. Neither fit comparison determines a unique sulfur abundance or chemical origin.
 
-\subsection{Falsifiable Predictions for Future JWST Epochs}
-Our Fisher-information decomposition and stress tests yield three concrete, falsifiable predictions for Cycle 4+ JWST observations of K2-18\,b and analogous temperate sub-Neptunes:
-\begin{enumerate}
-\item \textit{9.35--10.65\,$\mu$m spectral leverage:} If a $\sim 120$\,ppm ($\sim 4.7$-scale-height) neutral DMS feature drives the mid-IR signal, co-adding $\ge 8$--16 MIRI transits should show an absorption excess centered near 9.77\,$\mu$m (1024\,$\mathrm{cm^{-1}}$) distinct from the 10.47--10.53\,$\mu$m DMDS/$\mathrm{C_2H_4}$ complex; a feature restricted to 7.0\,$\mu$m or $>10.3\,\mu$m would not by itself distinguish DMS from abiotic hydrocarbons or DMDS.
-\item \textit{Conditional Joint NIR+MIR anchoring:} Under our assumed 26--44\,ppm synthetic NIR error law with continuous 0.85--5.15\,$\mu$m coverage and a single marginalized NIR--MIRI offset, Joint coverage cuts MIRI transit requirements roughly in half for DMS detection above hydrocarbons (and breaks $\mathrm{C_3H_4}$ degeneracy); actual archival gains will depend on measured NIR uncertainties, spectral gaps, and any additional inter-instrument offsets. Even under this idealized NIR precision, however, DMS and DMDS remain spectroscopically indistinguishable near 3.4\,$\mu$m ($\cos = 0.974$).
-\item \textit{Red-noise and binning invariance test:} Because intrinsic template discretization alters $\sigma_{\mathrm{abio}}$ by $<1.7\%$ across $\Delta\lambda\in[0.1,0.4]\,\mu$m, any future co-added K2-18\,b MIRI spectrum whose apparent DMS significance flips by $>1\sigma$ under pixel-phase shifts should be treated as a warning sign: repeat visits and detector-level tests are required before attributing the flip to red noise, because the noise realization or unmodeled spectral structure can also produce it \citep{Stevenson2025}.
-\end{enumerate}
+\subsection{Checks with External Spectral Information}
+To test whether our adopted band strengths follow laboratory opacity ratios, we extract the orange FELIX semi-experimental cross-section curves from \citet{Tsai2026} (300\,K, pressure below $10^{-6}$\,atm). We divide the wavelength-mean cross section over 9.60--10.00\,$\mu$m by that over 6.80--7.20\,$\mu$m. For DMS the ratio is 0.471 in the semi-experimental curve and 1.031 for our Gaussian template. For DMDS the corresponding values are 0.00822 and 0.154. Our band weights put greater relative strength in the 9.60--10.00\,$\mu$m window. The wavelength means describe molecular cross sections or template shapes; limb optical depths also depend on pressure, temperature, composition and the overlapping opacity. The ratios limit how literally the benchmark's discrimination power can be applied to a physical spectrum.
 
-\subsection{Physical Limitations and Conditional Forecasts}
-All reported transit counts are \textit{conditional, optimistic benchmark estimates}. Four physical effects omitted from our linear baseline will further increase required observing time: (1) nonlinear radiative-transfer opacity masking by optically thick $\mathrm{CH_4}$ (shown in Section~\ref{sec:stress} to reduce Joint power sharply); (2) additional photochemical confounders such as $\mathrm{CH_3SH}$, $\mathrm{C_2H_2}$, $\mathrm{CS_2}$, and $\mathrm{N_2O}$ \citep{Tsai2026,Jordan2026}; (3) transit-to-transit stellar heterogeneity (unocculted starspots and faculae on the M2.5V host K2-18); and (4) non-stationary detector systematics beyond 10.6\,$\mu$m (the MIRI/LRS shadow region; \citealp{Madhusudhan2025}). Table~\ref{tab:assumptions} summarizes how each simplifying benchmark assumption maps onto physical and statistical consequences. Extending our calibrated composite-null framework to full radiative-transfer retrievals with GP noise kernels on multi-epoch JWST spectra is the natural next step.
+We test the NIR precision assumption with one published NIRISS/SOSS transit and one NIRSpec/G395H transit from the products accompanying \citet{Hu2025,HuData2025}. We use the NAMELESS SOSS first order and the exoTEDRF G395H Visit 1 NRS1 and NRS2 spectra. Inverse-variance aggregation maps 909 native channels to 45 segment-specific 0.10\,$\mu$m uncertainty bins while retaining spectral gaps. With one smooth white MIRI visit, the local uncertainties above the hydrocarbon null and with DMDS allowed are 48.67 and 108.68\,ppm for the synthetic block. Substituting these archival noise inputs gives 49.70 and 108.98\,ppm with one shared NIR offset, or 51.59 and 109.03\,ppm with separate offsets for SOSS, NRS1 and NRS2. This diagnostic uses published wavelengths and marginal errors under white-noise aggregation. It does not fit the NIR depths, model their covariance, or supply measured Joint transit crossings.
+
+\subsection{Implications for Follow-up}
+The MIRI Fisher allocation identifies the 9.35--10.65\,$\mu$m region as a useful diagnostic for the adopted basis. A measured feature near 9.77\,$\mu$m would help discriminate DMS from the DMDS/ethylene overlap near 10.5\,$\mu$m under these assumptions. An isolated feature in their shared 7\,$\mu$m band gives much less gas-specific leverage. Native error curves make the smooth forecasts optimistic for the 120\,ppm injection; a different mixture or peak amplitude changes those counts. Multi-visit observations could test how rapidly the instrumental and stellar contributions average down. Table~\ref{tab:assumptions} links these questions to the restricted model.
 
 \begin{table}[!t]
 \centering
-\caption{Benchmark Assumptions, Consequences, and Direction of Bias on Transit Counts}
+\caption{Scope of the conditional transit forecasts.}
 \label{tab:assumptions}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{@{}p{2.05cm}p{3.95cm}p{1.95cm}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.64\columnwidth}@{}}
 \toprule
-Assumption & Physical / Statistical Consequence & Forecast Bias \\
+Assumption & Consequence in this analysis \\
 \midrule
-Gaussian band templates & Effective widths/weights, not measured cross sections; smooths P/Q/R substructure and pressure broadening. & Benchmark idealization; tests band overlap. \\
-Linear additive amplitudes & Omits Beer--Lambert saturation and $\mathrm{CH_4}$ opacity masking (Sec.~\ref{sec:stress}). & Optimistic (underestimates $N_{\mathrm{tr}}$). \\
-Smooth Eq.~(\ref{eq:mirisig}) noise & Understates measured red-end errors beyond 10.5\,$\mu$m (272 vs.\ 459--741\,ppm at 11.79\,$\mu$m). & Optimistic (13 vs.\ 16--23 native transits). \\
-Stationary AR(1) red noise & Approximates short-range correlation; GP-SE tested via est.-$\hat{\gamma}$ GLS. & Mildly optimistic under broad kernels. \\
-Fixed archival NIR depth & Holds NIRISS/NIRSpec fixed at 26--44\,ppm with one NIR--MIRI offset marginalized. & Optimistic if additional NIR offsets float. \\
-15\,ppm noise-floor scenario & Illustrative floor (121\,ppm single-visit RMS is a pipeline discrepancy, not a multi-visit floor). & Illustrative sensitivity check on $N_{\mathrm{tr}}$. \\
-Omitted P--T, clouds, spots & Excludes thermal structure, patchy clouds, and M-dwarf stellar spots. & Optimistic (adds nuisance variance). \\
+Gaussian band shapes & Selected center and effective strength choices determine spectral overlap. The red-window cross-section ratios differ from the adopted template ratios. \\
+Linear depth amplitudes & Nonlinear methane opacity masking can strongly lower power in the proxy test. \\
+Smooth MIRI errors & The smooth envelope understates the red-end errors. Using the full native grids and errors raises the forecast visit count. \\
+Stationary AR(1) covariance & Represents a within-spectrum scenario. The true covariance of the observations is unknown here. \\
+Fixed synthetic NIR & One common fitted NIR--MIRI offset with idealized coverage; additional segment offsets and measured errors change local precision. \\
+Independent repeat visits & Photon-like scaling is assumed. The 15\,ppm floor illustrates a change in forecast without measuring the true multi-visit floor. \\
+Fixed atmospheric structure & Clouds, thermal profiles and stellar contamination could affect shapes and signal sizes in full retrievals. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Conclusions}
 \label{sec:conclusions}
-We have quantified how abiotic hydrocarbon confounders, correlated mid-infrared noise, and neutral-monomer DMS--DMDS spectral overlap govern candidate biosignature detectability in JWST transmission spectroscopy of temperate sub-Neptunes. Our main conclusions are:
-\begin{enumerate}
-\item Across all five published reductions of the single GO~2722 K2-18\,b MIRI/LRS transit (\texttt{JExoRES}, \texttt{JexoPipe}, \texttt{Eureka!}, \texttt{exoTEDRF}, and \texttt{SPARTA}), adding selected Table~S2 neutral-monomer DMS or DMDS templates gives little improvement above our flexible composite abiotic basis ($T_{\mathrm{abio}\to\mathrm{DMS}}\le 1.18$, $T_{\mathrm{abio}\to\mathrm{DMDS}}\le 0.24$ under diagonal errors; $\le 2.27$ at $\gamma=0.5$). On \texttt{JExoRES} and \texttt{JexoPipe} under diagonal errors, sulfur templates improve over a flat line by a nominal $\sim 3\sigma$ ($T=9.71$--$13.95$) while a flat line also gives an acceptable absolute fit ($\chi^2_\nu=1.06$--$1.16$). These fits neither establish a specific abiotic composition nor exclude sub-threshold DMS, and they show that Eq.~(\ref{eq:mirisig}) understates red-end errors, making its transit counts optimistic relative to native error curves.
-\item Omitting $\mathrm{C_2H_4}$ and $\mathrm{C_2H_6}$ from the null hypothesis projects 59.0\,ppm of apparent DMS per 100\,ppm of $\mathrm{C_2H_4}$ in MIRI/LRS ($\gamma=0$), causing naive flat-line and $\mathrm{CH_4}$-only false DMS attribution to climb to 56.2\%--100\% by $N_{\mathrm{tr}}=6$. Composite-abiotic calibration using exact whitening and consistent $\max(q_{\mathrm{cal}}, 2.7055)$ thresholds holds simulated false alarms to 1.03\%--4.27\% across all 48 cells. This guarantee is finite-bank: off-grid boundary faces (5.37\% at $q_{\mathrm{nom}}$ for $A_{\mathrm{C_2H_6}}=120$\,ppm, controlled to 4.64\%--4.66\% at $q=3.0$; 5.18\% at $q=3.0$ and 0.200\% at $T>9$ on an extreme 300\,ppm face) and simultaneous either-sulfur scans (6.68\%--6.93\% nominal) show the limits of fixed cutoffs and motivate face- and multiplicity-specific calibration.
-\item Adding assumed NIRISS/NIRSpec coverage halves single-transit composite-abiotic DMS uncertainty (100.1 to 48.7\,ppm at $\gamma=0$) and breaks $\mathrm{C_3H_4}$ degeneracy, but raises $\cos(\mathrm{DMS},\mathrm{DMDS})$ from 0.848 to 0.974, leaving DMS--DMDS separation fundamentally MIRI-limited (70.2\% post-fit Fisher share in 9.35--10.65\,$\mu$m; 93.1\% leave-window-out loss).
-\item In our K2-18\,b case study ($A_{\mathrm{DMS}}=120$\,ppm over moderate abiotic hydrocarbons), 3--4 total MIRI transits (17.6--23.4\,h) satisfy a naive flat-line $3\sigma$ test (99.5\%--100\% power) but yield only 14.4\%--24.9\% ($\gamma=0$) or 5.5\%--9.4\% ($\gamma=0.5$) confounder-robust $3\sigma$ power. Reaching 90\% nominal $3\sigma$ power requires 13--22 center-sampled MIRI-only transits under Eq.~(\ref{eq:mirisig}) (14 bin-integrated white noise), 16/23 center-sampled or 16/24 bin-integrated transits on native published \texttt{JExoRES}/\texttt{JexoPipe} error curves, or 6--12 in assumed Joint NIR+MIR forecasts (distinct from \citealp{Luque2025}'s $26\pm 13$ flat-line metric, though likewise ruling out 1--3 additional visits). Separately, detecting a 120\,ppm DMS contribution with DMDS allowed at 90\% power and a nominal 5\% cutoff requires 8--9 MIRI transits (white noise) or 14--15 transits ($\gamma=0.5$). These are conditional forecasts, not lower bounds: the smooth white-noise detection count rises to 15 MIRI transits under an illustrative 15\,ppm noise floor, and increases further under nonlinear $\mathrm{CH_4}$ masking or $\mathrm{CH_3SH}$ inclusion (pushing Joint from 6 to 12 transits, confirmed at 91.30\% by semi-NNLS MC).
-\end{enumerate}
+For all five reductions of the single GO~2722 MIRI transit, the bin-averaged DMS and DMDS templates give small improvements over the specified hydrocarbon model (maximum $T=1.07$ with diagonal errors and $1.92$ for $\gamma=0.5$). On the original two spectra, adding sulfur to a constant improves the diagonal fits even though a constant has acceptable absolute goodness of fit. The fitted coefficients quantify template amplitudes; atmospheric abundances require a physical retrieval.
+
+At fixed spectral coverage and chemistry, stacking can amplify false molecular attribution by revealing the absorption missing from a simpler model. Calibrating on the 48 specified cells and evaluating on independent null draws yields a largest observed false-alarm rate of 4.27\%. The bank's simultaneous guarantee applies at those design points. Alternative boundary settings and a search over both sulfur gases are separate statistical decisions.
+
+For a 120\,ppm DMS injection and the nominal $3\sigma$ cutoff, bin-averaged white-noise estimates of the 90\% crossing are 14 visits under the smooth MIRI envelope and 16 or 24 under the original published error curves. For the separate test of a DMS contribution with DMDS allowed, center-sampled estimates at the nominal 5\% cutoff are 9 and 15 visits for white and correlated MIRI errors, or 8 and 14 when the synthetic NIR block is added. These are experiment-specific power estimates. The shorter forecast in \citet{Madhusudhan2025} and the flat-line stopping experiment in \citet{Luque2025} address different endpoints.
 
 \section*{Acknowledgments and AI Disclosure}
-\noindent In accordance with AAS Journals guidelines on artificial intelligence tools, Google Gemini (task mode, November 22--30, 2026) assisted with literature searches, Python simulation and diagnostic code, vector figure generation, an independent simulated \textit{ApJ} referee review, and LaTeX manuscript drafting. Post-draft audits for Revisions 6--7 were performed using the DeepSeek Harness agent (DSH), while the independent Round-1 review (19.00/25) and Round-2 final audit (20.50/25) of Revisions 9--10 were produced in Codex with GPT-6.2 Sol xhigh subagents. The author (Wong Hok Kan) selected the research direction, requested the DMS--DMDS degeneracy extension, K2-18\,b case study, and simulated referee review, and commissioned and supplied each independent review that drove Revisions 6--11. All Revision 11 scripts, versioned band parameters, JSON/CSV outputs, vector figures, and manuscript sources are bundled in the accompanying reproducibility archive (\texttt{PHYS1002\_Topic3\_Rev11\_Archive.zip}); the public GitHub repository (\url{https://github.com/hkwongax/phys1002-topic3}) hosts release v3.0.
+Google Gemini (task mode, November 2026) assisted with literature synthesis, statistical derivations, Python simulation and plotting code, a simulated referee report, and drafting. The DeepSeek Harness agent contributed earlier critique. The author selected Topic~3 and the K2-18\,b case, requested the DMDS extension, and commissioned the independent Revision~9 review. That review and the corrective Revision~10 work used OpenAI Codex with GPT-6.2 Sol subagents at extended reasoning (xhigh) for source and calculation checks, code and figure updates, and manuscript editing. The accompanying Research Note identifies the recorded student decisions and the available verification trail.
+
+\section*{Data and Software Availability}
+The original extracted spectra are archived by \citet{GO2722OSF} and \citet{LuqueData2025}; the underlying JWST exposure is available from MAST \citep{GO2722MAST}. The supplied Revision~10 archive contains the current code, inputs, results, figures and manuscript sources. The public v10.0 deposit \citep{WongSoftware2026} contains this Revision~10 analysis; the earlier v2.0 release corresponds to Revision~9.
 
 \appendix
 
-\section{Analytic Projection and Wilks Tail Bound}
+\section{Simultaneous Tolerance Bound}
 \label{app:proof}
-For a continuous calibration statistic $T$ with CDF $F$ and $(1-\alpha)$ quantile $q_\alpha$, the $k$-th order statistic $T_{(k)}$ among $N_{\mathrm{cal}}$ independent draws fails to bound $q_\alpha$ iff at least $k$ draws fall below $q_\alpha$:
+For cell $h$, let $F_h$ be the null CDF and $q_h$ its $(1-\alpha)$ quantile. Each calibration draw is strictly below $q_h$ with probability at most $1-\alpha$. The order statistic $T_{(k)}$ lies below $q_h$ only if at least $k$ independent draws lie below it:
 \begin{equation}
-\Pr\bigl[F(T_{(k)}) < 1-\alpha\bigr] = \Pr\bigl[\mathrm{Bin}(N_{\mathrm{cal}}, 1-\alpha) \ge k\bigr] \le \frac{\eta}{H}.
+\Pr[T_{(k)}<q_h]\le
+\Pr[\mathrm{Bin}(N_{\mathrm{cal}},1-\alpha)\ge k].
 \label{eq:appwilks}
 \end{equation}
-Applying a union bound over $H=48$ cells (requiring no independence across cells) guarantees $\ge 1-\eta = 95\%$ confidence that every cell's calibrated FAR is $\le \alpha = 0.05$ at its calibration point; adopting $q_{\mathrm{eff}}=\max(q_{\mathrm{cal}}, F^{-1}_{\chi^2_1}(0.90))$ holds simulated FAR $\le 4.27\%$ across all 48 paired-background cells and is asymptotically exact in the unconstrained interior of $\Theta_0$, while off-grid boundary faces with active nuisance constraints require face-specific calibration (Section~\ref{sec:stress}).
+At $k=2886$ the binomial tail is about 0.001019. The union bound gives failure probability at most $48(0.001019)\simeq0.0489$ without requiring that streams be independent across cells. Raising $q_{\mathrm{cal}}$ to $q_{\mathrm{eff}}=\max(q_{\mathrm{cal}},2.7055)$ preserves the bound. The result applies to the specified calibration points under their Gaussian generating law. Off-design nuisance backgrounds and thresholds used for the transit forecasts require separate assessment.
 
 \section{Reproduction Record}
 \label{app:repro}
-All Revision 11 results are generated by portable relative-path scripts in \texttt{code/} that read every band center directly from \texttt{data/band\_parameters.csv}: \texttt{code/run\_all\_monomer.py} (exact vectorized subset-enumeration semi-NNLS verified against \texttt{scipy.optimize.nnls} to $2.13\times 10^{-14}$; primary streams \texttt{SeedSequence(2026112201)}, stress tests \texttt{SeedSequence(2026112299)}, total runtime $\sim 4$\,s), \texttt{code/fit\_luque\_reductions.py} (NumPy only), \texttt{code/generate\_all\_monomer\_figs.py} (native vector PDFs \texttt{fig1\_templates\_fisher.pdf} through \texttt{fig7\_empirical\_k218b.pdf}), and \texttt{code/count\_words.py} (reproducible abstract and main-text word counter). Empirical validation uses the 29-bin GO~2722 \texttt{JExoRES} and \texttt{JexoPipe} spectra with exact OSF measured half-widths (MAST \href{https://doi.org/10.17909/rx29-yw62}{doi:10.17909/rx29-yw62}; OSF \href{https://osf.io/gmhw3/}{osf.io/gmhw3}) and the three public 24-channel \citet{Luque2025} MIRI reductions (\href{https://doi.org/10.5281/zenodo.15685551}{doi:10.5281/zenodo.15685551}). All Revision 11 scripts, JSON outputs (\texttt{monomer\_results.json}, \texttt{bin\_integration\_check.json}, \texttt{luque\_reduction\_fits.json}), CSV tables (\texttt{band\_parameters.csv}, \texttt{per\_cell\_calibration.csv}, \texttt{five\_reduction\_check.csv}), vector figures, and a reproduction README are bundled in \texttt{PHYS1002\_Topic3\_Rev11\_Archive.zip}; the GitHub repository (\url{https://github.com/hkwongax/phys1002-topic3}) hosts release v3.0.
+From the Revision~10 archive root, \texttt{python rebuild.py} regenerates the simulation summaries and vector figures from bundled inputs. All spectral model branches use the versioned \texttt{band\_parameters.csv}; the observational fits take the native bin widths and uncertainties from the accompanying extracted spectra. The results include the full 48-cell calibration counts and thresholds, the five-reduction fit table, and the matched center-sampled and bin-averaged forecasts. The external spectral checks use the reproducible data extraction and formulas documented in the README. The build uses Python 3.12.14, NumPy 2.1.3, SciPy 1.15.2 and Matplotlib 3.10.1. The local proofs use Tectonic 0.17.0.
 
 \begin{thebibliography}{99}
 \scriptsize
 \setlength{\itemsep}{0.9pt}
-\bibitem[Benneke \& Seager(2013)]{Benneke2013} Benneke, B., \& Seager, S.\ 2013, ApJ, 778, 153, \href{https://arxiv.org/abs/1306.6325}{arXiv:1306.6325}
-\bibitem[Benneke et al.(2019)]{Benneke2019} Benneke, B., Wong, I., Piaulet, C., et al.\ 2019, ApJL, 887, L14, \href{https://arxiv.org/abs/1909.04642}{arXiv:1909.04642}
-\bibitem[Binet et al.(2026)]{Binet2026} Binet, M., et al.\ 2026, ApJL, 1008, L42, \href{https://doi.org/10.3847/2041-8213/ae8c2d}{doi:10.3847/2041-8213/ae8c2d}
-\bibitem[Cloutier et al.(2019)]{Cloutier2019} Cloutier, R., Astudillo-Defru, N., Doyon, R., et al.\ 2019, A\&A, 621, A49
-\bibitem[Cutler \& Vallisneri(2007)]{Cutler2007} Cutler, C., \& Vallisneri, M.\ 2007, PhRvD, 76, 104018
-\bibitem[Davey et al.(2025)]{Davey2025} Davey, J.~J., Yip, K.~H., Al-Refaie, A.~F., \& Waldmann, I.~P.\ 2025, MNRAS, 536, 2618, \href{https://arxiv.org/abs/2407.09296}{arXiv:2407.09296}
-\bibitem[Domagal-Goldman et al.(2011)]{DomagalGoldman2011} Domagal-Goldman, S.~D., Meadows, V.~S., Claire, M.~W., \& Kasting, J.~F.\ 2011, Astrobiology, 11, 419
-\bibitem[Fern\'andez-Rodr\'iguez et al.(2026)]{FernandezRodriguez2026} Fern\'andez-Rodr\'iguez, G., et al.\ 2026, A\&A, 710, A375, \href{https://doi.org/10.1051/0004-6361/202557718}{doi:10.1051/0004-6361/202557718}
-\bibitem[Gardner et al.(2006)]{Gardner2006} Gardner, J.~P., Mather, J.~C., Clampin, M., et al.\ 2006, SSRv, 123, 485
-\bibitem[Gordon et al.(2022)]{Gordon2022} Gordon, I.~E., Rothman, L.~S., Hargreaves, R.~J., et al.\ 2022, JQSRT, 277, 107949
-\bibitem[Hu et al.(2025)]{Hu2025} Hu, R., Bello-Arufe, A., Tokadjian, A., et al.\ 2025, A water-rich interior in the temperate sub-Neptune K2-18\,b revealed by JWST, \href{https://arxiv.org/abs/2507.12622}{arXiv:2507.12622}
-\bibitem[Jordan et al.(2026)]{Jordan2026} Jordan, S., Tsai, S.-M., Rimmer, P.~B., \& Shorttle, O.\ 2026, ApJL, 1003, L22, \href{https://doi.org/10.3847/2041-8213/ae6864}{doi:10.3847/2041-8213/ae6864}
-\bibitem[Kuipers et al.(2026)]{Kuipers2026} Kuipers, M., Pille, L., Schwob, L., et al.\ 2026, J.\ Phys.\ Chem.\ A, 130(28), 5564, \href{https://pubs.acs.org/jpcafh/article/130/28/5564/5200033/The-Infrared-Spectra-of-Neutral-Dimethyl-Sulfide}{ACS}
-\bibitem[Lavvas et al.(2026)]{Lavvas2026} Lavvas, P., Liu, R., Tinetti, G., et al.\ 2026, A\&A, 709, A272, \href{https://arxiv.org/abs/2603.26474}{arXiv:2603.26474}
-\bibitem[Liu et al.(2026)]{Liu2026} Liu, R., Lavvas, P., Tinetti, G., et al.\ 2026, AJ, 172, 70, \href{https://doi.org/10.3847/1538-3881/ae7a67}{doi:10.3847/1538-3881/ae7a67}
-\bibitem[Luque et al.(2025)]{Luque2025} Luque, R., Piaulet-Ghorayeb, C., Radica, M., et al.\ 2025, A\&A, 700, A284, \href{https://arxiv.org/abs/2505.13407}{arXiv:2505.13407}
-\bibitem[Madhusudhan et al.(2021)]{Madhusudhan2021} Madhusudhan, N., Piette, A.~A.~A., \& Constantinou, S.\ 2021, ApJ, 918, 1
-\bibitem[Madhusudhan et al.(2023)]{Madhusudhan2023} Madhusudhan, N., Sarkar, S., Constantinou, S., et al.\ 2023, ApJL, 956, L13
-\bibitem[Madhusudhan et al.(2025)]{Madhusudhan2025} Madhusudhan, N., Constantinou, S., Holmberg, M., et al.\ 2025, ApJL, 983, L40, \href{https://arxiv.org/abs/2504.12267}{arXiv:2504.12267}
-\bibitem[Montet et al.(2015)]{Montet2015} Montet, B.~T., Morton, T.~D., Foreman-Mackey, D., et al.\ 2015, ApJ, 809, 25
-\bibitem[Niraula et al.(2025)]{Niraula2025} Niraula, P., de Wit, J., Hargreaves, R.~J., Gordon, I.~E., \& Sousa-Silva, C.\ 2025, ApJL, 995, L66, \href{https://doi.org/10.3847/2041-8213/ae27c2}{doi:10.3847/2041-8213/ae27c2}
-\bibitem[Pica-Ciamarra et al.(2026)]{PicaCiamarra2026} Pica-Ciamarra, L., Madhusudhan, N., Cooke, G.~J., Constantinou, S., \& Binet, M.\ 2026, ApJL, 1002, L34, \href{https://doi.org/10.3847/2041-8213/ae5dcc}{doi:10.3847/2041-8213/ae5dcc}
-\bibitem[Reed et al.(2024)]{Reed2024} Reed, N.~W., Shearer, R.~L., McGlynn, S.~E., et al.\ 2024, ApJL, 973, L38
-\bibitem[Schmidt et al.(2025)]{Schmidt2025} Schmidt, S.~P., MacDonald, R.~J., Tsai, S.-M., et al.\ 2025, AJ, 170, 298, \href{https://arxiv.org/abs/2501.18477}{arXiv:2501.18477}
-\bibitem[Schwieterman et al.(2018)]{Schwieterman2018} Schwieterman, E.~W., Kiang, N.~Y., Parenteau, M.~N., et al.\ 2018, Astrobiology, 18, 663
-\bibitem[Seager et al.(2020)]{Seager2020} Seager, S., Huang, J., Petkowski, J.~J., \& Pajusalu, M.\ 2020, Nature Astronomy, 4, 802
-\bibitem[Self \& Liang(1987)]{SelfLiang1987} Self, S.~G., \& Liang, K.-Y.\ 1987, J.\ Am.\ Stat.\ Assoc., 82, 605
-\bibitem[Stevenson et al.(2025)]{Stevenson2025} Stevenson, K.~B., Lustig-Yaeger, J., May, E.~M., et al.\ 2025, AJ, 170, 257, \href{https://arxiv.org/abs/2508.05961}{arXiv:2508.05961}
-\bibitem[Taylor(2025)]{Taylor2025} Taylor, J.\ 2025, RNAAS, 9, 118, \href{https://doi.org/10.3847/2515-5172/add881}{doi:10.3847/2515-5172/add881}
-\bibitem[Trotta(2008)]{Trotta2008} Trotta, R.\ 2008, Contemporary Physics, 49, 71, \href{https://arxiv.org/abs/0803.4089}{arXiv:0803.4089}
-\bibitem[Tsai et al.(2024)]{Tsai2024} Tsai, S.-M., Innes, H., Wogan, N.~F., \& Schwieterman, E.~W.\ 2024, ApJL, 966, L24, \href{https://arxiv.org/abs/2403.14805}{arXiv:2403.14805}
-\bibitem[Tsai et al.(2026)]{Tsai2026} Tsai, S.-M., Ferrari, P., Kuipers, M., et al.\ 2026, Three outstanding physical questions for K2-18\,b and other temperate sub-Neptunes, \href{https://arxiv.org/abs/2603.19803}{arXiv:2603.19803}
-\bibitem[Tsiaras et al.(2019)]{Tsiaras2019} Tsiaras, A., Waldmann, I.~P., Tinetti, G., Tennyson, J., \& Yurchenko, S.~N.\ 2019, Nature Astronomy, 3, 1086
-\bibitem[Wang et al.(2026)]{Wang2026} Wang, J., Huber, P.~A., \& Quanz, S.~P.\ 2026, AJ, 172, 213, \href{https://arxiv.org/abs/2608.28748}{arXiv:2608.28748}
-\bibitem[Welbanks et al.(2026)]{Welbanks2026} Welbanks, L., Nixon, M.~C., McGill, P., et al.\ 2026, Nature Astronomy, 10, 234, \href{https://arxiv.org/abs/2504.21788}{arXiv:2504.21788}
-\bibitem[Wilks(1941)]{Wilks1941} Wilks, S.~S.\ 1941, Ann.\ Math.\ Stat., 12, 91
-\bibitem[Wogan et al.(2024)]{Wogan2024} Wogan, N.~F., Batalha, N.~E., Zahnle, K.~J., et al.\ 2024, ApJL, 963, L7
+\bibitem[Benneke \& Seager(2013)]{Benneke2013} Benneke, B., \& Seager, S.\ 2013, ApJ, 778, 153, \paperdoi{10.1088/0004-637X/778/2/153}
+\bibitem[Benneke et al.(2019)]{Benneke2019} Benneke, B., Wong, I., Piaulet, C., et al.\ 2019, ApJL, 887, L14, \paperdoi{10.3847/2041-8213/ab59dc}
+\bibitem[Binet et al.(2026)]{Binet2026} Binet, M., Madhusudhan, N., Holmberg, M., \& Sarkar, S.\ 2026, ApJL, 1008, L42, \paperdoi{10.3847/2041-8213/ae8c2d}
+\bibitem[Cloutier et al.(2019)]{Cloutier2019} Cloutier, R., Astudillo-Defru, N., Doyon, R., et al.\ 2019, A\&A, 621, A49, \paperdoi{10.1051/0004-6361/201833995}
+\bibitem[Cutler \& Vallisneri(2007)]{Cutler2007} Cutler, C., \& Vallisneri, M.\ 2007, Phys. Rev. D, 76, 104018, \paperdoi{10.1103/PhysRevD.76.104018}
+\bibitem[Davey et al.(2025)]{Davey2025} Davey, J.~J., Yip, K.~H., Al-Refaie, A.~F., \& Waldmann, I.~P.\ 2025, MNRAS, 536, 2618, \paperdoi{10.1093/mnras/stae2731}
+\bibitem[Domagal-Goldman et al.(2011)]{DomagalGoldman2011} Domagal-Goldman, S.~D., Meadows, V.~S., Claire, M.~W., \& Kasting, J.~F.\ 2011, Astrobiology, 11, 419, \paperdoi{10.1089/ast.2010.0509}
+\bibitem[Fern\'andez-Rodr\'iguez et al.(2026)]{FernandezRodriguez2026} Fern\'andez-Rodr\'iguez, G., Morello, G., Tan, J.~C., et al.\ 2026, A\&A, 710, A375, \paperdoi{10.1051/0004-6361/202557718}
+\bibitem[Gardner et al.(2006)]{Gardner2006} Gardner, J.~P., Mather, J.~C., Clampin, M., et al.\ 2006, Space Sci. Rev., 123, 485, \paperdoi{10.1007/s11214-006-8315-7}
+\bibitem[Gordon et al.(2022)]{Gordon2022} Gordon, I.~E., Rothman, L.~S., Hargreaves, R.~J., et al.\ 2022, JQSRT, 277, 107949, \paperdoi{10.1016/j.jqsrt.2021.107949}
+\bibitem[Hu et al.(2025a)]{Hu2025} Hu, R., Bello-Arufe, A., Tokadjian, A., et al.\ 2025a, A water-rich interior in the temperate sub-Neptune K2-18\,b revealed by JWST, \href{https://arxiv.org/abs/2507.12622v1}{arXiv:2507.12622v1} (submitted to AAS Journals)
+\bibitem[Hu et al.(2025b)]{HuData2025} Hu, R., Bello-Arufe, A., Tokadjian, A., et al.\ 2025b, K2-18\,b JWST spectra, OSF, \paperdoi{10.17605/OSF.IO/HPU8G}
+\bibitem[Jordan et al.(2026)]{Jordan2026} Jordan, S., Tsai, S.-M., Rimmer, P.~B., \& Shorttle, O.\ 2026, ApJL, 1003, L22, \paperdoi{10.3847/2041-8213/ae6864}
+\bibitem[Kuipers et al.(2026)]{Kuipers2026} Kuipers, M., Pille, L., Schwob, L., et al.\ 2026, J. Phys. Chem. A, 130, 5564, \paperdoi{10.1021/acs.jpca.6c03211}
+\bibitem[Lavvas et al.(2026)]{Lavvas2026} Lavvas, P., Liu, R., Tinetti, G., et al.\ 2026, A\&A, 709, A272, \paperdoi{10.1051/0004-6361/202659251}
+\bibitem[Liu et al.(2026)]{Liu2026} Liu, R., Lavvas, P., Tinetti, G., et al.\ 2026, AJ, 172, 70, \paperdoi{10.3847/1538-3881/ae7a67}
+\bibitem[Luque et al.(2025a)]{Luque2025} Luque, R., Piaulet-Ghorayeb, C., Radica, M., et al.\ 2025a, A\&A, 700, A284, \paperdoi{10.1051/0004-6361/202555580}
+\bibitem[Luque et al.(2025b)]{LuqueData2025} Luque, R., Radica, M., Piaulet-Ghorayeb, C., et al.\ 2025b, K2-18b JWST Joint Analysis, Zenodo, \paperdoi{10.5281/zenodo.15685551}
+\bibitem[Madhusudhan et al.(2021)]{Madhusudhan2021} Madhusudhan, N., Piette, A.~A.~A., \& Constantinou, S.\ 2021, ApJ, 918, 1, \paperdoi{10.3847/1538-4357/abfd9c}
+\bibitem[Madhusudhan et al.(2023)]{Madhusudhan2023} Madhusudhan, N., Sarkar, S., Constantinou, S., et al.\ 2023, ApJL, 956, L13, \paperdoi{10.3847/2041-8213/acf577}
+\bibitem[Madhusudhan et al.(2025a)]{Madhusudhan2025} Madhusudhan, N., Constantinou, S., Holmberg, M., et al.\ 2025a, ApJL, 983, L40, \paperdoi{10.3847/2041-8213/adc1c8}
+\bibitem[Madhusudhan et al.(2025b)]{GO2722OSF} Madhusudhan, N., Constantinou, S., Holmberg, M., et al.\ 2025b, \href{https://osf.io/gmhw3/}{GO~2722 K2-18\,b MIRI/LRS extracted spectra}, OSF
+\bibitem[Montet et al.(2015)]{Montet2015} Montet, B.~T., Morton, T.~D., Foreman-Mackey, D., et al.\ 2015, ApJ, 809, 25, \paperdoi{10.1088/0004-637X/809/1/25}
+\bibitem[Niraula et al.(2025)]{Niraula2025} Niraula, P., de Wit, J., Hargreaves, R.~J., Gordon, I.~E., \& Sousa-Silva, C.\ 2025, ApJL, 995, L66, \paperdoi{10.3847/2041-8213/ae27c2}
+\bibitem[Pica-Ciamarra et al.(2026)]{PicaCiamarra2026} Pica-Ciamarra, L., Madhusudhan, N., Cooke, G.~J., Constantinou, S., \& Binet, M.\ 2026, ApJL, 1002, L34, \paperdoi{10.3847/2041-8213/ae5dcc}
+\bibitem[Reed et al.(2024)]{Reed2024} Reed, N.~W., Shearer, R.~L., McGlynn, S.~E., et al.\ 2024, ApJL, 973, L38, \paperdoi{10.3847/2041-8213/ad74da}
+\bibitem[Schmidt et al.(2025)]{Schmidt2025} Schmidt, S.~P., MacDonald, R.~J., Tsai, S.-M., et al.\ 2025, AJ, 170, 298, \paperdoi{10.3847/1538-3881/ae019a}
+\bibitem[Schwieterman et al.(2018)]{Schwieterman2018} Schwieterman, E.~W., Kiang, N.~Y., Parenteau, M.~N., et al.\ 2018, Astrobiology, 18, 663, \paperdoi{10.1089/ast.2017.1729}
+\bibitem[Seager et al.(2020)]{Seager2020} Seager, S., Huang, J., Petkowski, J.~J., \& Pajusalu, M.\ 2020, Nat. Astron., 4, 802, \paperdoi{10.1038/s41550-020-1069-4}
+\bibitem[Self \& Liang(1987)]{SelfLiang1987} Self, S.~G., \& Liang, K.-Y.\ 1987, J. Am. Stat. Assoc., 82, 605, \paperdoi{10.1080/01621459.1987.10478472}
+\bibitem[Shimanouchi(1972)]{Shimanouchi1972} Shimanouchi, T.\ 1972, Tables of Molecular Vibrational Frequencies, Vol.\ I (NBS), \href{https://webbook.nist.gov/cgi/cbook.cgi?ID=C74851&Mask=800}{ethylene} and \href{https://webbook.nist.gov/cgi/cbook.cgi?ID=C74840&Mask=800}{ethane} records, NIST Chemistry WebBook
+\bibitem[Stevenson et al.(2025)]{Stevenson2025} Stevenson, K.~B., Lustig-Yaeger, J., May, E.~M., et al.\ 2025, AJ, 170, 257, \paperdoi{10.3847/1538-3881/ae0338}
+\bibitem[STScI(2025)]{GO2722MAST} Space Telescope Science Institute. 2025, JWST GO~2722 K2-18\,b MIRI/LRS exposure, MAST, \paperdoi{10.17909/rx29-yw62}
+\bibitem[Taylor(2025)]{Taylor2025} Taylor, J.\ 2025, RNAAS, 9, 118, \paperdoi{10.3847/2515-5172/add881}
+\bibitem[Trotta(2008)]{Trotta2008} Trotta, R.\ 2008, Contemp. Phys., 49, 71, \paperdoi{10.1080/00107510802066753}
+\bibitem[Tsai et al.(2024)]{Tsai2024} Tsai, S.-M., Innes, H., Wogan, N.~F., \& Schwieterman, E.~W.\ 2024, ApJL, 966, L24, \paperdoi{10.3847/2041-8213/ad3801}
+\bibitem[Tsai et al.(2026)]{Tsai2026} Tsai, S.-M., Ferrari, P., Kuipers, M., et al.\ 2026, Three outstanding physical questions for K2-18\,b and other temperate sub-Neptunes, \href{https://arxiv.org/abs/2603.19803v1}{arXiv:2603.19803v1} (submitted to AAS Journals)
+\bibitem[Tsiaras et al.(2019)]{Tsiaras2019} Tsiaras, A., Waldmann, I.~P., Tinetti, G., Tennyson, J., \& Yurchenko, S.~N.\ 2019, Nat. Astron., 3, 1086, \paperdoi{10.1038/s41550-019-0878-9}
+\bibitem[Wang et al.(2026)]{Wang2026} Wang, J., Huber, P.~A., \& Quanz, S.~P.\ 2026, AJ, 172, 213, \paperdoi{10.3847/1538-3881/ae99d5}
+\bibitem[Welbanks et al.(2026)]{Welbanks2026} Welbanks, L., Nixon, M.~C., McGill, P., et al.\ 2026, Nat. Astron., 10, 234, \paperdoi{10.1038/s41550-025-02730-4}
+\bibitem[Wilks(1941)]{Wilks1941} Wilks, S.~S.\ 1941, Ann. Math. Stat., 12, 91, \paperdoi{10.1214/aoms/1177731788}
+\bibitem[Wogan et al.(2024)]{Wogan2024} Wogan, N.~F., Batalha, N.~E., Zahnle, K.~J., et al.\ 2024, ApJL, 963, L7, \paperdoi{10.3847/2041-8213/ad2616}
+\bibitem[Wong(2026)]{WongSoftware2026} Wong, H.~K.\ 2026, PHYS1002 Topic~3 reproducibility archive, \href{https://github.com/hkwongax/phys1002-topic3/releases/tag/v10.0}{v10.0}, GitHub
 \end{thebibliography}
 
 \end{document}

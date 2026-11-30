@@ -24,9 +24,13 @@ SOFTWARE.
 
 Third-party data notice
 -----------------------
-The files `data/K2-18b_miri_lrs_jexores.txt`, `data/K2-18b_miri_lrs_jexopipe.txt`
-and `data/OSF_Readme.txt` are redistributed unmodified from the data release of
-Madhusudhan et al. (2025), ApJL 983, L40, hosted at https://osf.io/gmhw3/.
-They are included solely so that the empirical validation in
-`empirical_validation.py` is reproducible. All rights remain with the original
-authors; see `data/SOURCE.md` for checksums and provenance.
+The original GO 2722 tables in data/go2722 are from Madhusudhan et al.
+(2025), ApJL 983, L40, https://osf.io/gmhw3/ (CC BY 4.0). They are supplied
+unmodified under shorter filenames. The three unmodified spectra in
+data/luque_miri are from Luque et al., https://doi.org/10.5281/zenodo.15685551
+(CC BY 4.0). License terms: https://creativecommons.org/licenses/by/4.0/.
+
+The near-infrared uncertainties and digitized sulfur window means credit
+Hu et al. and Tsai et al. respectively. The sources and transformations
+are described in data/reference_spectra/README.md. The software license
+above applies to the project software. Source data retain their own terms.

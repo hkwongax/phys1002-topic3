@@ -1,0 +1,37 @@
+{
+  "nir": {
+    "native_bins": 909,
+    "segment_bin_counts": {
+      "NRS1": 10,
+      "NRS2": 14,
+      "SOSS": 21
+    },
+    "precision_min_median_max_ppm": [
+      19.752905930294368,
+      35.950092431164684,
+      201.39983192405342
+    ],
+    "synthetic_single_offset": {
+      "sigma_abio_ppm": 48.665458095920194,
+      "sigma_with_DMDS_ppm": 108.67781808087386
+    },
+    "visit1_single_offset": {
+      "sigma_abio_ppm": 49.69630841687289,
+      "sigma_with_DMDS_ppm": 108.97500372706511
+    },
+    "visit1_separate_offsets": {
+      "sigma_abio_ppm": 51.58606994039363,
+      "sigma_with_DMDS_ppm": 109.02834139803088
+    }
+  },
+  "window_ratios": {
+    "DMS": {
+      "felix_red_to_blue": 0.47067417592357336,
+      "model_red_to_blue": 1.031133901052168
+    },
+    "DMDS": {
+      "felix_red_to_blue": 0.008219809219272924,
+      "model_red_to_blue": 0.1540110680427747
+    }
+  }
+}

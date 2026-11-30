@@ -1,203 +1,103 @@
-\documentclass[10.5pt]{article}
-\usepackage[margin=0.92in, top=0.92in, bottom=0.92in]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{xcolor}
-\usepackage[hyphens]{url}
-\def\UrlBreaks{\do\/\do-\do_\do.}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{microtype}
-\usepackage{charter}
-\emergencystretch=2em
-
-\definecolor{noteblue}{RGB}{18,78,137}
-\definecolor{notegray}{RGB}{90,95,105}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=noteblue,
-  citecolor=noteblue,
-  urlcolor=noteblue,
-  pdftitle={PHYS1002 Research Note - Wong Hok Kan (21171929)},
-  pdfauthor={Wong Hok Kan}
-}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{notegray}PHYS1002 \textbar\ Research Note}
-\fancyhead[R]{\small\color{notegray}Wong Hok Kan (ID: 21171929) \textbar\ November 30, 2026}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.93in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,xcolor,hyperref,fancyhdr,microtype}
+\definecolor{noteink}{RGB}{22,67,102}
+\hypersetup{colorlinks=true,urlcolor=noteink,linkcolor=noteink,pdfauthor={Wong Hok Kan},pdftitle={PHYS1002 Companion Research Note, Revision 10}}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small PHYS1002 \enspace Research Note}
+\fancyhead[R]{\small Wong Hok Kan \enspace 21171929}
 \fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-
-\makeatletter
-\renewcommand\section{\@startsection{section}{1}{\z@}{-10pt plus -2pt minus -1pt}{4pt plus 1pt}{\normalfont\large\bfseries}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-7pt plus -1pt minus -1pt}{2pt plus 1pt}{\normalfont\normalsize\bfseries}}
-\makeatother
-\setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\parindent}{0pt}
-
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\input{paper_counts.tex}
 \begin{document}
+{\small\color{noteink}\textbf{PHYS1002 \quad TOPIC 3 \quad COMPANION RESEARCH NOTE}\hfill Revision 10 \quad 30 November 2026}\par
+\medskip
+{\Large\bfseries Abiotic Confounder Degeneracy, DMS--DMDS Discrimination, and Calibrated Candidate Biosignature Detection in JWST Transmission Spectra: A K2-18\,b Case Study\par}
+\smallskip
+\textbf{Wong Hok Kan}\quad Student ID 21171929\quad\textit{The Astrophysical Journal}, regular research article
+
+\section*{A. Scientific problem and contribution}
+\textbf{Question.} How readily can hydrocarbon absorption in a K2-18\,b spectrum be mistaken for dimethyl sulfide (DMS)? For a specified DMS injection, how many MIRI visits give a test a 90\% chance of detecting an additional DMS contribution above hydrocarbons, or above hydrocarbons with dimethyl disulfide (DMDS) also allowed?
+
+One MIRI transit generated all five observed spectra examined in the paper. Five reductions reveal sensitivity to processing choices. Additional visits would supply new photons and information about repeatability. This distinction matters when interpreting the 2025 claim of organosulfur absorption in a potentially habitable atmosphere. Hydrocarbons absorb at some of the same wavelengths, and DMDS can reproduce much of the DMS signature. A feature that improves a flat fit therefore has several possible explanations.
+
+\textbf{Closest work.} Madhusudhan et al.\ reported evidence for DMS and/or DMDS in the original visit. Luque et al.\ simulated the first visit count at which a flat spectrum could be rejected under their assumed signal. Binet et al.\ subsequently compared the same five reductions and found evidence for DMS and alternative molecules in conditional Bayesian retrievals. Tsai et al.\ had already identified methane and hydrocarbon overlap. The contribution here is to calculate, for a specified template model, how often a simpler test attributes known hydrocarbon signals to DMS, and how much power remains when competing absorbers are allowed. The empirical fits apply the same comparisons to an observed visit. \source{https://doi.org/10.3847/2041-8213/adc1c8}{Madhusudhan et al. 2025}, \source{https://doi.org/10.1051/0004-6361/202555580}{Luque et al. 2025}, \source{https://doi.org/10.3847/2041-8213/ae8c2d}{Binet et al. 2026}, \source{https://doi.org/10.3847/2041-8213/ad3801}{Tsai et al. 2024}.
+
+\textbf{Scope and findings.} The injection is a 120\,ppm change in transit depth, about 4.7 scale heights for the reference planet. Inferring a mixing ratio from that amplitude would require an atmospheric opacity and radiative-transfer model. In all five width-integrated fits, adding either sulfur template individually to the hydrocarbon model improves $\chi^2$ by less than 2, including the illustrated correlated-error case. The broad assumed band shapes and single visit leave molecular abundances unresolved. The fixed-threshold, white-noise MIRI forecast first reaches 90\% power at 14 total visits using smooth errors and at 16 or 24 using the two published error curves, all with bin averaging. The Joint forecast assumes near-infrared precision. A separate test uses published near-infrared \emph{uncertainties} to check that assumption.
+
+\textbf{How the question developed.} The earlier note records a progression from an interest in exoplanets to a K2-18\,b case study and a student request to test DMS against DMDS (P04--P07). The distinctions between flat-line rejection, hydrocarbon confounding and the nested DMDS-inclusive test made that request measurable. P08 requested a simulated referee review. The later instructions commissioned independent checks and this rebuild.
+
+\section*{B. Target journals and proposed length}
+\textit{ApJ}, \textit{AJ}, \textit{ApJL}, \textit{A\&A} and \textit{MNRAS} publish relevant exoplanet spectroscopy and methods work. The original MIRI observation appeared in \textit{ApJL}, the Luque analysis in \textit{A\&A}, and the Stevenson binning comparison in \textit{AJ}. A regular \textit{ApJ} article allows space to define the hypotheses, document the calibration and give the observations their own results section. Benneke \& Seager's regular \textit{ApJ} paper illustrates how stating the competing hypotheses makes a detection claim interpretable. Thompson et al.'s regular \textit{ApJ} article tests transmission-spectrum retrievals with an explicitly modeled contaminant. Following that example, the paper separates the controlled experiment from the empirical inference. \source{https://doi.org/10.1088/0004-637X/778/2/153}{Benneke \& Seager 2013}, \source{https://doi.org/10.3847/1538-4357/ad0369}{Thompson et al. 2024}.
+
+The AAS specifies a single abstract of at most 250 words. It encourages AASTeX and collects Unified Astronomy Thesaurus terms. The two-column layout is a choice for this course copy. The regular article guidelines give no fixed main-text word cap. The usual 3,500-word and five-figure/table targets for \textit{ApJL} are subject to editorial discretion. Here the analysis warrants separate figures for power, mixtures, calibration and the observed spectra. \source{https://journals.aas.org/manuscript-preparation/}{AAS manuscript preparation}, \source{https://journals.aas.org/the-astrophysical-journal-letters/}{ApJL requirements}, \source{https://journals.aas.org/author-llm-guidelines}{AAS AI guidance}.
 
 \begin{center}
-{\Large\bfseries PHYS1002 Research Note}\\[5pt]
-{\normalsize\bfseries Paper Title:} Abiotic Confounder Degeneracy, DMS--DMDS Discrimination, and Calibrated Candidate\\
-Biosignature Detection in JWST Transmission Spectra: A K2-18\,b Case Study\\[5pt]
-{\small\bfseries Name:} Wong Hok Kan \qquad {\small\bfseries Student ID:} 21171929\\[2pt]
-{\small Topic 3: Evidence for Life on Exoplanets \textbar\ \textbf{Companion Manuscript:} \textit{The Astrophysical Journal} (ApJ) Research Article Benchmark (two-column LaTeX, Revision 11)}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Component & Proposed & Final\\
+\midrule
+Main prose, excluding inline mathematics & 3,000--5,000 & \CountBodyProse\\
+Two-column pages, complete paper & 10--11 & \CountPaperPages\\
+Abstract, each inline expression counted once & $\leq250$ & \CountAbstractWords\\
+Main prose, counting each inline expression once & --- & \CountBodyWords\\
+Acknowledgments / data availability / appendices & --- & \CountAcknowledgmentsWords{} / \CountAvailabilityWords{} / \CountAppendicesWords\\
+Figures / tables / numbered display equations & --- & \CountFigures{} / \CountTables{} / \CountEquations\\
+Bibliography entries & --- & \CountReferences\\
+\bottomrule
+\end{tabularx}
 \end{center}
-\vspace{2pt}
+The proposed body count covers prose from introduction to conclusion. The final counter uses that scope, dropping headings, citations, cross-references, floats and displayed equations. The two body counts expose the effect of inline mathematics. The abstract, disclosures, appendices and bibliography sit outside both body counts. Page counts include all material. The final length reflects the space needed for the empirical fits, error-curve comparisons and their assumptions. \nolinkurl{code/count_words.py} generates these values from the paper source and compiled PDF.
 
-\section*{A. Scientific Problem and Contribution}
+\section*{C. AI tools and prompts}
+\textbf{Roles.} Revision 9 credits Google Gemini (task mode, 22--28 November 2026) with literature searches, code, figures, drafting and a simulated referee report, and DeepSeek Harness (DSH) with earlier critical audits. Underlying checkpoint identifiers for those tools were unavailable. Codex carried out the independent Revision 9 review with GPT-6.2 Sol subagents at xhigh reasoning effort. For this rebuild, Codex coordinated the analysis, external checks and manuscript revisions. Its three subagents used the same specified model and reasoning setting for the numerical pipeline, paper and figures. The plotting code generated the research graphics from bundled data. The current run used Python 3.12, NumPy, SciPy, Matplotlib and Tectonic on Windows.
 
-\textbf{Final research question.} Under realistic \textit{James Webb Space Telescope} (JWST) MIRI/LRS (6--12\,$\mu$m) and joint NIR+MIR (0.8--12\,$\mu$m) transmission spectroscopy of temperate $\mathrm{H_2}$-rich sub-Neptunes, how severely do omitted abiotic hydrocarbons ($\mathrm{C_2H_4}$, $\mathrm{C_2H_6}$) and photochemical hazes inflate false-positive attribution of dimethyl sulfide (DMS) under standard flat-line or $\mathrm{CH_4}$-only null tests? Furthermore, what combination of composite-abiotic calibration, wavelength coverage, and MIRI transit count is required to detect DMS above abiotic mimics and to detect a DMS contribution when dimethyl disulfide (DMDS) is allowed?
+\textbf{Who decided and who checked.} The available record credits the student with selecting the topic, case study and DMDS comparison, requesting a referee review, commissioning the rebuild and specifying Revision 9 as its starting point. The agents checked the spectral assignments, executed the fits, compared primary-source spectra, revised the text and built the files. The record does not establish that the student personally carried out these numerical checks. Section D identifies how the evidence changed the conclusions.
 
-\textbf{Why it matters and gap addressed.} Following the April 2025 claim of $3\sigma$ evidence for DMS/DMDS in K2-18\,b's JWST MIRI/LRS spectrum (Madhusudhan et al.\ 2025, \textit{ApJL} 983, L40, \href{https://arxiv.org/abs/2504.12267}{arXiv:2504.12267}) and the accompanying estimate that 1--3 additional MIRI transits (8--24\,h; 2--4 total transits) could yield a 4--5$\sigma$ confirmation, multiple independent reanalyses challenged the finding on statistical, instrumental, and photochemical grounds (Taylor 2025, \textit{RNAAS} 9, 118, \href{https://doi.org/10.3847/2515-5172/add881}{doi:10.3847/2515-5172/add881}; Luque et al.\ 2025, \textit{A\&A} 700, A284, \href{https://arxiv.org/abs/2505.13407}{arXiv:2505.13407}, estimating $26\pm 13$ transits to reject a flat line at $3\sigma$; Welbanks et al.\ 2026, \textit{Nature Astronomy} 10, 234; Stevenson et al.\ 2025, \textit{AJ} 170, 257; Binet et al.\ 2026, \textit{ApJL} 1008, L42, \href{https://doi.org/10.3847/2041-8213/ae8c2d}{doi:10.3847/2041-8213/ae8c2d}; Fern\'andez-Rodr\'iguez et al.\ 2026, \textit{A\&A} 710, A375, \href{https://doi.org/10.1051/0004-6361/202557718}{doi:10.1051/0004-6361/202557718}). While those studies reanalyzed the single observed GO~2722 transit, evaluated flat-line rejection, or compared Bayesian evidences, they did not establish a calibrated frequentist benchmark quantifying Type-I error inflation across unknown abiotic confounder amplitudes, correlated spectral noise, and DMS--DMDS mixtures, nor did they quantify the follow-up transit counts required under confounder-robust criteria.
+\textbf{Prompt evidence.} The appendix distinguishes historical transcriptions from messages available in the current exchange. The exact audit brief and independent review accompany the submission as \nolinkurl{provenance/referee_brief.txt} and \nolinkurl{provenance/revision9_review.md}. The earlier note preserved an edited P01--P14 record. Original conversation exports, review screenshots and some attachments are unavailable in the source archive.
 
-\textbf{Scope and original contribution.} The study builds a physically anchored 0.8--12\,$\mu$m transmission-spectrum model using K2-18\,b's physical scale height ($H = 74.1$\,km, $\Delta D_H = 25.34$\,ppm), realistic wavelength-dependent MIRI/LRS (75--289\,ppm smooth envelope plus native published \texttt{JExoRES}/\texttt{JexoPipe} error curves) and archival NIRISS/NIRSpec (26--44\,ppm) noise profiles, and infrared vibrational bands anchored exclusively to the neutral monomer entries in Kuipers et al.\ (2026, \href{https://pubs.acs.org/jpcafh/article/130/28/5564/5200033/The-Infrared-Spectra-of-Neutral-Dimethyl-Sulfide}{J.\ Phys.\ Chem.\ A 130, 5564}, SI Table~S2) via \texttt{data/band\_parameters.csv}, alongside HITRAN2020 (Gordon et al.\ 2022, \textit{JQSRT} 277, 107949). Original contributions are: (1) an exact analytic Fisher-projection and confounder-bias analysis showing $\cos(\mathrm{DMS},\mathrm{C_2H_4}) = 0.641$ (projecting 100\,ppm of omitted $\mathrm{C_2H_4}$ into 59.0\,ppm of apparent DMS under a $\gamma=0$ $\mathrm{CH_4}$-only null) and locating 70.2\% of post-fit DMS--DMDS Fisher share (93.1\% leave-window-out loss) in 9.35--10.65\,$\mu$m; (2) a five-stream, 48-cell Monte Carlo benchmark demonstrating the ``stacking paradox'' (naive false DMS attribution rising to 56.2\%--100\% at $N_{\mathrm{tr}}=6$) vs.\ consistent $\max(q_{\mathrm{cal}}, 2.7055)$-calibrated composite-abiotic nulls (1.03\%--4.27\% across all 48 cells, with explicit off-grid boundary-face and either-sulfur multiplicity stress tests); (3) the discovery of an asymmetric benefit of Joint NIR+MIR forward-model coverage (halving composite-abiotic $\sigma_{\mathrm{DMS}}$ from 100.1 to 48.7\,ppm while raising $\cos(\mathrm{DMS},\mathrm{DMDS})$ from 0.848 to 0.974); (4) a quantitative test of published K2-18\,b follow-up forecasts (13--22 MIRI-only transits under Eq.~2, 16--23 under native published error curves, or 6--12 Joint transits at nominal $3\sigma$, and 8--15 transits to detect a DMS contribution with DMDS allowed); and (5) referee-driven stress tests, frequentist validation across all five published reductions of the single GO~2722 transit ($T_{\mathrm{abio}\to\mathrm{DMS}}\le 1.18$ at $\gamma=0$; $\le 2.27$ at $\gamma=0.5$), and falsifiable predictions for Cycle 4+ JWST epochs.
+\section*{D. Iteration and research decisions}
+\textbf{Initial approach and student-directed extension (P04--P08).} The preliminary approach compared detections against simple backgrounds. The student added a K2-18\,b case study and requested DMS--DMDS discrimination. The resulting nested test fits DMDS on both sides and asks whether DMS adds information. The mixture experiment then tests whether the procedure responds similarly to the two end members. Figure~5 reports the mixture test requested in P07. It keeps the total sulfur amplitude fixed and varies the fraction assigned to DMDS, making the student’s question about attribution testable.
 
-\textbf{Evolution from initial idea.} After reviewing the PHYS1002 guidelines and benchmark examples (P01--P03), the student narrowed their interest in exoplanets and the Solar System to Topic 3 (P04--P05), selected Angle B (abiotic confounder degeneracy with a K2-18\,b case study; P06), and explicitly added DMS--DMDS degeneracy testing while selecting \textit{ApJ} as the target journal (P07). Following inspection of the Milestone 2 parameter-bank results, the student directed a simulated \textit{ApJ} referee review (P08), ran post-draft audits (P09--P13) using the DeepSeek Harness agent (DSH), submitted an independent technical counter-review (P14) that caught dimer-vs.-monomer band errors and calibration mismatches (Revisions 8--9), and submitted a second independent review of Revision 9 (P15) that prompted Revision 10's full Table~S2 monomer alignment, bin-integration fix, native error-curve forecasts, red-end bias correction, and literature updates.
+\textbf{Empirical check after the simulated referee and DSH audits (P08--P13).} An early version depended on simulated spectra. The earlier note records that the student asked where to obtain the data and whether the uploaded files were correct. The two published GO~2722 reductions made an empirical check possible. The revised pipeline fits both original 29-bin spectra and three additional reductions of the same visit. Table~6 reports these fits. Its values can be traced from the two OSF source tables and three Luque CSVs to \nolinkurl{data/five_reduction_check.csv}. The empirical finding is stated separately from the transit forecasts because additional reductions do not increase the visit count.
 
-\section*{B. Target Journals and Proposed Length}
+\textbf{Laboratory and binning corrections (P14 and the independent review).} An earlier counter-review had already corrected three rocking frequencies. The Codex review identified a remaining dimer assignment in Kuipers et al.'s Table S2. It places 1302\,cm$^{-1}$ in the DMDS dimer column and 1293\,cm$^{-1}$ in the monomer column. Revision 10 uses nine selected sulfur monomer centers and keeps the adopted widths and weights explicit. A separate check integrated a Gaussian over $\lambda_c \pm \Delta\lambda/2$. Revision 9's values matched a bin half as wide as its caption stated. Observational fits now use the native bin widths. A comparison with the plotted FELIX opacity also finds that the adopted Gaussian shape gives too much relative weight to the DMS 9.6--10.0\,$\mu$m window. The ratio digitized from the semi-experimental curve is 0.47 for DMS, compared with 1.03 for the Gaussian basis. These checks support the qualitative empirical result and make the power crossings conditional on the chosen basis. \source{https://ndownloader.figshare.com/files/66325053}{Kuipers et al., Table S2}, \source{https://arxiv.org/abs/2603.19803}{Tsai et al. 2026}.
 
-\textbf{Survey of leading journals.} Major original research in exoplanet atmospheric spectroscopy is published in four flagship venues: \textit{The Astrophysical Journal} (\textit{ApJ}) and \textit{ApJ Letters} (\textit{ApJL}; American Astronomical Society), \textit{The Planetary Science Journal} (\textit{PSJ}; AAS/DPS), \textit{Monthly Notices of the Royal Astronomical Society} (\textit{MNRAS}), and \textit{Astronomy \& Astrophysics} (\textit{A\&A}). The primary K2-18\,b JWST spectroscopy papers appeared in \textit{ApJL} (Madhusudhan et al.\ 2023, 2025; Wogan et al.\ 2024; Pica-Ciamarra et al.\ 2026; Binet et al.\ 2026), \textit{AJ} (Schmidt et al.\ 2025; Stevenson et al.\ 2025), \textit{Nature Astronomy} (Welbanks et al.\ 2026), and \textit{A\&A} (Luque et al.\ 2025; Fern\'andez-Rodr\'iguez et al.\ 2026).
+\textbf{Calibration and interpretation (independent review and rebuild).} The 48-cell tolerance calculation addresses a specified DMS test at its calibration points. The visit-count curves use fixed nominal cutoffs. Counting a positive result for either sulfur species changes the false-positive decision. Changing the noise curve changes the visit count. The rebuild therefore reports separate thresholds, explicit covariance settings and a measured-error comparison. A flat spectrum can give an acceptable absolute fit even when a sulfur template improves on flat. Adding that template after fitting hydrocarbons gives a different likelihood ratio. This distinction corrects the direction and interpretation of the previous abstract.
 
-\textbf{Target selection and author guidelines.} We selected an \textbf{\textit{ApJ} Research Article} rather than an \textit{ApJ Letter} because \textit{ApJL} sets discretionary length targets (nominally $\sim 3{,}500$ words and 5 combined figures and tables; \href{https://journals.aas.org/the-astrophysical-journal-letters/}{AAS ApJL Requirements}), whereas our study requires 7 multi-panel vector figures, 7 tables, and technical appendices. Current \textit{ApJ} Research Article guidelines (\href{https://journals.aas.org/manuscript-preparation/}{AAS Manuscript Preparation}; \href{https://journals.aas.org/aastexguide/}{AASTeX v7.0 Author Guide}, checked November 2026) impose a strict \textbf{250-word abstract limit}, Unified Astronomy Thesaurus (UAT) concepts, author-year citations, optional two-column presentation (adopted here), numbered sections and equations, and explicit AI-use disclosure, with no fixed main-text length cap.
+\textbf{Source decision.} The student specified a fresh Revision 9 baseline. The paper, note and initial code used for this rebuild came from that archive. The revised research code and both PDFs accompany this submission. Its statistical scope ends at the published extracted spectra and the specified model experiments.
 
-\textbf{Proposed vs.\ final length.} Within \textit{ApJ}'s uncapped Research Article category, we proposed a working target of 3,000--5,000 main-text prose words (initially 10--11 two-column pages) and $\le 250$ abstract words/tokens; following Revisions 8--11 (additional stress tests, native error-curve forecasts, and five-reduction tables), the two-column paper compiles to 12 pages under \texttt{pdflatex} while remaining within the prose-word target. Table~\ref{tab:counts} reports the exact Revision 11 counts measured directly from \nolinkurl{PHYS1002_Topic3_ApJ_Research_Paper.tex} by \nolinkurl{code/count_words.py} (with nested-brace headings excluded cleanly).
-
-\begin{table}[!h]
-\centering
-\caption{Proposed vs.\ Final Component Counts of the \textit{ApJ} Research Paper (Revision 11, via \nolinkurl{code/count_words.py}).}
-\label{tab:counts}
-\small
-\begin{tabular}{@{}lr@{}}
-\toprule
-Manuscript component or metric & Final measured value \\
-\midrule
-Abstract (AAS limit: $\le 250$ words; plain whitespace tokens) & 236 tokens \\
-Abstract (prose words, inline math = 1 / excluding math) & 242 / 221 words \\
-Main-text prose, Sections 1--7 (excluding math / math = 1) & 4,797 / 5,331 words \\
-Acknowledgments \& AI disclosure (excluded from main count) & 156 words \\
-Appendices A--B prose (excluding math / math = 1) & 242 / 260 words \\
-Displayed equations / vector figures / tables / appendices & 9 / 7 / 7 / 2 \\
-Alphabetically sorted, verified bibliography entries & 37 references \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section*{C. AI Tools, Prompts, and Verification Roles}
-
-\textbf{AI tools, versions, and computational environment.} Research assistance was provided by \textbf{Google Gemini (task mode)} on November 22--30, 2026, including an independent simulated \textit{ApJ} referee subagent dispatched during Milestone 3. Post-draft audits for Revisions 6--7 were performed using the \textbf{DeepSeek Harness agent (DSH)}. The independent Round-1 review (19.00/25) of Revision 9 and Round-2 final audit (20.50/25) of Revision 10 were produced in \textbf{Codex with GPT-6.2 Sol xhigh subagents}, commissioned and supplied by the student. Exact Gemini checkpoint identifiers are not exposed in the user interface and are not asserted retrospectively. Revision 11 numerical computations and figure builds were executed locally on macOS (arm64) in Python 3.9 with NumPy 2.0.2, SciPy 1.13.1, and Matplotlib 3.9.4; all scripts use portable relative paths anchored to the archive root. Both manuscripts were compiled cleanly with two-pass \texttt{pdflatex} into the 12-page \textit{ApJ}-style Research Paper and this 8-page Research Note. All Revision 11 scripts, JSON/CSV outputs, vector figures, and manuscript sources are bundled in \nolinkurl{PHYS1002_Topic3_Rev11_Archive.zip}; the public GitHub repository (\url{https://github.com/hkwongax/phys1002-topic3}) hosts release v3.0.
-
-\textbf{Prompt record and influential response summaries.} Appendix 1 records the user prompts from the session (P01--P16), grouped by research stage, with multi-turn follow-ups separated cleanly and each entry tagged as \texttt{[Verbatim]}, \texttt{[Lightly edited]}, or \texttt{[Summary]}. Key interactions directly shaped the manuscript:
-\begin{enumerate}
-\item \textit{P01--P05 (Guideline analysis and topic selection):} Gemini analyzed the PHYS1002 rubric and benchmark submissions (17.0 vs.\ 22.5/25), surveyed 2024--2026 exoplanet and Solar System debates, and proposed four verifiable directions; the student selected Option 1 (Topic 3: JWST exoplanet biosignatures).
-\item \textit{P06--P07 (Scoping, K2-18\,b case study, and DMS--DMDS degeneracy):} After the student chose Angle B + a K2-18\,b case study and added DMS--DMDS degeneracy testing for \textit{ApJ}, literature retrieval located the July 2026 FELIX molecular-beam spectrum of DMS and DMDS (Kuipers et al.\ 2026), which anchored Table 1 and identified the 9.35--10.65\,$\mu$m $\mathrm{CH_3}$-rocking discriminant.
-\item \textit{P08 (Simulated ApJ referee review):} Following Milestone 2's checkpoint results, the student requested an independent simulated \textit{ApJ} referee review. The referee subagent returned 5 major and 3 minor critiques, triggering quantitative Python stress tests, Figure 6, Table 5, and substantive revisions to Sections 3.3, 5.5, and 6.
-\item \textit{P09--P13 (Post-draft DSH audits and GO~2722 data validation):} The student commissioned and supplied external DSH audits that caught AI-generated bibliographic errors and motivated direct empirical fitting to the official OSF GO~2722 spectra (\texttt{JExoRES} and \texttt{JexoPipe}).
-\item \textit{P14--P16 (Independent technical reviews):} The student commissioned and supplied an initial counter-review (16.25/25 on Rev 7) and two Codex/GPT-6.2 Sol xhigh independent reviews (19.00/25 on Rev 9; 20.50/25 final audit on Rev 10), triggering Revisions 8--11.
-\end{enumerate}
-
-\textbf{Human vs.\ AI roles and concrete verification trails.} The student (Wong Hok Kan) supplied the rubric and benchmark examples, selected the domain and research angle, added the DMS--DMDS degeneracy requirement, chose \textit{ApJ}, directed the simulated referee review, and commissioned and supplied every external audit and review that drove Revisions 6--11. Gemini performed literature searches, derived the analytic projections, wrote and executed the Python simulation/diagnostic pipelines, generated all 7 vector PDF figures, and drafted/revised the LaTeX manuscripts; Codex/GPT-6.2 Sol xhigh subagents executed the independent technical audits of Revisions 9 and 10. Two concrete student-commissioned verification trails illustrate how external audits directly changed the paper's numerical results:
-\begin{enumerate}
-\item \textit{Trail 1 (Molecular band provenance, Kuipers et al.\ 2026 SI Table~S2 $\rightarrow$ \nolinkurl{data/band_parameters.csv} $\rightarrow$ Sections 2.2, 5.1, 5.6):} External reviews commissioned by the student checked our Table 1 band centers against Kuipers et al.\ (2026) SI Table~S2, catching first the 1035/978/958\,$\mathrm{cm^{-1}}$ dimer peaks (Revision 8) and then the remaining DMDS 1302\,$\mathrm{cm^{-1}}$ dimer line (Revision 10). Anchoring all nine adopted DMS/DMDS bands exclusively to selected Table~S2 neutral monomers in \nolinkurl{data/band_parameters.csv} and re-running \nolinkurl{code/run_all_monomer.py} moved $\sigma_{\mathrm{abio}}$ from 97.7 to 100.1\,ppm, $\sigma_{\mathrm{vs\,DMDS}}$ from 120.2 to 119.4\,ppm, center-sampled 13-transit $3\sigma$ power from 92.5\% to 91.0\%, and GO~2722 $T_{\mathrm{abio}\to\mathrm{DMS}}$ from 0.35/0.46 to 0.79/1.18 (Tables~1--6).
-\item \textit{Trail 2 (Noise-envelope bias, exact OSF bin integration, and boundary faces $\rightarrow$ \nolinkurl{monomer_results.json} / \nolinkurl{bin_integration_check.json} $\rightarrow$ Sections 3.3, 5.3, 5.5, 5.6):} The student-commissioned Codex reviews audited \nolinkurl{bin_integration_check.json} (catching a 0.05 vs.\ 0.10\,$\mu$m half-width bug and neighbor-estimated OSF widths), compared Eq.~(2) against measured \texttt{JExoRES}/\texttt{JexoPipe} red-end errors (272 vs.\ 459--741\,ppm at 11.79\,$\mu$m, exposing that Eq.~2 is \textit{optimistic}), and tested extreme boundary faces and either-sulfur multiplicity. Re-running the refactored pipeline imported the exact OSF measured half-widths (0.100--0.135\,$\mu$m), computed matched center-sampled and bin-integrated crossings (13/14 smooth; 16/16 \texttt{JExoRES}; 23/24 \texttt{JexoPipe}), and documented the extreme 300\,ppm face (5.18\% at $q=3.0$; 0.200\% at $T>9$) and combined either-sulfur nominal FAR (6.68\%--6.93\%) in Section~5.5 and Tables~4--6.
-\end{enumerate}
-
-\textbf{Student intellectual ownership and design rationale.} Each core modeling choice reflected deliberate scientific judgment by the student rather than unexamined AI defaults: (1) comparing flat-line, $\mathrm{CH_4}$-only, and composite-abiotic nulls isolated the mechanism behind the 2025--2026 K2-18\,b disagreement; (2) pairing 5\% FAR with $3\sigma$ prevented apples-to-oranges significance comparisons; (3) requesting DMS--DMDS degeneracy testing and the K2-18\,b case study uncovered the asymmetric Joint NIR+MIR penalty and the 9.35--10.65\,$\mu$m discriminant; and (4) subjecting the draft to three rounds of adversarial technical review turned subtle spectroscopy, bin-integration, and calibration pitfalls into verified, reproducible findings.
-
-\section*{D. Iteration and Research Decisions}
-
-\textbf{Preliminary approach.} The initial design (Milestone 2) modeled 0.8--12\,$\mu$m transmission spectra linearly in non-negative molecular amplitudes with exact known AR(1) whitening $W(\gamma)$, Wilks finite-sample calibration at each cell's abiotic amplitude ($A_{\mathrm{abio}}\in\{0,60,120\}$\,ppm), pure-DMS vs.\ pure-DMDS injections, and a four-species abiotic background ($\mathrm{CH_4}$, $\mathrm{CO_2}$, $\mathrm{C_2H_4}$, $\mathrm{C_2H_6}$, plus haze). Ten iterative, evidence-driven revisions shaped the final manuscript.
-
-\subsection*{Revisions 1--5: Simulated \textit{ApJ} Referee Stress Tests}
-Following the Milestone 2 checkpoint and simulated \textit{ApJ} referee review (P08), Revisions 1--5 implemented: (1) interior-boundary control ($q_{\mathrm{eff}}=\max(q_{\mathrm{cal}}, q_{\mathrm{nom}})$) after sweeping $A_{\mathrm{C_2H_4}}\in[0,300]$\,ppm; (2) two-stage estimated-$\hat{\gamma}$ GLS across AR(1) and squared-exponential GP noise to quantify downward Kendall bias; (3) bin-width invariance tests ($\Delta\lambda\in[0.10,0.40]\,\mu$m) and nonlinear Beer--Lambert $\mathrm{CH_4}$ opacity masking; (4) expanded confounders ($\mathrm{C_3H_4}$, $\mathrm{CH_3SH}$) and a 7-point DMS+DMDS mixture curve; and (5) an independent $N_{\mathrm{cal}}=20{,}000$ $3\sigma$ tail verification and illustrative 15\,ppm noise-floor scenario.
-
-\subsection*{Revisions 6--7: Bibliographic Audit and Empirical GO~2722 Validation}
-Human-initiated DSH audits (P09--P13) uncovered AI-generated reference errors (swapped author attributions, missing authors, and erroneous band attributions) and identified the lack of direct empirical fits to GO~2722. Revisions 6--7 verified all bibliography entries against primary records, added UAT concepts and falsifiable predictions, retrieved the official OSF GO~2722 \texttt{JExoRES} and \texttt{JexoPipe} spectra (\href{https://osf.io/gmhw3/}{osf.io/gmhw3}), and added Section 5.6, Table 6, and Figure 7.
-
-\subsection*{Revisions 8--9: First Independent Counter-Review (16.25/25)}
-An independent counter-review (P14) caught three dimer-vs.-monomer band errors (1035, 978, 958\,$\mathrm{cm^{-1}}$), a Table~3 calibration mismatch, an off-grid boundary face, a $\mathrm{CH_4}$-only ethylene-bias discrepancy, and missing Luque et al.\ (2025) comparisons. Revisions 8--9 switched to monomer $\mathrm{CH_3}$-rocking bands (moving MIRI $3\sigma$ from 10 to 13 transits), harmonized $q_{\mathrm{eff}}=\max(q_{\mathrm{cal}}, 2.7055)$ across all 48 cells, validated $q=3.0$ on fresh draws for the $A_{\mathrm{C_2H_6}}=120$\,ppm off-grid face, archived the three Luque MIRI reductions, and moderated overstrong wording.
-
-\subsection*{Revision 10: Codex Round-1 Independent Review (19.00/25 $\rightarrow$ 20.50/25)}
-Following the Codex/GPT-6.2 Sol xhigh Round-1 review of Revision 9 (P15a; 19.00/25), Revision 10 replaced the remaining DMDS 1302\,$\mathrm{cm^{-1}}$ dimer line with monomer 1293\,$\mathrm{cm^{-1}}$ in \nolinkurl{data/band_parameters.csv}, refactored all scripts to portable relative paths, fixed the 0.20\,$\mu$m Gauss--Legendre half-width ($\pm 0.10\,\mu$m), added native \texttt{JExoRES}/\texttt{JexoPipe} forecasts, extreme-face and either-sulfur tests, constrained semi-NNLS MC for Joint $+\mathrm{C_3H_4}+\mathrm{CH_3SH}$, fixed the reversed abstract sign and red-end noise bias label, and added Binet et al.\ (2026) and Fern\'andez-Rodr\'iguez et al.\ (2026).
-
-\subsection*{Revision 11: Codex Round-2 Final Audit Closure (20.50/25 $\rightarrow$ Submission Ready)}
+\section*{Appendix. Available prompt record}
+\textit{Historical wording.} The full prompt appendix as it appeared in Revision 9, including all attachment labels and edits, is preserved in \nolinkurl{provenance/rev9_prompt_record.tex.txt}. P01--P08 below reproduce its edited text. Later entries separate its reported follow-ups from summaries of external material. These are historical transcriptions.
 \begin{itemize}
-\item \textit{Issue:} The Round-2 final audit (P16; 20.50/25, ``Still needs revision'') identified five remaining must-fix items: (1) separate the two-reduction flat-line headline ($T=9.71$--$13.95$, $\chi^2_\nu=1.06$--$1.16$ on \texttt{JExoRES}/\texttt{JexoPipe}) from the five-reduction abiotic null, and give the 8--15 transit result its own sentence explicitly specifying 90\% power at a nominal 5\% cutoff; (2) import exact OSF measured half-widths into \nolinkurl{data/go2722_extracted.json}, state center-sampled vs.\ bin-integrated crossings together (13/14 smooth, 16/16 \texttt{JExoRES}, 23/24 \texttt{JexoPipe}), and fix §5.2's $N_{\mathrm{tr}}=1$ Joint $A_{90}$ values (150/150/200 and 200/200/200\,ppm); (3) narrow statistical and literature claims (remove impossibility and causal-binning claims, specify ``selected'' Table~S2 monomers, identify synthetic Joint NIR precision, accurately characterize Binet et al.\ 2026's conditional $\ln B=2.2$--$5.6$ and G.~Fern\'andez-Rodr\'iguez et al.\ 2026's NIR scope, fix Eq.~4 whitening wording, contrast rather than equate Luque's $26\pm 13$ metric); (4) attribute the 19.00/25 and 20.50/25 reviews to Codex with GPT-6.2 Sol xhigh subagents, separate edited vs.\ verbatim quotes and multi-turn follow-ups, and replace the unavailable v3.0 GitHub link with an accurate access statement; and (5) prevent table/filename column overflows, fix 8 leaked heading words in \nolinkurl{code/count_words.py}, and correct Note §B's \textit{ApJL}/\textit{ApJ} length/layout wording.
-\item \textit{Decision \& impact:} All five items were resolved directly in code, data, and both \texttt{.tex} sources, verified end-to-end, and packaged into \nolinkurl{PHYS1002_Topic3_Rev11_Archive.zip}.
+\item \textbf{P01.} ``Submit both (1) a research essay and (2) a research note, both in PDF format. The PDF file should be converted from (preferably) LaTeX, Markdown, or (less preferably) DOCX, instead of a scanned copy. In particular: (1) Please use AI, preferably a Coding/Research Agent such as OpenCode, Codex, or DSH. (2) Choosing directions that AI handles well (e.g., math, coding, literature search) and that you can verify usually leads to better results. (3) Human checking is needed to reduce AI hallucinations, such as verifying that the reference list is real. Above are the guidelines. Please read and analyze them; I will share some good and bad examples next.''
+\item \textbf{P02.} ``1. Bad example: directly asking AI without any back-and-forth. \quad 3. AI evaluations --- we will not rely only on AI evaluation, but also include human checking. Still, the AI evaluation here is decent for these two examples.''
+\item \textbf{P03.} ``Here is the 22.5-mark example.''
+\item \textbf{P04.} ``2. Decent example: ask more questions, let AI provide options, make decisions yourself, and add your own taste and creativity. There's lots of room to improve once you understand the content well. (Note: this example picked a rather technical topic, though less technical topics are also fine.) I'm comfortable with math and coding, and I enjoy exoplanets and the Solar System the most.''
+\item \textbf{P05.} ``I'm most interested in Option 1.''
+\item \textbf{P06.} ``Let's go with Angle B, and add a case-study test as well. No specific target journal preference.''
+\item \textbf{P07.} ``I'm very happy targeting an ApJ Research Article. Let's also test the DMDS vs.\ DMS degeneracy.''
+\item \textbf{P08.} ``I'm really glad with these findings. Let's run a simulated ApJ referee review next to stress-test our model. My name is Wong Hok Kan, Student ID 21171929.''
+
 \end{itemize}
-
-\newpage
-\section*{Appendix 1. User Prompt Log (With Provenance Labels)}
-Key user prompts from the research session are recorded below, grouped by stage. Untouched quotes are tagged \texttt{[Verbatim]}, prompts with minor spelling/formatting cleanup are tagged \texttt{[Lightly edited]}, and reconstructed descriptions of unarchived external screenshots/files are tagged \texttt{[Summary]}. Multi-turn follow-ups are listed separately.
-
-\textbf{Stage 1: Guidelines and Benchmark Calibration}
+\textbf{Historical critique and data requests.} The context before each quoted follow-up is summarized from the surviving Revision 9 appendix. Statements and scores in the earlier critiques describe stages of the work.
 \begin{itemize}
-\item \textbf{P01 \texttt{[Lightly edited]}:} ``Submit both (1) a research essay and (2) a research note, both in PDF format. The PDF file should be converted from (preferably) LaTeX, Markdown, or (less preferably) DOCX, instead of a scanned copy. In particular: (1) Please use AI, preferably a Coding/Research Agent such as OpenCode, Codex, or DSH. (2) Choosing directions that AI handles well (e.g., math, coding, literature search) and that you can verify usually leads to better results. (3) Human checking is needed to reduce AI hallucinations, such as verifying that the reference list is real. Above are the guidelines. Please read and analyze them; I will share some good and bad examples next.'' \textit{[Attached: \nolinkurl{PHYS1002_Research_Essay_Guidelines.pdf}]}
-\item \textbf{P02 \texttt{[Lightly edited]}:} ``1. Bad example: directly asking AI without any back-and-forth. \quad 3. AI evaluations --- we will not rely only on AI evaluation, but also include human checking. Still, the AI evaluation here is decent for these two examples.'' \textit{[Attached: \nolinkurl{Topic19_Research_Paper.pdf}, \nolinkurl{Topic19_Research_Note.pdf}, evaluation scorecard image --- original course files not redistributed]}
-\item \textbf{P03 \texttt{[Verbatim]}:} ``Here is the 22.5-mark example.'' \textit{[Attached: \nolinkurl{topic19_ringdown_PRD_paper.pdf}, \nolinkurl{topic19_research_note (1).pdf} --- original course files not redistributed]}
+\item \textbf{P09.} A DSH audit flagged citation attributions, keywords, a figure legend and packaging. The recorded student follow-up reads \textquotedblleft Do you agree with the verdict? If you agree, improve the research paper; if not, leave it as is.\textquotedblright
+\item \textbf{P10.} A second audit questioned journal metadata, a rounded noise estimate and tool disclosure. \textquotedblleft Do you agree with the verdict in the screenshot? Again, if you agree, improve the research paper; if not, leave it as is.\textquotedblright
+\item \textbf{P11.} A later audit identified layout problems and suggested comparing the model with the observed MIRI bins. \textquotedblleft Do you agree?\textquotedblright
+\item \textbf{P12.} The record contains two follow-ups, \textquotedblleft Where can I get the external data file?\textquotedblright{} and \textquotedblleft Are these files correct?\textquotedblright{} It identifies the uploaded material as the two original GO~2722 extraction files and their release readme.
+\item \textbf{P13.} A pre-submission critique requested a clearer question, calibrated language, empirical interpretation and provenance. \textquotedblleft If you agree with these points, please improve both the research paper and the research note.\textquotedblright
+\item \textbf{P14.} A counter-review identified dimer frequencies, revised transit counts and boundary calibration. The recorded follow-up reads \textquotedblleft 16.25 is not good. Please review and analyze carefully. Thank you.\textquotedblright{} The record then gives \textquotedblleft Yes, go ahead. Just do it on this machine.\textquotedblright
 \end{itemize}
-
-\textbf{Stage 2: Topic Selection and Scoping}
+\smallskip\textbf{Independent review and Revision 10 rebuild, verbatim messages}
 \begin{itemize}
-\item \textbf{P04 \texttt{[Lightly edited]}:} ``2. Decent example: ask more questions, let AI provide options, make decisions yourself, and add your own taste and creativity. There's lots of room to improve once you understand the content well. (Note: this example picked a rather technical topic, though less technical topics are also fine.) I'm comfortable with math and coding, and I enjoy exoplanets and the Solar System the most.''
-\item \textbf{P05 \texttt{[Verbatim]}:} ``I'm most interested in Option 1.''
-\item \textbf{P06 \texttt{[Lightly edited]}:} ``Let's go with Angle B, and add a case-study test as well. No specific target journal preference.''
-\item \textbf{P07 \texttt{[Lightly edited]}:} ``I'm very happy targeting an ApJ Research Article. Let's also test the DMDS vs.\ DMS degeneracy.''
+\item \textbf{R1 (model preference for the review).} \textquotedblleft Use 6.2 sol xhigh only as subagent to assist your work, especially the reference research or web search as it will eat up lots of your attention and context\textquotedblright
+\item \textbf{R2 (rebuild instruction).} \textquotedblleft Please use the review to produce Revision 10. Fix the paper, research note and code, rerun the analysis, regenerate the figures and PDFs, and package the updated archive. Use only 6.2 Sol xhigh for subagents.\textquotedblright
+\item \textbf{R3 (baseline correction).} \textquotedblleft no dont use the the existing Revision 10 as the baseline,\textquotedblright
 \end{itemize}
-
-\textbf{Stage 3: Simulated Peer Review, Post-Draft Audits, and Independent Reviews}
-\begin{itemize}
-\item \textbf{P08 \texttt{[Lightly edited]}:} ``I'm really glad with these findings. Let's run a simulated ApJ referee review next to stress-test our model. My name is Wong Hok Kan, Student ID 21171929.''
-\item \textbf{P09 \texttt{[Summary + Lightly edited question]}:} \textit{[Original DSH audit screenshot not archived; summarized from session record: 22/25 (88\%) verdict identifying reference attribution errors, missing UAT keywords, Figure 5 legend check, and reproducibility packaging.]} Student question: ``Do you agree with the verdict? If you agree, improve the research paper; if not, leave it as is.''
-\item \textbf{P10 \texttt{[Summary + Lightly edited question]}:} \textit{[Original DSH follow-up screenshot not archived; summarized from session record: 23.25/25 (93\%) verdict flagging Niraula et al.\ 2025 venue, Liu et al.\ 2026 status, Eq.\ (2) 102\,ppm rounding, DSH disclosure, and Canvas archive wording.]} Student question: ``Do you agree with the verdict in the screenshot? Again, if you agree, improve the research paper; if not, leave it as is.''
-\item \textbf{P11 \texttt{[Summary + Verbatim question]}:} \textit{[Original DSH check screenshot not archived; summarized from session record: flagged Appendix 2 overfull hbox, README encoding, and noted that comparing our model to published GO~2722 MIRI/LRS bins was the remaining lever.]} Student question: ``Do you agree?''
-\item \textbf{P12a \texttt{[Verbatim]}:} ``Where can I get the external data file?''
-\item \textbf{P12b \texttt{[Verbatim]}:} ``Are these files correct?'' \textit{[Uploaded OSF release: \nolinkurl{K2-18b_miri_lrs_jexores.txt}, \nolinkurl{K2-18b_miri_lrs_jexopipe.txt}, \nolinkurl{OSF_Readme.txt}]}
-\item \textbf{P13 \texttt{[Summary + Lightly edited instruction]}:} \textit{[Original pre-submission critique not archived; summarized from session record: recommended an explicit research question at the end of Section 1, moderated calibration claim, empirical overfitting nuance, assumption-to-consequence table, reference-verification record, and student ownership rationale.]} Student instruction: ``If you agree with these points, please improve both the research paper and the research note.''
-\item \textbf{P14a \texttt{[Verbatim excerpt + Summary of attached counter-review]}:} ``Revise before submission. Three frequencies used to distinguish DMS from DMDS belong to molecular dimers in the cited laboratory measurements \textit{[attached \nolinkurl{PHYS1002_K2-18b_counter-review.md} flagging Kuipers et al.\ 2026 Table S2 monomer bands, 10$\rightarrow$13 MIRI transits, Table 3 calibration mismatch, off-grid boundary face, and 16.25/25 provisional score]}. 16.25 is not good. Please review and analyze carefully. Thank you.''
-\item \textbf{P14b \texttt{[Verbatim]}:} ``Yes, go ahead.'' / ``Just do it on this machine.''
-\item \textbf{P15a \texttt{[Verbatim]}:} ``This is the version I submitted. This is the review of my submission. Please follow the review and change the file in the zip. Thank you.'' \textit{[Attached: \nolinkurl{PHYS1002_Rev9_Independent_Review.md} (19.00/25, Codex/GPT-6.2 Sol xhigh) and \nolinkurl{PHYS1002_Topic3_Rev9_Archive.zip}]}
-\item \textbf{P15b \texttt{[Verbatim]}:} ``Rebuild please.'' / ``Install'' / ``Give me one zip that have everything.''
-\item \textbf{P16 \texttt{[Verbatim]}:} ``Continue to improve, follow the rev 10 final audit.'' \textit{[Attached: \nolinkurl{PHYS1002_Rev10_Final_Audit.md} (20.50/25, Codex/GPT-6.2 Sol xhigh)]}
-\end{itemize}
-
-\section*{Appendix 2. Evidence, Verification, and Reproduction Index}
-All Revision 11 code, versioned band parameters, numerical outputs, vector figures, per-cell calibration tables, and a reproduction README are bundled in \nolinkurl{PHYS1002_Topic3_Rev11_Archive.zip} (the public GitHub repository \url{https://github.com/hkwongax/phys1002-topic3} hosts release v3.0):
-\begin{itemize}
-\item \textbf{E1 (Portable unified monomer pipeline):} \nolinkurl{code/run_all_monomer.py} reads \nolinkurl{data/band_parameters.csv} (selected Kuipers et al.\ 2026 SI Table~S2 neutral monomers) and outputs \nolinkurl{data/monomer_results.json}, \nolinkurl{data/bin_integration_check.json} (full 0.20\,$\mu$m width, $\pm 0.10\,\mu$m half-width; $N=12,13,14$ power), \nolinkurl{data/per_cell_calibration.csv}, \nolinkurl{data/luque_reduction_fits.json}, and \nolinkurl{data/five_reduction_check.csv}. Primary streams \nolinkurl{SeedSequence(2026112201)}, stress tests \nolinkurl{SeedSequence(2026112299)}; includes matched center-sampled and bin-integrated native \texttt{JExoRES}/\texttt{JexoPipe} forecasts using exact OSF measured half-widths in \nolinkurl{data/go2722_extracted.json}, extreme 300\,ppm boundary face, combined either-sulfur nominal FAR, constrained semi-NNLS MC for Joint $+\mathrm{C_3H_4}+\mathrm{CH_3SH}$, and exact-width GO~2722 fits. Internal checks: whitening error $5.55\times 10^{-16}$, noiseless recovery error $9.66\times 10^{-13}$\,ppm, vectorized-vs.-Lawson--Hanson NNLS error $2.13\times 10^{-14}$; runtime $\sim 4$\,s.
-\item \textbf{E2 (Vector figures \& word counter):} \nolinkurl{code/generate_all_monomer_figs.py} renders native vector PDFs \nolinkurl{fig1_templates_fisher.pdf} through \nolinkurl{fig7_empirical_k218b.pdf}; \nolinkurl{code/count_words.py} produces reproducible source token and word counts with nested-brace headings excluded (Table~\ref{tab:counts}).
-\item \textbf{E3 (Empirical five-reduction GO~2722 validation):} Direct weighted semi-NNLS monomer fits inside \nolinkurl{code/run_all_monomer.py} to the 29-bin \texttt{JExoRES} and \texttt{JexoPipe} spectra with exact OSF half-widths (MAST \href{https://doi.org/10.17909/rx29-yw62}{doi:10.17909/rx29-yw62}; OSF \href{https://osf.io/gmhw3/}{osf.io/gmhw3}), plus \nolinkurl{code/fit_luque_reductions.py} (NumPy only) reproducing the three 24-channel Luque et al.\ (2025) reductions (\href{https://doi.org/10.5281/zenodo.15685551}{doi:10.5281/zenodo.15685551}).
-\end{itemize}
-\section*{Appendix 3. Key Reference-Verification Record (2025--2026 \& Methodological Sources)}
-\begingroup
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{2.6cm}p{2.8cm}p{2.5cm}p{6.5cm}@{}}
-\toprule
-Citation & Identifier / Link & Verified Status & Exact Claim Supported in Paper \\
-\midrule
-Madhusudhan et al.\ (2025) & \href{https://arxiv.org/abs/2504.12267}{arXiv:2504.12267} & Published, \textit{ApJL} 983, L40 & GO~2722 MIRI $3\sigma$ DMS/DMDS claim; 1--3 additional transits (8--24\,h) forecast; OSF spectra (\href{https://osf.io/gmhw3/}{osf.io/gmhw3}). \\
-Taylor (2025) & \href{https://doi.org/10.3847/2515-5172/add881}{doi:10.3847/.../add881} & Published, \textit{RNAAS} 9, 118 & Model-agnostic Gaussian test ($\ln B = 1.21$, flat-line $\chi^2_\nu = 1.06$). \\
-Welbanks et al.\ (2026) & \href{https://arxiv.org/abs/2504.21788}{arXiv:2504.21788} & Published, \textit{Nat.\ Astron.} 10, 234 & Relative nature of Bayes factors; $\mathrm{C_3H_4}$ degeneracy; $\chi^2/N \le 0.65$ overfitting. \\
-Pica-Ciamarra et al.\ (2026) & \href{https://doi.org/10.3847/2041-8213/ae5dcc}{doi:10.3847/.../ae5dcc} & Published, \textit{ApJL} 1002, L34 & 661-gas search; sensitivity of $\ln B \ge 2.0$ to offsets and alternatives. \\
-Luque et al.\ (2025) & \href{https://arxiv.org/abs/2505.13407}{arXiv:2505.13407} & Published, \textit{A\&A} 700, A284 & Joint NIR+MIR reanalysis; $26\pm 13$ transits for $3\sigma$ flat-line rejection (§4.2); Zenodo spectra (\href{https://doi.org/10.5281/zenodo.15685551}{15685551}). \\
-Binet et al.\ (2026) & \href{https://doi.org/10.3847/2041-8213/ae8c2d}{doi:10.3847/.../ae8c2d} & Published, \textit{ApJL} 1008, L42 & Five-reduction Bayesian comparison finding conditional DMS evidence ($\ln B=2.2$--$5.6$) alongside competing gases. \\
-Fern\'andez-Rodr\'iguez et al.\ (2026) & \href{https://doi.org/10.1051/0004-6361/202557718}{A\&A 710, A375} & Published, \textit{A\&A} 710, A375 & Near-infrared (NIR) atmospheric and photochemical degeneracies on K2-18\,b (G.\ Fern\'andez-Rodr\'iguez et al.). \\
-Niraula et al.\ (2025) & \href{https://doi.org/10.3847/2041-8213/ae27c2}{doi:10.3847/.../ae27c2} & Published, \textit{ApJL} 995, L66 & Detection-vs-retrieval gap; hydrocarbon degeneracy in low-res spectra. \\
-Hu et al.\ (2025) & \href{https://arxiv.org/abs/2507.12622}{arXiv:2507.12622} & arXiv preprint & Repeated NIRSpec transits; abiotic DMS/$\mathrm{CH_3SH}$ photochemistry. \\
-Stevenson et al.\ (2025) & \href{https://arxiv.org/abs/2508.05961}{arXiv:2508.05961} & Published, \textit{AJ} 170, 257 & MIRI pixel-binning fragility (87.5\% non-DMS) and $\mathrm{C_2H_4}$ degeneracy. \\
-Liu et al.\ (2026) & \href{https://doi.org/10.3847/1538-3881/ae7a67}{doi:10.3847/.../ae7a67} & Published, \textit{AJ} 172, 70 & Hydrocarbon hazes reproducing K2-18\,b's 0.8--12\,$\mu$m spectrum. \\
-Jordan et al.\ (2026) & \href{https://doi.org/10.3847/2041-8213/ae6864}{doi:10.3847/.../ae6864} & Published, \textit{ApJL} 1003, L22 & Abiotic organosulfur pathways and sulfur-haze formation on K2-18\,b. \\
-Tsai et al.\ (2024, 2026) & \href{https://arxiv.org/abs/2403.14805}{2403.14805}; \href{https://arxiv.org/abs/2603.19803}{2603.19803} & \textit{ApJL} 966, L24 / preprint & Prior hydrocarbon--DMS overlap (2024); FELIX IR bands \& abiotic synthesis (2026). \\
-Lavvas et al.\ (2026) & \href{https://arxiv.org/abs/2603.26474}{arXiv:2603.26474} & Published, \textit{A\&A} 709, A272 & Haze/cloud microphysics and photochemical confounders on K2-18\,b. \\
-Kuipers et al.\ (2026) & \href{https://pubs.acs.org/jpcafh/article/130/28/5564/5200033/The-Infrared-Spectra-of-Neutral-Dimethyl-Sulfide}{ACS JPCA} & Published, \textit{JPCA} 130(28), 5564 & Isolated neutral DMS/DMDS monomer IR bands (SI Table~S2; all 9 sulfur centers in \texttt{band\_parameters.csv}). \\
-Davey et al.\ (2025) & \href{https://arxiv.org/abs/2407.09296}{arXiv:2407.09296} & Published, \textit{MNRAS} 536, 2618 & Correlated spectral noise effects in exoplanet retrievals. \\
-Wang et al.\ (2026) & \href{https://arxiv.org/abs/2608.28748}{arXiv:2608.28748} & Published, \textit{AJ} 172, 213 & Correlated spectral noise inflating apparent detection significance. \\
-\bottomrule
-\end{tabular}
-\endgroup
-
+The referee brief accompanying R1 is included in full. Its resulting report changed the band assignments, bin-width test, noise interpretation, calibration language and statement of originality. R2 authorized the rebuild. R3 determined the starting archive.
 \end{document}

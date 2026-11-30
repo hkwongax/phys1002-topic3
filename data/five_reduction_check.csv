@@ -1,6 +1,6 @@
-reduction,T_abio_to_DMS_white,T_abio_to_DMDS_white,T_abio_to_DMS_g05,T_abio_to_DMDS_g05,source
-JExoRES,0.787,0.060,1.238,1.241,"Table 6, this work (OSF GO 2722)"
-JexoPipe,1.181,0.238,2.270,2.180,"Table 6, this work (OSF GO 2722)"
-Eureka!,0.011,0.000,0.000,0.000,code/fit_luque_reductions.py (Zenodo 15685551)
-exoTEDRF,0.000,0.000,0.000,0.000,code/fit_luque_reductions.py (Zenodo 15685551)
-SPARTA,0.209,0.000,0.158,0.000,code/fit_luque_reductions.py (Zenodo 15685551)
+reduction,n_bins,source,T_abio_to_DMS_white_integrated,T_abio_to_DMDS_white_integrated,T_abio_to_DMS_g05_integrated,T_abio_to_DMDS_g05_integrated,T_abio_to_DMS_white_point,T_abio_to_DMDS_white_point,T_abio_to_DMS_g05_point,T_abio_to_DMDS_g05_point
+JExoRES,29,https://osf.io/download/w8qtb/,0.723859,0.031518,1.049853,1.014697,0.787453,0.059769,1.237669,1.241322
+JexoPipe,29,https://osf.io/download/6pev4/,1.070407,0.151286,1.923021,1.796736,1.181276,0.237653,2.270032,2.179833
+Eureka!,24,https://doi.org/10.5281/zenodo.15685551,0.018478,0.000000,0.000000,0.000000,0.010685,0.000000,0.000000,0.000000
+exoTEDRF,24,https://doi.org/10.5281/zenodo.15685551,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000
+SPARTA,24,https://doi.org/10.5281/zenodo.15685551,0.199300,0.000000,0.157504,0.000000,0.208630,0.000000,0.158136,0.000000
